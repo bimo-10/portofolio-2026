@@ -374,6 +374,7 @@ function initPage() {
 }
 
 initPage();
+(window as Window & { __ajiMotionReady?: boolean }).__ajiMotionReady = true;
 document.addEventListener('astro:page-load', initPage);
 
 prefersReducedMotion.addEventListener('change', (event) => {

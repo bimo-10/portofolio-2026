@@ -119,6 +119,9 @@ const personJsonLd = {
 
     <script is:inline>
       document.documentElement.classList.add('js');
+      window.setTimeout(function () {
+        if (!window.__ajiMotionReady) document.documentElement.classList.remove('js');
+      }, 3000);
     </script>
     <ClientRouter />
 
