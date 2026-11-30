@@ -1,6 +1,49 @@
 {
   "items": [
     {
+      "id": "media-jaya-rak",
+      "order": 0,
+      "published": true,
+      "featured": true,
+      "category": "company",
+      "year": "2026",
+      "status": "live",
+      "url": "https://mediajayarak.com",
+      "image": "/images/projects/media-jaya-rak.webp",
+      "cover": false,
+      "stack": [
+        "Astro",
+        "Tailwind CSS",
+        "Hostinger"
+      ],
+      "title": {
+        "id": "Media Jaya Rak",
+        "en": "Media Jaya Rak"
+      },
+      "role": {
+        "id": "Full-Stack Developer",
+        "en": "Full-Stack Developer"
+      },
+      "description": {
+        "id": "Website profil perusahaan untuk produsen rak dan display toko, menampilkan produk, layanan, dan portofolio.",
+        "en": "A company profile website for a manufacturer of racks and store displays, showcasing products, services, and portfolio."
+      },
+      "features": [
+        {
+          "id": "Desain responsif dan modern dengan Astro dan Tailwind CSS.",
+          "en": "Responsive and modern design using Astro and Tailwind CSS."
+        },
+        {
+          "id": "Integrasi formulir kontak untuk permintaan penawaran dan pertanyaan pelanggan.",
+          "en": "Integrated contact form for quote requests and customer inquiries."
+        },
+        {
+          "id": "Optimasi SEO untuk meningkatkan visibilitas di mesin pencari.",
+          "en": "SEO optimization to enhance search engine visibility."
+        }
+      ]
+    },
+    {
       "id": "renaja-app",
       "order": 1,
       "published": true,

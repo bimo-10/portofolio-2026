@@ -53,6 +53,24 @@ function updateScrollUI() {
     const value = clamp((window.innerHeight * 0.62 - rect.top) / rect.height, 0, 1);
     timelineProgress.style.setProperty('--timeline-progress', String(value));
   }
+
+  const timelineItems = Array.from(document.querySelectorAll<HTMLElement>('[data-timeline-item]'));
+  const experienceYear = document.querySelector<HTMLElement>('[data-experience-year]');
+  if (timelineItems.length > 0 && experienceYear) {
+    const marker = scrollTop + window.innerHeight * 0.42;
+    let currentItem = timelineItems[0];
+    for (const item of timelineItems) {
+      if (item.getBoundingClientRect().top + scrollTop <= marker) currentItem = item;
+    }
+    timelineItems.forEach((item) => item.classList.toggle('is-in-view', item === currentItem));
+    const year = currentItem.dataset.year ?? '';
+    if (year && experienceYear.textContent !== year) {
+      experienceYear.textContent = year;
+      experienceYear.classList.remove('is-changing');
+      void experienceYear.offsetWidth;
+      experienceYear.classList.add('is-changing');
+    }
+  }
 }
 
 function requestScrollUpdate() {
@@ -173,6 +191,23 @@ function initCursorLabel() {
     label.classList.remove('is-visible');
     return;
   }
+}
+
+function initContactCurtain() {
+  const contact = document.getElementById('contact');
+  if (!contact || contact.classList.contains('is-revealed')) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        contact.classList.add('is-revealed');
+        observer.disconnect();
+      }
+    },
+    { threshold: 0.08, rootMargin: '0px 0px -12% 0px' },
+  );
+
+  observer.observe(contact);
 }
 
 function initContactForm() {
@@ -362,6 +397,7 @@ function initPage() {
   initCounters();
   initMenu();
   initCursorLabel();
+  initContactCurtain();
   initContactForm();
   updateScrollUI();
 

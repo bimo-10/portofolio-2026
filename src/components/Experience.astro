@@ -1,6 +1,6 @@
 ---
 import SectionKicker from './SectionKicker.astro';
-import { experience, formatPeriod, localize } from '../data/content';
+import { experience, formatPeriod, formatYear, localize } from '../data/content';
 import type { Lang } from '../i18n/utils';
 import { useTranslations } from '../i18n/utils';
 
@@ -20,6 +20,10 @@ const t = useTranslations(lang);
       <aside class="experience-aside">
         <h2 class="display-lg" data-reveal>{t.experience.heading}</h2>
         <p class="lede" data-reveal style="--reveal-delay: 90ms">{t.experience.intro}</p>
+        <div class="experience-year" aria-hidden="true">
+          <span class="experience-year-label">{lang === 'id' ? 'Tahun' : 'Year'}</span>
+          <span class="experience-year-value" data-experience-year>{formatYear(experience[0].start)}</span>
+        </div>
       </aside>
 
       <div class="timeline" data-timeline>
@@ -29,6 +33,8 @@ const t = useTranslations(lang);
           <article
             class:list={['timeline-item', { 'is-current': !item.end }]}
             data-reveal
+            data-timeline-item
+            data-year={formatYear(item.start)}
             style={`--reveal-delay: ${index * 60}ms`}
           >
             <div class="timeline-period">

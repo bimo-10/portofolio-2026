@@ -31,6 +31,7 @@ const localizedProjects = projects.map((project) => ({
   title: localize(project.title, lang),
   role: localize(project.role, lang),
   description: localize(project.description, lang),
+  features: project.features?.map((feature) => feature[lang]) ?? [],
   category: project.category,
   categoryLabel: t.work.filters[project.category],
   year: project.year,

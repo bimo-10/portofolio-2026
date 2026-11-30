@@ -78,6 +78,13 @@ collections:
                 fields:
                   - { label: Indonesia, name: id, widget: text }
                   - { label: English, name: en, widget: text }
+              - label: Fitur / highlight
+                name: features
+                widget: list
+                required: false
+                fields:
+                  - { label: Indonesia, name: id, widget: string }
+                  - { label: English, name: en, widget: string }
 
   - name: profile
     label: Profile & Hero

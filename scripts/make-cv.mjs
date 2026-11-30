@@ -149,6 +149,13 @@ const education = {
 const projects = {
   id: [
     {
+      name: 'Media Jaya Rak',
+      role: 'Full-Stack Developer',
+      year: '2026',
+      desc: 'Website profil perusahaan untuk produsen rak dan display toko, menampilkan produk dan layanan.',
+      stack: 'Astro, Tailwind CSS, Hostinger',
+    },
+    {
       name: 'Renaja',
       role: 'Full-Stack Developer',
       year: '2025',
@@ -192,6 +199,13 @@ const projects = {
     },
   ],
   en: [
+    {
+      name: 'Media Jaya Rak',
+      role: 'Full-Stack Developer',
+      year: '2026',
+      desc: 'A company profile website for a manufacturer of racks and store displays, showcasing products and services.',
+      stack: 'Astro, Tailwind CSS, Hostinger',
+    },
     {
       name: 'Renaja',
       role: 'Full-Stack Developer',

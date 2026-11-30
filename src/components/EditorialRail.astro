@@ -20,6 +20,7 @@ const sections = [
 ---
 
 <nav class="editorial-rail" aria-label="Section navigation">
+  <span class="rail-thread" aria-hidden="true"><span class="rail-thread-fill"></span></span>
   {sections.map((section) => (
     <a
       href={`${base}#${section.id}`}

@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowDown, ArrowUp, ArrowUpRight } from 'lucide-react';
 
 export type WorkCategory = 'web-app' | 'company' | 'growth';
@@ -10,6 +10,7 @@ export interface WorkProject {
   title: string;
   role: string;
   description: string;
+  features: string[];
   category: WorkCategory;
   categoryLabel: string;
   year: string;
@@ -56,6 +57,9 @@ export default function WorkIndex({ projects, labels }: Props) {
   const [filter, setFilter] = useState<Filter>('all');
   const [activeId, setActiveId] = useState(projects[0]?.id ?? '');
   const [showAllMobile, setShowAllMobile] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const manualPreviewRef = useRef(false);
 
   const filtered = useMemo(
     () => projects.filter((project) => filter === 'all' || project.category === filter),
@@ -70,10 +74,37 @@ export default function WorkIndex({ projects, labels }: Props) {
     }
   }, [activeId, filtered]);
 
+  // Scroll-driven preview: the row crossing the viewport center becomes active.
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+
+    const rows = Array.from(root.querySelectorAll<HTMLElement>('[data-project-id]'));
+    if (rows.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (manualPreviewRef.current) return;
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (!visible) return;
+        const id = (visible.target as HTMLElement).dataset.projectId;
+        if (id) setActiveId(id);
+      },
+      { rootMargin: '-32% 0px -52% 0px', threshold: 0 },
+    );
+
+    rows.forEach((row) => observer.observe(row));
+    return () => observer.disconnect();
+  }, [filtered]);
+
+  const activeIndex = active ? filtered.findIndex((project) => project.id === active.id) + 1 : 0;
+  const counter = `${String(activeIndex).padStart(2, '0')} / ${String(filtered.length).padStart(2, '0')}`;
   const resultLabel = labels.resultCount.replace('{count}', String(filtered.length));
 
   return (
-    <div className="work-index">
+    <div className="work-index" ref={rootRef}>
       <div className="work-toolbar">
         <div className="work-filters" role="group" aria-label={labels.filterLabel}>
           {filters.map((key) => {
@@ -93,7 +124,7 @@ export default function WorkIndex({ projects, labels }: Props) {
                   <motion.span
                     layoutId="work-filter-ink"
                     className="work-filter-ink"
-                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 32 }}
                   />
                 )}
                 <span>{labels.filters[key]}</span>
@@ -114,8 +145,21 @@ export default function WorkIndex({ projects, labels }: Props) {
               const rowClass = `work-row${isActive ? ' is-active' : ''}`;
               const commonProps = {
                 className: rowClass,
-                onMouseEnter: () => setActiveId(project.id),
-                onFocus: () => setActiveId(project.id),
+                'data-project-id': project.id,
+                onMouseEnter: () => {
+                  manualPreviewRef.current = true;
+                  setActiveId(project.id);
+                },
+                onMouseLeave: () => {
+                  manualPreviewRef.current = false;
+                },
+                onFocus: () => {
+                  manualPreviewRef.current = true;
+                  setActiveId(project.id);
+                },
+                onBlur: () => {
+                  manualPreviewRef.current = false;
+                },
               };
 
               const content = (
@@ -141,7 +185,7 @@ export default function WorkIndex({ projects, labels }: Props) {
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                  transition={reduceMotion ? { duration: 0 } : { duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                 >
                   {hasPublicLink(project) ? (
                     <a
@@ -190,10 +234,10 @@ export default function WorkIndex({ projects, labels }: Props) {
                         alt={`${active.title} preview`}
                         loading="lazy"
                         decoding="async"
-                        initial={{ opacity: 0, scale: 1.03 }}
-                        animate={{ opacity: 1, scale: 1 }}
+                        initial={{ opacity: 0, scale: 1.04, clipPath: 'inset(0 0 8% 0)' }}
+                        animate={{ opacity: 1, scale: 1, clipPath: 'inset(0 0 0% 0)' }}
                         exit={{ opacity: 0 }}
-                        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                        transition={reduceMotion ? { duration: 0 } : { duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
                       />
                     </AnimatePresence>
                   </div>
@@ -206,7 +250,7 @@ export default function WorkIndex({ projects, labels }: Props) {
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -4 }}
-                    transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                    transition={reduceMotion ? { duration: 0 } : { duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                   >
                     <div className="work-preview-kicker">
                       <span>{active.categoryLabel}</span>
@@ -214,9 +258,17 @@ export default function WorkIndex({ projects, labels }: Props) {
                       <span>{active.year}</span>
                       <span className="work-status">{active.statusLabel}</span>
                       {active.cover && <span>· {labels.cover}</span>}
+                      <span className="work-preview-counter">{counter}</span>
                     </div>
                     <h3 className="work-preview-title">{active.title}</h3>
                     <p className="work-preview-desc">{active.description}</p>
+                    {active.features.length > 0 && (
+                      <ul className="work-preview-features">
+                        {active.features.map((feature, index) => (
+                          <li key={index}>{feature}</li>
+                        ))}
+                      </ul>
+                    )}
                     <div className="work-preview-tags">
                       {active.stack.map((item) => <span className="tag" key={item}>{item}</span>)}
                     </div>
@@ -271,6 +323,13 @@ export default function WorkIndex({ projects, labels }: Props) {
                 </div>
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
+                {project.features.length > 0 && (
+                  <ul className="work-card-features">
+                    {project.features.slice(0, 3).map((feature, index) => (
+                      <li key={index}>{feature}</li>
+                    ))}
+                  </ul>
+                )}
                 <div className="work-card-foot">
                   <div className="work-preview-tags">
                     {project.stack.slice(0, 3).map((item) => (

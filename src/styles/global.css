@@ -652,6 +652,34 @@ svg {
   transform: translateY(-50%);
 }
 
+.rail-thread {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: var(--color-line);
+  overflow: hidden;
+}
+
+.rail-thread-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--color-accent);
+  transform: scaleY(var(--scroll-progress, 0));
+  transform-origin: top;
+  transition: transform 0.1s linear;
+}
+
+.editorial-rail.is-inverted .rail-thread {
+  background: rgba(243, 240, 231, 0.18);
+}
+
+.editorial-rail.is-inverted .rail-thread-fill {
+  background: var(--color-accent-2);
+}
+
 .editorial-rail a {
   display: flex;
   align-items: center;
@@ -1312,6 +1340,52 @@ svg {
   background: currentColor;
 }
 
+.work-preview-counter {
+  margin-left: auto;
+  color: var(--color-muted-2);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.06em;
+}
+
+.work-preview-features,
+.work-card-features {
+  display: grid;
+  gap: 0.32rem;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.work-preview-features li,
+.work-card-features li {
+  position: relative;
+  padding-left: 0.9rem;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.work-preview-features li::before,
+.work-card-features li::before {
+  content: "";
+  position: absolute;
+  top: 0.55em;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.work-card-features {
+  margin-top: 0.55rem;
+}
+
+.work-card-features li {
+  font-size: 0.76rem;
+}
+
 .work-preview-title {
   margin-top: 0.55rem;
   font-size: clamp(1.8rem, 2.8vw, 2.8rem);
@@ -1591,6 +1665,54 @@ svg {
   background: var(--color-accent);
 }
 
+.timeline-item.is-in-view::before {
+  background: var(--color-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 16%, transparent);
+}
+
+.experience-year {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.9rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.experience-year-label {
+  padding-bottom: 0.35rem;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.experience-year-value {
+  color: var(--color-accent);
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 5vw, 5.5rem);
+  font-weight: 450;
+  letter-spacing: -0.06em;
+  line-height: 0.78;
+  font-variant-numeric: tabular-nums;
+}
+
+.experience-year-value.is-changing {
+  animation: year-shift 0.45s var(--ease-editorial);
+}
+
+@keyframes year-shift {
+  from {
+    opacity: 0.2;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .timeline-period {
   display: flex;
   flex-wrap: wrap;
@@ -1837,6 +1959,31 @@ svg {
   text-underline-offset: 3px;
 }
 
+@media (min-width: 901px) {
+  .cert-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    max-width: 58rem;
+    margin-inline: auto;
+    padding-bottom: 3rem;
+  }
+
+  .cert-card {
+    position: sticky;
+    top: calc(6.2rem + var(--stack-index, 0) * 4.8rem);
+    z-index: calc(var(--stack-index, 0) + 1);
+    min-height: 11rem;
+    box-shadow: 0 16px 32px rgba(11, 28, 27, 0.08);
+  }
+
+  .cert-card:hover,
+  .cert-card:focus-within {
+    z-index: 20;
+    box-shadow: 0 18px 38px rgba(11, 28, 27, 0.12), 0.35rem 0.35rem 0 var(--color-accent-3);
+  }
+}
+
 /* ---------- Contact ---------- */
 
 .contact {
@@ -1855,6 +2002,33 @@ svg {
   border-radius: 50%;
   pointer-events: none;
 }
+
+/* Contact reveal is triggered by a small IntersectionObserver in site.ts. */
+.contact::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: clamp(4.5rem, 9vw, 8rem);
+  z-index: 2;
+  border-bottom: 1px solid var(--color-accent);
+  background: var(--color-bg);
+  pointer-events: none;
+  transition: transform 0.9s var(--ease-editorial);
+}
+
+.contact.is-revealed::after {
+  transform: translateY(-100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact::after {
+    display: none;
+  }
+}
+
+
 
 .contact-head {
   display: grid;
@@ -2441,6 +2615,10 @@ html:not(.js) .work-more {
     position: static;
   }
 
+  .experience-year {
+    display: none;
+  }
+
   .about-quote {
     max-width: 34rem;
   }
@@ -2587,6 +2765,22 @@ html:not(.js) .work-more {
 
   .ticker-track {
     animation: none !important;
+  }
+
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    max-width: none;
+    padding-bottom: 0;
+  }
+
+  .cert-card {
+    position: static;
+    top: auto;
+    z-index: auto;
+    min-height: 13rem;
+    transform: none !important;
+    box-shadow: none;
   }
 
   .cursor-label {

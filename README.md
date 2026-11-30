@@ -99,6 +99,11 @@ Palette utama: Petrol Editorial — page background warm paper `#F3F0E7`, sectio
 
 ## Motion & aksesibilitas
 
+- **Work “Living Index”**: preview project berganti mengikuti scroll; hover/focus mengunci preview sementara; counter `01 / 12`.
+- **Experience “Year Rail”**: year marker sticky berubah mengikuti role yang sedang dibaca.
+- **Credentials “Paper Stack”**: kartu sertifikat sticky dan menumpuk seperti kertas di desktop; grid biasa di mobile.
+- **Contact curtain**: band kertas terangkat saat section contact masuk viewport; header ikut inverted.
+- **Rail thread**: garis progress cyan mengikuti scroll di samping kiri.
 - Hero memakai animasi CSS; konten tetap ada di HTML dan terlihat tanpa JavaScript.
 - `prefers-reduced-motion` mematikan parallax, cursor label, ticker, dan reveal panjang.
 - Work index punya padanan keyboard focus; filter memakai `aria-pressed`.

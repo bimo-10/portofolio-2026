@@ -28,6 +28,7 @@ export interface Project {
   title: Localized<string>;
   role: Localized<string>;
   description: Localized<string>;
+  features?: { id: string; en: string }[];
 }
 
 export interface ExperienceItem {
