@@ -1,4 +1,6 @@
 ---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import SectionKicker from './SectionKicker.astro';
 import WorkIndex from './WorkIndex';
 import { projects, localize } from '../data/content';
@@ -11,6 +13,18 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+const publicDir = join(process.cwd(), 'public');
+
+function projectSrcSet(image: string): string {
+  const base = image.replace(/\.webp$/i, '');
+  const relative = base.replace(/^\//, '');
+  const hasVariants =
+    existsSync(join(publicDir, `${relative}-480.webp`)) &&
+    existsSync(join(publicDir, `${relative}-900.webp`));
+  return hasVariants
+    ? `${base}-480.webp 480w, ${base}-900.webp 900w, ${image} 1440w`
+    : '';
+}
 
 const localizedProjects = projects.map((project) => ({
   id: project.id,
@@ -24,6 +38,7 @@ const localizedProjects = projects.map((project) => ({
   statusLabel: t.work.status[project.status],
   url: project.url,
   image: project.image,
+  srcSet: projectSrcSet(project.image),
   cover: project.cover,
   stack: project.stack,
   featured: project.featured,

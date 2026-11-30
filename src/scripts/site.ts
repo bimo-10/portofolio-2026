@@ -267,7 +267,18 @@ document.addEventListener(
   (event) => {
     const langSwitch = (event.target as Element).closest<HTMLAnchorElement>('[data-lang-switch]');
     if (!langSwitch) return;
-    const hash = window.location.hash;
+
+    let hash = window.location.hash;
+    if (!hash) {
+      const marker = window.innerHeight * 0.3;
+      const sections = Array.from(document.querySelectorAll<HTMLElement>('section[id]'));
+      let current = '';
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= marker) current = section.id;
+      }
+      if (current && current !== 'top') hash = `#${current}`;
+    }
+
     if (!hash) return;
     event.preventDefault();
     const href = langSwitch.getAttribute('href') ?? '/';

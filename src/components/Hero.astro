@@ -1,4 +1,6 @@
 ---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import Icon from './Icon.astro';
 import Ticker from './Ticker.astro';
 import { profile, cvHref } from '../data/content';
@@ -12,6 +14,9 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const photoAlt = lang === 'id' ? 'Foto Aji Bimantoro' : 'Portrait of Aji Bimantoro';
+const portraitBase = profile.photo.replace(/\.webp$/i, '').replace(/^\//, '');
+const portraitSmall = `${portraitBase}-450.webp`;
+const hasPortraitVariants = existsSync(join(process.cwd(), 'public', portraitSmall));
 ---
 
 <section id="top" class="hero">
@@ -50,8 +55,8 @@ const photoAlt = lang === 'id' ? 'Foto Aji Bimantoro' : 'Portrait of Aji Bimanto
         <figure class="hero-photo">
           <img
             src={profile.photo}
-            srcset="/images/profile/aji-portrait-450.webp 450w, /images/profile/aji-portrait.webp 900w"
-            sizes="(max-width: 900px) 85vw, 432px"
+            srcset={hasPortraitVariants ? `/${portraitSmall} 450w, ${profile.photo} 900w` : undefined}
+            sizes={hasPortraitVariants ? '(max-width: 900px) 85vw, 432px' : undefined}
             alt={photoAlt}
             width="900"
             height="1125"

@@ -17,6 +17,7 @@ export interface WorkProject {
   statusLabel: string;
   url: string;
   image: string;
+  srcSet: string;
   cover: boolean;
   stack: string[];
   featured: boolean;
@@ -49,11 +50,6 @@ const filters: Filter[] = ['all', 'web-app', 'company', 'growth'];
 
 function hasPublicLink(project: WorkProject): boolean {
   return Boolean(project.url) && project.status !== 'offline' && project.status !== 'campaign';
-}
-
-function imageSrcSet(path: string): string {
-  const base = path.replace(/\.webp$/i, '');
-  return `${base}-480.webp 480w, ${base}-900.webp 900w, ${path} 1440w`;
 }
 
 export default function WorkIndex({ projects, labels }: Props) {
@@ -187,8 +183,8 @@ export default function WorkIndex({ projects, labels }: Props) {
                       <motion.img
                         key={active.id}
                         src={active.image}
-                        srcSet={imageSrcSet(active.image)}
-                        sizes="(max-width: 1080px) 90vw, 42vw"
+                        srcSet={active.srcSet || undefined}
+                        sizes={active.srcSet ? '(max-width: 1080px) 90vw, 42vw' : undefined}
                         width="1440"
                         height="900"
                         alt={`${active.title} preview`}
@@ -256,8 +252,8 @@ export default function WorkIndex({ projects, labels }: Props) {
               <div className="work-card-image">
                 <img
                   src={project.image}
-                  srcSet={imageSrcSet(project.image)}
-                  sizes="(max-width: 640px) calc(100vw - 2.5rem), 45vw"
+                  srcSet={project.srcSet || undefined}
+                  sizes={project.srcSet ? '(max-width: 640px) calc(100vw - 2.5rem), 45vw' : undefined}
                   width="1440"
                   height="900"
                   alt={`${project.title} preview`}
