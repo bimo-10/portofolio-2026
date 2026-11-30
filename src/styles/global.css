@@ -1,19 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f3f0e7;
-  --color-paper-2: #eae6da;
-  --color-paper-3: #ded9cc;
-  --color-ink: #101a1a;
-  --color-ink-2: #1a2625;
-  --color-muted: #5a655e;
-  --color-muted-2: #5a655e;
-  --color-line: #d5d1c5;
-  --color-line-dark: #2b3836;
-  --color-accent: #0e6f73;
+  --color-bg: #dcebe7;
+  --color-bg-2: #cfe3de;
+  --color-bg-3: #c2d8d2;
+  --color-surface: #f4f0e7;
+  --color-surface-2: #ebe6da;
+  --color-paper: #f4f0e7;
+  --color-paper-2: #ebe6da;
+  --color-paper-3: #c2d8d2;
+  --color-ink: #0b1c1b;
+  --color-ink-2: #142926;
+  --color-muted: #4f665f;
+  --color-muted-2: #4f665f;
+  --color-line: #b9d3cc;
+  --color-line-dark: #25423e;
+  --color-accent: #0b5d61;
   --color-accent-2: #8fd6d4;
-  --color-accent-3: #c9e2de;
-  --color-olive: #4c564d;
+  --color-accent-3: #b9dcd6;
+  --color-olive: #3e514a;
+  --color-deep: #0b3e3f;
   --font-display: "Fraunces Variable", Georgia, serif;
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
@@ -25,9 +31,10 @@
   --shell: 1280px;
   --gutter: clamp(1.25rem, 4vw, 4rem);
   --section-y: clamp(5rem, 10vw, 9rem);
-  --accent: #0e6f73;
-  --paper: #f3f0e7;
-  --ink: #101a1a;
+  --accent: #0b5d61;
+  --paper: #f4f0e7;
+  --ink: #0b1c1b;
+  --bg: #dcebe7;
 }
 
 * {
@@ -37,13 +44,13 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 6rem;
-  background: var(--color-paper);
+  background: var(--color-bg);
 }
 
 body {
   margin: 0;
   min-width: 320px;
-  background: var(--color-paper);
+  background: var(--color-bg);
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-size: 16px;
@@ -116,11 +123,11 @@ svg {
 }
 
 .section--paper-2 {
-  background: var(--color-paper-2);
+  background: var(--color-bg-2);
 }
 
 .section--ink {
-  background: var(--color-ink);
+  background: var(--color-deep);
   color: var(--color-paper);
 }
 
@@ -337,7 +344,7 @@ svg {
   top: 0;
   z-index: 30;
   border-bottom: 1px solid transparent;
-  background: color-mix(in srgb, var(--color-paper) 96%, transparent);
+  background: color-mix(in srgb, var(--color-bg) 96%, transparent);
   transition:
     border-color 0.3s ease,
     background-color 0.3s ease;
@@ -345,12 +352,12 @@ svg {
 
 .site-header.is-scrolled {
   border-color: var(--color-line);
-  background: color-mix(in srgb, var(--color-paper) 97%, transparent);
+  background: color-mix(in srgb, var(--color-bg) 97%, transparent);
 }
 
 .site-header.is-inverted {
   border-color: rgba(243, 240, 231, 0.14);
-  background: color-mix(in srgb, var(--color-ink) 96%, transparent);
+  background: color-mix(in srgb, var(--color-deep) 96%, transparent);
   color: var(--color-paper);
 }
 
@@ -360,7 +367,7 @@ svg {
 }
 
 .site-header.is-inverted .desktop-nav a {
-  color: rgba(243, 240, 231, 0.52);
+  color: rgba(243, 240, 231, 0.65);
 }
 
 .site-header.is-inverted .desktop-nav a:hover,
@@ -374,7 +381,7 @@ svg {
 }
 
 .site-header.is-inverted .lang-switch a {
-  color: rgba(243, 240, 231, 0.5);
+  color: rgba(243, 240, 231, 0.65);
 }
 
 .site-header.is-inverted .lang-switch a[aria-current="true"] {
@@ -554,7 +561,7 @@ svg {
   margin: 0;
   padding: 0;
   border: 0;
-  background: var(--color-paper);
+  background: var(--color-surface);
   color: var(--color-ink);
 }
 
@@ -670,7 +677,7 @@ svg {
 }
 
 .editorial-rail.is-inverted a {
-  color: rgba(243, 240, 231, 0.55);
+  color: rgba(243, 240, 231, 0.68);
 }
 
 .editorial-rail.is-inverted a:hover,
@@ -964,7 +971,7 @@ svg {
   overflow: hidden;
   border-top: 1px solid var(--color-ink);
   border-bottom: 1px solid var(--color-ink);
-  background: var(--color-ink);
+  background: var(--color-deep);
   color: var(--color-paper);
 }
 
@@ -1868,7 +1875,7 @@ svg {
 }
 
 .contact-head .lede {
-  color: rgba(243, 240, 231, 0.62);
+  color: rgba(243, 240, 231, 0.68);
   font-size: 0.98rem;
 }
 
@@ -1898,7 +1905,7 @@ svg {
 .contact-email-label {
   display: block;
   margin-bottom: 0.55rem;
-  color: rgba(243, 240, 231, 0.58);
+  color: rgba(243, 240, 231, 0.65);
   font-family: var(--font-mono);
   font-size: 0.58rem;
   letter-spacing: 0.1em;
@@ -1920,7 +1927,7 @@ svg {
 }
 
 .contact-link-row span:first-child {
-  color: rgba(243, 240, 231, 0.58);
+  color: rgba(243, 240, 231, 0.65);
   font-family: var(--font-mono);
   font-size: 0.56rem;
   letter-spacing: 0.08em;
@@ -1946,7 +1953,7 @@ svg {
   margin-top: 0.8rem;
   border: 0;
   background: transparent;
-  color: rgba(243, 240, 231, 0.5);
+  color: rgba(243, 240, 231, 0.65);
   font-family: var(--font-mono);
   font-size: 0.56rem;
   letter-spacing: 0.06em;
@@ -1976,7 +1983,7 @@ svg {
 }
 
 .form-field label {
-  color: rgba(243, 240, 231, 0.58);
+  color: rgba(243, 240, 231, 0.65);
   font-family: var(--font-mono);
   font-size: 0.56rem;
   letter-spacing: 0.09em;
@@ -2003,7 +2010,7 @@ svg {
 
 .form-field input::placeholder,
 .form-field textarea::placeholder {
-  color: rgba(243, 240, 231, 0.5);
+  color: rgba(243, 240, 231, 0.65);
 }
 
 .form-field input:focus,
@@ -2021,7 +2028,7 @@ svg {
 }
 
 .form-note {
-  color: rgba(243, 240, 231, 0.5);
+  color: rgba(243, 240, 231, 0.68);
   font-family: var(--font-mono);
   font-size: 0.54rem;
   letter-spacing: 0.04em;
@@ -2053,7 +2060,7 @@ svg {
   padding-top: clamp(2.5rem, 5vw, 4rem);
   padding-bottom: 2rem;
   border-top: 1px solid rgba(243, 240, 231, 0.16);
-  background: var(--color-ink);
+  background: var(--color-deep);
   color: rgba(243, 240, 231, 0.65);
 }
 
@@ -2100,13 +2107,13 @@ svg {
 .footer-note {
   max-width: 20rem;
   margin-top: 0.8rem;
-  color: rgba(243, 240, 231, 0.58);
+  color: rgba(243, 240, 231, 0.68);
   font-size: 0.8rem;
   line-height: 1.6;
 }
 
 .footer-col h3 {
-  color: rgba(243, 240, 231, 0.55);
+  color: rgba(243, 240, 231, 0.68);
   font-family: var(--font-mono);
   font-size: 0.56rem;
   font-weight: 500;
@@ -2124,7 +2131,7 @@ svg {
 
 .footer-col a,
 .footer-col li {
-  color: rgba(243, 240, 231, 0.64);
+  color: rgba(243, 240, 231, 0.72);
   font-size: 0.8rem;
 }
 
@@ -2140,7 +2147,7 @@ svg {
   gap: 1rem;
   padding-top: 1.2rem;
   border-top: 1px solid rgba(243, 240, 231, 0.12);
-  color: rgba(243, 240, 231, 0.5);
+  color: rgba(243, 240, 231, 0.68);
   font-family: var(--font-mono);
   font-size: 0.55rem;
   letter-spacing: 0.04em;
@@ -2171,7 +2178,7 @@ svg {
   padding: 0.45rem;
   border: 1px solid rgba(243, 240, 231, 0.14);
   border-radius: 1rem;
-  background: color-mix(in srgb, var(--color-ink) 94%, transparent);
+  background: color-mix(in srgb, var(--color-deep) 94%, transparent);
   box-shadow: 0 12px 30px rgba(22, 20, 17, 0.18);
   transform: translateY(140%);
   transition: transform 0.5s var(--ease-editorial);

@@ -89,7 +89,7 @@ Project dengan `status: offline` atau `campaign` tidak akan menampilkan link pub
 
 ## Palet
 
-Palette utama: Petrol Editorial — warm paper `#F3F0E7`, ink `#101A1A`, petrol cyan `#0E6F73`, aqua `#8FD6D4`, cyan soft `#C9E2DE`, sage `#5E6B64`. Hindari gradient biru-ungu, neon glow, dan glassmorphism agar tidak terasa seperti template AI.
+Palette utama: Petrol Editorial — page background pale cyan `#DCEBE7`, section `#CFE3DE`, off-white card `#F4F0E7`, ink `#0B1C1B`, petrol cyan `#0B5D61`, aqua `#8FD6D4`, muted `#4F665F`, line `#B9D3CC`, contact/footer `#0B3E3F`. Hindari gradient biru-ungu, neon glow, dan glassmorphism agar tidak terasa seperti template AI.
 
 ## Catatan privasi
 
@@ -107,7 +107,7 @@ Palette utama: Petrol Editorial — warm paper `#F3F0E7`, ink `#101A1A`, petrol 
 
 ## Kredit aset
 
-- Avatar profil adalah ilustrasi 3D-style buatan lokal (`scripts/avatar-source.svg`), bukan foto. Foto formal tetap tersimpan sebagai cadangan di `public/images/profile/aji-portrait.webp`.
+- Foto profil menggunakan foto pribadi dengan background Arsenal dihapus dan dikomposisikan ke background cyan/paper. File foto asli tidak disertakan di repo. Foto formal lama tetap tersimpan di `public/images/profile/aji-portrait.webp` sebagai cadangan.
 - Screenshot project diambil dari website publik masing-masing.
 - Project cover untuk Sanwa, Creatives IP, Enviro Facility, dan Dewa Rackindo adalah visual editorial, bukan screenshot asli.
 - Ikon UI menggunakan [Lucide](https://lucide.dev).

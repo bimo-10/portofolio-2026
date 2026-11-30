@@ -9,7 +9,7 @@ export const ui = {
     },
     actions: {
       viewWork: 'Lihat karya',
-      downloadCv: 'Download CV',
+      downloadCv: 'Unduh CV',
       cvShort: 'CV',
       viewLive: 'Lihat website',
       contact: 'Hubungi saya',
@@ -20,7 +20,7 @@ export const ui = {
     },
     hero: {
       eyebrow: 'Portofolio 2026 — Sidoarjo, Indonesia',
-      scroll: 'Scroll untuk menjelajah',
+      scroll: 'Gulir untuk menjelajah',
     },
     sections: {
       work: 'Karya Pilihan',
@@ -32,13 +32,13 @@ export const ui = {
     work: {
       heading: 'Website yang sudah live, bukan sekadar konsep.',
       intro:
-        'Saya terlibat dari desain dan development sampai campaign yang membuat website benar-benar bekerja.',
-      hint: 'Hover atau fokuskan project untuk melihat preview. Klik untuk membuka website.',
+        'Saya menangani proses dari desain dan pengembangan sampai kampanye digital yang membuat website benar-benar bekerja.',
+      hint: 'Arahkan kursor atau fokuskan proyek untuk melihat pratinjau. Klik untuk membuka website.',
       filters: {
         all: 'Semua',
-        'web-app': 'Web Apps',
-        company: 'Company Sites',
-        growth: 'Growth',
+        'web-app': 'Aplikasi Web',
+        company: 'Website Perusahaan',
+        growth: 'Pemasaran',
       },
       status: {
         live: 'Live',
@@ -48,32 +48,32 @@ export const ui = {
         campaign: 'Kampanye',
       },
       labels: {
-        cover: 'Project cover',
+        cover: 'Cover proyek',
         role: 'Peran',
         year: 'Tahun',
-        stack: 'Stack',
-        viewProject: 'Buka project',
-        empty: 'Belum ada project di kategori ini.',
-        noLink: 'Tidak ada link publik',
-        filterLabel: 'Filter project',
-        resultCount: '{count} project ditampilkan.',
-        showAll: 'Lihat semua {count} project',
+        stack: 'Teknologi',
+        viewProject: 'Buka proyek',
+        empty: 'Belum ada proyek di kategori ini.',
+        noLink: 'Tidak ada tautan publik',
+        filterLabel: 'Filter proyek',
+        resultCount: '{count} proyek ditampilkan.',
+        showAll: 'Lihat semua {count} proyek',
         showLess: 'Tampilkan lebih sedikit',
       },
     },
     about: {
-      heading: 'Dari database sampai campaign.',
+      heading: 'Dari database sampai kampanye.',
       build: 'Build',
       grow: 'Grow',
       soft: 'Soft skills',
       languages: 'Bahasa',
       quote:
-        'Saya suka project yang punya tujuan jelas: dipakai orang, ditemukan orang, dan memberi hasil.',
+        'Saya menyukai proyek yang punya tujuan jelas: dipakai orang, ditemukan orang, dan memberi hasil.',
     },
     experience: {
       heading: 'Perjalanan yang membentuk cara saya bekerja.',
       intro:
-        'Dari IT support dan full-stack development sampai campaign yang mendatangkan hasil.',
+        'Dari IT support dan pengembangan full-stack sampai kampanye yang mendatangkan hasil.',
       present: 'Sekarang',
     },
     credentials: {
@@ -87,10 +87,10 @@ export const ui = {
       grade: 'IPK',
     },
     contact: {
-      headingLead: 'Punya project?',
+      headingLead: 'Punya proyek?',
       headingAccent: 'Mari bicarakan.',
       intro:
-        'Saya terbuka untuk peluang full-time, freelance, dan kolaborasi di persimpangan web development dan digital marketing.',
+        'Saya terbuka untuk peluang penuh waktu, freelance, dan kolaborasi yang menggabungkan pengembangan web dan digital marketing.',
       email: 'Email',
       linkedin: 'LinkedIn',
       location: 'Lokasi',
@@ -102,7 +102,7 @@ export const ui = {
         message: 'Pesan',
         namePlaceholder: 'Nama Anda',
         emailPlaceholder: 'nama@email.com',
-        messagePlaceholder: 'Ceritakan project atau posisi yang sedang Anda cari...',
+        messagePlaceholder: 'Ceritakan proyek atau posisi yang sedang Anda cari...',
         submit: 'Kirim pesan',
         sending: 'Mengirim...',
         success: 'Terima kasih! Pesan Anda sudah terkirim.',
@@ -114,7 +114,7 @@ export const ui = {
       navigate: 'Navigasi',
       connect: 'Terhubung',
       rights: '© 2026 Aji Bimantoro. Semua hak dilindungi.',
-      built: 'Dibangun dengan Astro, React, dan motion.',
+      built: 'Dibangun dengan Astro, React, dan animasi.',
       top: 'Kembali ke atas',
     },
     lang: {
@@ -170,7 +170,7 @@ export const ui = {
     work: {
       heading: 'Live websites, not just concepts.',
       intro:
-        'I work from design and development through the campaigns that make a website actually perform.',
+        'I handle the process from design and development through the digital campaigns that make a website actually perform.',
       hint: 'Hover or focus a project to preview it. Click to open the live website.',
       filters: {
         all: 'All',
@@ -189,7 +189,7 @@ export const ui = {
         cover: 'Project cover',
         role: 'Role',
         year: 'Year',
-        stack: 'Stack',
+        stack: 'Tech stack',
         viewProject: 'Open project',
         empty: 'No projects in this category yet.',
         noLink: 'No public link',
@@ -206,7 +206,7 @@ export const ui = {
       soft: 'Soft skills',
       languages: 'Languages',
       quote:
-        'I like projects with a clear purpose: used by people, found by people, and delivering results.',
+        'I like projects with a clear purpose: built for people, found by people, and delivering results.',
     },
     experience: {
       heading: 'The journey that shaped how I work.',
@@ -228,7 +228,7 @@ export const ui = {
       headingLead: 'Have a project?',
       headingAccent: 'Let’s talk.',
       intro:
-        'I’m open to full-time roles, freelance projects, and collaborations across web development and digital marketing.',
+        'I’m open to full-time roles, freelance projects, and collaborations that combine web development and digital marketing.',
       email: 'Email',
       linkedin: 'LinkedIn',
       location: 'Location',

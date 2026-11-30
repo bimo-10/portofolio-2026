@@ -2,7 +2,10 @@
   "groups": [
     {
       "id": "build",
-      "label": { "id": "Build", "en": "Build" },
+      "label": {
+        "id": "Build",
+        "en": "Build"
+      },
       "items": [
         "JavaScript",
         "TypeScript",
@@ -26,7 +29,10 @@
     },
     {
       "id": "grow",
-      "label": { "id": "Grow", "en": "Grow" },
+      "label": {
+        "id": "Grow",
+        "en": "Grow"
+      },
       "items": [
         "Google Ads",
         "Meta Ads",
@@ -45,17 +51,29 @@
     }
   ],
   "soft": {
-    "id": "Analytical Thinking, Problem Solving, Attention to Detail, Team Collaboration, Time Management, Communication",
+    "id": "Berpikir analitis, pemecahan masalah, perhatian pada detail, kolaborasi tim, manajemen waktu, dan komunikasi.",
     "en": "Analytical Thinking, Problem Solving, Attention to Detail, Team Collaboration, Time Management, Communication"
   },
   "languages": [
     {
-      "name": { "id": "Bahasa Indonesia", "en": "Indonesian" },
-      "level": { "id": "Native", "en": "Native" }
+      "name": {
+        "id": "Bahasa Indonesia",
+        "en": "Indonesian"
+      },
+      "level": {
+        "id": "Native",
+        "en": "Native"
+      }
     },
     {
-      "name": { "id": "English", "en": "English" },
-      "level": { "id": "Intermediate", "en": "Intermediate" }
+      "name": {
+        "id": "English",
+        "en": "English"
+      },
+      "level": {
+        "id": "Intermediate",
+        "en": "Intermediate"
+      }
     }
   ]
 }

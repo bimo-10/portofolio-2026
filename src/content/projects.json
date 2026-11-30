@@ -26,7 +26,7 @@
       },
       "description": {
         "id": "Platform sewa perlengkapan bayi dan mainan anak dengan katalog, transaksi, dan pengelolaan operasional.",
-        "en": "A baby gear and toy rental platform with catalog, transactions, and operational management."
+        "en": "A baby gear and toy rental platform with a catalog, transactions, and operational management."
       }
     },
     {
@@ -54,7 +54,7 @@
         "en": "Full-Stack Developer"
       },
       "description": {
-        "id": "Marketplace sewa-jual barang berkualitas dengan pengalaman belanja yang ringkas dan ramah pengguna.",
+        "id": "Platform jual-beli dan sewa barang berkualitas dengan pengalaman belanja yang ringkas dan ramah pengguna.",
         "en": "A rental and resale marketplace with a streamlined, user-friendly shopping experience."
       }
     },
@@ -83,7 +83,7 @@
         "en": "Full-Stack Developer"
       },
       "description": {
-        "id": "Website HR technology untuk absensi, payroll, dan pengelolaan tim dalam satu dasbor.",
+        "id": "Website teknologi HR untuk absensi, payroll, dan pengelolaan tim dalam satu dasbor.",
         "en": "An HR technology website for attendance, payroll, and team management in one dashboard."
       }
     },
@@ -112,7 +112,7 @@
         "en": "Full-Stack Developer"
       },
       "description": {
-        "id": "Company profile untuk layanan penerbangan, kargo, dan misi khusus ke destinasi terpencil di Indonesia.",
+        "id": "Profil perusahaan untuk layanan penerbangan, kargo, dan misi khusus ke destinasi terpencil di Indonesia.",
         "en": "A company profile for charter flights, cargo, and special missions to Indonesia's most remote destinations."
       }
     },
@@ -141,7 +141,7 @@
         "en": "Full-Stack Developer"
       },
       "description": {
-        "id": "ERP internal untuk inventori, purchasing, finance, dan alur kerja operasional.",
+        "id": "ERP internal untuk inventori, pengadaan, keuangan, dan alur kerja operasional.",
         "en": "An internal ERP for inventory, purchasing, finance, and operational workflows."
       }
     },
@@ -199,7 +199,7 @@
         "en": "Web Developer & Digital Marketer"
       },
       "description": {
-        "id": "Website travel umrah dengan kampanye Meta Ads, keyword research, dan artikel SEO untuk meningkatkan traffic dan konversi.",
+        "id": "Website travel umrah dengan kampanye Meta Ads, riset kata kunci, dan artikel SEO untuk meningkatkan traffic dan konversi.",
         "en": "An Umrah travel website supported by Meta Ads campaigns, keyword research, and SEO articles to grow traffic and conversions."
       }
     },
@@ -228,7 +228,7 @@
         "en": "Web Developer"
       },
       "description": {
-        "id": "Portal booking dan pengalaman klien untuk ekosistem travel Cahaya Madinah.",
+        "id": "Portal pemesanan dan pengalaman klien untuk ekosistem travel Cahaya Madinah.",
         "en": "A booking portal and client experience for the Cahaya Madinah travel ecosystem."
       }
     },
@@ -257,7 +257,7 @@
         "en": "Web Developer"
       },
       "description": {
-        "id": "Corporate website untuk layanan fasilitas lingkungan dengan fokus pada kejelasan dan kepercayaan.",
+        "id": "Website korporat untuk layanan fasilitas lingkungan dengan fokus pada kejelasan dan kepercayaan.",
         "en": "A corporate website for environmental facility services, focused on clarity and trust."
       }
     },
@@ -316,7 +316,7 @@
         "en": "Digital Marketing"
       },
       "description": {
-        "id": "Perencanaan konten, iklan Google/Meta/TikTok, SEO, dan operasional Shopee untuk brand retail.",
+        "id": "Perencanaan konten, iklan Google/Meta/TikTok, SEO, dan operasional Shopee untuk merek retail.",
         "en": "Content planning, Google/Meta/TikTok ads, SEO, and Shopee operations for a retail brand."
       }
     }

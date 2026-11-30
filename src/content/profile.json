@@ -6,37 +6,46 @@
     "id": "Sidoarjo, Jawa Timur, Indonesia",
     "en": "Sidoarjo, East Java, Indonesia"
   },
-  "photo": "/images/profile/aji-3d.webp",
+  "photo": "/images/profile/aji-photo.webp",
   "headline": {
     "id": "Full-Stack Developer & Digital Marketer",
     "en": "Full-Stack Developer & Digital Marketer"
   },
   "tagline": {
-    "id": "Saya membangun website yang tidak hanya rapi di balik layar, tapi juga mendatangkan traffic, leads, dan penjualan.",
-    "en": "I build websites that don't just work behind the scenes — they bring traffic, leads, and sales."
+    "id": "Saya membangun website yang bukan hanya tampil rapi, tetapi juga mendatangkan traffic, leads, dan penjualan.",
+    "en": "I build websites that don't just look polished — they bring in traffic, leads, and sales."
   },
   "bio": {
     "id": [
-      "Saya Aji Bimantoro, lulusan Teknik Informatika UPN Veteran Jawa Timur yang bergerak di persimpangan pengembangan web dan digital marketing.",
-      "Pengalaman saya mencakup membangun ERP, company profile, dan platform e-commerce dengan Next.js, React, PHP, Laravel, dan Ruby on Rails — sekaligus merancang kampanye Google Ads, Meta Ads, SEO, dan konten yang mendatangkan traffic."
+      "Saya Aji Bimantoro, lulusan Teknik Informatika UPN Veteran Jawa Timur yang menggabungkan pengembangan web dan digital marketing.",
+      "Saya telah membangun ERP, profil perusahaan, dan platform e-commerce dengan Next.js, React, PHP, Laravel, dan Ruby on Rails — sekaligus merancang kampanye Google Ads, Meta Ads, SEO, dan konten yang mendatangkan traffic."
     ],
     "en": [
-      "I'm Aji Bimantoro, an Informatics Engineering graduate from UPN Veteran East Java working at the intersection of web development and digital marketing.",
-      "My experience spans building ERPs, company profiles, and e-commerce platforms with Next.js, React, PHP, Laravel, and Ruby on Rails — alongside Google Ads, Meta Ads, SEO, and content campaigns that bring in traffic."
+      "I'm Aji Bimantoro, an Informatics Engineering graduate from UPN Veteran East Java who combines web development and digital marketing.",
+      "I have built ERPs, company profiles, and e-commerce platforms with Next.js, React, PHP, Laravel, and Ruby on Rails — while planning Google Ads, Meta Ads, SEO, and content campaigns that bring in traffic."
     ]
   },
   "stats": [
     {
       "value": "10+",
-      "label": { "id": "Website diluncurkan", "en": "Websites shipped" }
+      "label": {
+        "id": "Website diluncurkan",
+        "en": "Websites shipped"
+      }
     },
     {
       "value": "5",
-      "label": { "id": "Perusahaan", "en": "Companies" }
+      "label": {
+        "id": "Perusahaan",
+        "en": "Companies"
+      }
     },
     {
       "value": "2",
-      "label": { "id": "Disiplin", "en": "Disciplines" }
+      "label": {
+        "id": "Disiplin",
+        "en": "Disciplines"
+      }
     }
   ]
 }
