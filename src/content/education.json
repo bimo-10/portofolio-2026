@@ -1,6 +1,22 @@
 {
   "items": [
     {
+      "id": "sma-hang-tuah-2",
+      "institution": "SMA Hang Tuah 2 Sidoarjo",
+      "location": "Sidoarjo, Indonesia",
+      "start": "2010-07-01",
+      "end": "2013-06-30",
+      "degree": {
+        "id": "Sekolah Menengah Atas",
+        "en": "Senior High School"
+      },
+      "grade": "",
+      "highlights": {
+        "id": [],
+        "en": []
+      }
+    },
+    {
       "id": "upn-veteran-jatim",
       "institution": "UPN Veteran Jawa Timur",
       "location": "Surabaya, Indonesia",
@@ -26,22 +42,6 @@
           "HTML",
           "JavaScript"
         ]
-      }
-    },
-    {
-      "id": "sma-hang-tuah-2",
-      "institution": "SMA Hang Tuah 2 Sidoarjo",
-      "location": "Sidoarjo, Indonesia",
-      "start": "2010-07-01",
-      "end": "2013-06-30",
-      "degree": {
-        "id": "Sekolah Menengah Atas",
-        "en": "Senior High School"
-      },
-      "grade": "",
-      "highlights": {
-        "id": [],
-        "en": []
       }
     }
   ]

@@ -89,7 +89,7 @@ Project dengan `status: offline` atau `campaign` tidak akan menampilkan link pub
 
 ## Palet
 
-Palette utama: Petrol Editorial — page background pale cyan `#DCEBE7`, section `#CFE3DE`, off-white card `#F4F0E7`, ink `#0B1C1B`, petrol cyan `#0B5D61`, aqua `#8FD6D4`, muted `#4F665F`, line `#B9D3CC`, contact/footer `#0B3E3F`. Hindari gradient biru-ungu, neon glow, dan glassmorphism agar tidak terasa seperti template AI.
+Palette utama: Petrol Editorial — page background warm paper `#F3F0E7`, section `#EAE6DA`, card `#FBF7EE`, ink `#0B1C1B`, petrol cyan `#0B5D61`, aqua `#8FD6D4`, muted `#5E655D`, line `#D8D2C5`, contact/footer `#0B3E3F`. Hindari gradient biru-ungu, neon glow, dan glassmorphism agar tidak terasa seperti template AI.
 
 ## Catatan privasi
 

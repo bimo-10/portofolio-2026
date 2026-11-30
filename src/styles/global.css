@@ -1,23 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #dcebe7;
-  --color-bg-2: #cfe3de;
-  --color-bg-3: #c2d8d2;
-  --color-surface: #f4f0e7;
-  --color-surface-2: #ebe6da;
-  --color-paper: #f4f0e7;
-  --color-paper-2: #ebe6da;
-  --color-paper-3: #c2d8d2;
+  --color-bg: #f3f0e7;
+  --color-bg-2: #eae6da;
+  --color-bg-3: #e1dacb;
+  --color-surface: #fbf7ee;
+  --color-surface-2: #f0ebe1;
+  --color-paper: #fbf7ee;
+  --color-paper-2: #f0ebe1;
+  --color-paper-3: #e1dacb;
   --color-ink: #0b1c1b;
-  --color-ink-2: #142926;
-  --color-muted: #4f665f;
-  --color-muted-2: #4f665f;
-  --color-line: #b9d3cc;
-  --color-line-dark: #25423e;
+  --color-ink-2: #1a2421;
+  --color-muted: #5e655d;
+  --color-muted-2: #5e655d;
+  --color-line: #d8d2c5;
+  --color-line-dark: #3a352d;
   --color-accent: #0b5d61;
   --color-accent-2: #8fd6d4;
-  --color-accent-3: #b9dcd6;
+  --color-accent-3: #c9e2de;
   --color-olive: #3e514a;
   --color-deep: #0b3e3f;
   --font-display: "Fraunces Variable", Georgia, serif;
@@ -32,9 +32,9 @@
   --gutter: clamp(1.25rem, 4vw, 4rem);
   --section-y: clamp(5rem, 10vw, 9rem);
   --accent: #0b5d61;
-  --paper: #f4f0e7;
+  --paper: #fbf7ee;
   --ink: #0b1c1b;
-  --bg: #dcebe7;
+  --bg: #f3f0e7;
 }
 
 * {
@@ -1132,7 +1132,7 @@ svg {
   position: absolute;
   inset: 0 -1rem;
   z-index: -1;
-  background: var(--color-paper-2);
+  background: var(--color-surface);
   opacity: 0;
   transition: opacity 0.3s ease;
 }

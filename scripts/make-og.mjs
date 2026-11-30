@@ -12,23 +12,23 @@ const html = `<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}html,body{margin:0;padding:0;width:1200px;height:630px;overflow:hidden;background:#dcebe7;font-family:Inter,sans-serif;color:#101a1a}
-.canvas{position:relative;width:1200px;height:630px;overflow:hidden;background:#dcebe7}
-.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(11,28,27,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(11,28,27,.08) 1px,transparent 1px);background-size:75px 75px;opacity:.5}
-.top{position:absolute;top:42px;left:58px;right:58px;display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#4f665f}
+*{box-sizing:border-box}html,body{margin:0;padding:0;width:1200px;height:630px;overflow:hidden;background:#f3f0e7;font-family:Inter,sans-serif;color:#101a1a}
+.canvas{position:relative;width:1200px;height:630px;overflow:hidden;background:#f3f0e7}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(11,28,27,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(11,28,27,.06) 1px,transparent 1px);background-size:75px 75px;opacity:.5}
+.top{position:absolute;top:42px;left:58px;right:58px;display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#5e655d}
 .eyebrow{display:flex;align-items:center;gap:8px}.dot{width:7px;height:7px;border-radius:50%;background:#0b5d61}
 .left{position:absolute;left:58px;bottom:66px;width:690px}
 h1{font-family:Fraunces,serif;font-weight:450;font-size:108px;line-height:.84;letter-spacing:-.06em;margin:0}
 h1 em{color:#0b5d61;font-style:italic}
 .role{margin-top:22px;font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#101a1a;display:flex;gap:9px;align-items:center}
 .role::before{content:'';width:7px;height:7px;border-radius:50%;background:#0b5d61}
-.tagline{max-width:560px;margin-top:17px;color:#4f665f;font-size:18px;line-height:1.5}
-.bottom{position:absolute;left:58px;bottom:34px;display:flex;gap:22px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#4f665f}
-.photo-wrap{position:absolute;right:58px;top:72px;width:360px;height:486px;border:1px solid #101a1a;background:#f4f0e7;box-shadow:16px 16px 0 #b9dcd6}
+.tagline{max-width:560px;margin-top:17px;color:#5e655d;font-size:18px;line-height:1.5}
+.bottom{position:absolute;left:58px;bottom:34px;display:flex;gap:22px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#5e655d}
+.photo-wrap{position:absolute;right:58px;top:72px;width:360px;height:486px;border:1px solid #101a1a;background:#fbf7ee;box-shadow:16px 16px 0 #b9dcd6}
 .photo-wrap::before{content:'';position:absolute;inset:9px;border:1px solid rgba(247,242,232,.6);z-index:2;pointer-events:none}
 .photo{width:100%;height:100%;overflow:hidden}
 .photo img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
-.stamp{position:absolute;right:0;bottom:0;background:#101a1a;color:#dcebe7;padding:9px 12px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;z-index:3}
+.stamp{position:absolute;right:0;bottom:0;background:#101a1a;color:#f3f0e7;padding:9px 12px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;z-index:3}
 </style>
 </head>
 <body>
