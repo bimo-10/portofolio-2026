@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f7f2e8;
-  --color-paper-2: #f0e7d7;
-  --color-paper-3: #e8dcc8;
-  --color-ink: #161411;
-  --color-ink-2: #232019;
-  --color-muted: #6e675c;
-  --color-muted-2: #6f675c;
-  --color-line: #d8cfc0;
-  --color-line-dark: #3a352d;
-  --color-accent: #b23a0a;
-  --color-accent-2: #e8c9b4;
-  --color-accent-3: #f3ddce;
-  --color-olive: #3e4a3d;
+  --color-paper: #f3f0e7;
+  --color-paper-2: #eae6da;
+  --color-paper-3: #ded9cc;
+  --color-ink: #101a1a;
+  --color-ink-2: #1a2625;
+  --color-muted: #5a655e;
+  --color-muted-2: #5a655e;
+  --color-line: #d5d1c5;
+  --color-line-dark: #2b3836;
+  --color-accent: #0e6f73;
+  --color-accent-2: #8fd6d4;
+  --color-accent-3: #c9e2de;
+  --color-olive: #4c564d;
   --font-display: "Fraunces Variable", Georgia, serif;
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
@@ -25,9 +25,9 @@
   --shell: 1280px;
   --gutter: clamp(1.25rem, 4vw, 4rem);
   --section-y: clamp(5rem, 10vw, 9rem);
-  --accent: #b23a0a;
-  --paper: #f7f2e8;
-  --ink: #161411;
+  --accent: #0e6f73;
+  --paper: #f3f0e7;
+  --ink: #101a1a;
 }
 
 * {
@@ -177,7 +177,7 @@ svg {
 }
 
 .section-kicker--dark {
-  color: rgba(247, 242, 232, 0.62);
+  color: rgba(243, 240, 231, 0.62);
 }
 
 .section-kicker--dark .num {
@@ -185,7 +185,7 @@ svg {
 }
 
 .section-kicker--dark .line {
-  background: rgba(247, 242, 232, 0.18);
+  background: rgba(243, 240, 231, 0.18);
 }
 
 .display-xl {
@@ -289,7 +289,7 @@ svg {
 }
 
 .btn--dark {
-  border-color: rgba(247, 242, 232, 0.22);
+  border-color: rgba(243, 240, 231, 0.22);
   color: var(--color-paper);
 }
 
@@ -326,8 +326,8 @@ svg {
 }
 
 .tag--dark {
-  border-color: rgba(247, 242, 232, 0.2);
-  color: rgba(247, 242, 232, 0.68);
+  border-color: rgba(243, 240, 231, 0.2);
+  color: rgba(243, 240, 231, 0.68);
 }
 
 /* ---------- Header ---------- */
@@ -349,7 +349,7 @@ svg {
 }
 
 .site-header.is-inverted {
-  border-color: rgba(247, 242, 232, 0.14);
+  border-color: rgba(243, 240, 231, 0.14);
   background: color-mix(in srgb, var(--color-ink) 96%, transparent);
   color: var(--color-paper);
 }
@@ -360,7 +360,7 @@ svg {
 }
 
 .site-header.is-inverted .desktop-nav a {
-  color: rgba(247, 242, 232, 0.52);
+  color: rgba(243, 240, 231, 0.52);
 }
 
 .site-header.is-inverted .desktop-nav a:hover,
@@ -370,11 +370,11 @@ svg {
 }
 
 .site-header.is-inverted .lang-switch {
-  border-color: rgba(247, 242, 232, 0.22);
+  border-color: rgba(243, 240, 231, 0.22);
 }
 
 .site-header.is-inverted .lang-switch a {
-  color: rgba(247, 242, 232, 0.5);
+  color: rgba(243, 240, 231, 0.5);
 }
 
 .site-header.is-inverted .lang-switch a[aria-current="true"] {
@@ -396,7 +396,7 @@ svg {
 }
 
 .site-header.is-inverted .menu-toggle {
-  border-color: rgba(247, 242, 232, 0.22);
+  border-color: rgba(243, 240, 231, 0.22);
   color: var(--color-paper);
 }
 
@@ -670,7 +670,7 @@ svg {
 }
 
 .editorial-rail.is-inverted a {
-  color: rgba(247, 242, 232, 0.55);
+  color: rgba(243, 240, 231, 0.55);
 }
 
 .editorial-rail.is-inverted a:hover,
@@ -833,7 +833,7 @@ svg {
   position: absolute;
   inset: 0.7rem;
   z-index: 1;
-  border: 1px solid rgba(247, 242, 232, 0.55);
+  border: 1px solid rgba(243, 240, 231, 0.55);
   pointer-events: none;
 }
 
@@ -1844,7 +1844,7 @@ svg {
   right: -8rem;
   width: 28rem;
   height: 28rem;
-  border: 1px solid rgba(247, 242, 232, 0.1);
+  border: 1px solid rgba(243, 240, 231, 0.1);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -1868,7 +1868,7 @@ svg {
 }
 
 .contact-head .lede {
-  color: rgba(247, 242, 232, 0.62);
+  color: rgba(243, 240, 231, 0.62);
   font-size: 0.98rem;
 }
 
@@ -1898,7 +1898,7 @@ svg {
 .contact-email-label {
   display: block;
   margin-bottom: 0.55rem;
-  color: rgba(247, 242, 232, 0.58);
+  color: rgba(243, 240, 231, 0.58);
   font-family: var(--font-mono);
   font-size: 0.58rem;
   letter-spacing: 0.1em;
@@ -1916,11 +1916,11 @@ svg {
   grid-template-columns: 5rem minmax(0, 1fr);
   gap: 1rem;
   padding-top: 0.8rem;
-  border-top: 1px solid rgba(247, 242, 232, 0.14);
+  border-top: 1px solid rgba(243, 240, 231, 0.14);
 }
 
 .contact-link-row span:first-child {
-  color: rgba(247, 242, 232, 0.58);
+  color: rgba(243, 240, 231, 0.58);
   font-family: var(--font-mono);
   font-size: 0.56rem;
   letter-spacing: 0.08em;
@@ -1929,7 +1929,7 @@ svg {
 
 .contact-link-row a,
 .contact-link-row p {
-  color: rgba(247, 242, 232, 0.8);
+  color: rgba(243, 240, 231, 0.8);
   font-size: 0.88rem;
   line-height: 1.5;
 }
@@ -1946,7 +1946,7 @@ svg {
   margin-top: 0.8rem;
   border: 0;
   background: transparent;
-  color: rgba(247, 242, 232, 0.5);
+  color: rgba(243, 240, 231, 0.5);
   font-family: var(--font-mono);
   font-size: 0.56rem;
   letter-spacing: 0.06em;
@@ -1959,7 +1959,7 @@ svg {
 
 .contact-form {
   padding: clamp(1.2rem, 2.5vw, 2rem);
-  border: 1px solid rgba(247, 242, 232, 0.16);
+  border: 1px solid rgba(243, 240, 231, 0.16);
 }
 
 .form-row {
@@ -1976,7 +1976,7 @@ svg {
 }
 
 .form-field label {
-  color: rgba(247, 242, 232, 0.58);
+  color: rgba(243, 240, 231, 0.58);
   font-family: var(--font-mono);
   font-size: 0.56rem;
   letter-spacing: 0.09em;
@@ -1987,7 +1987,7 @@ svg {
 .form-field textarea {
   width: 100%;
   border: 0;
-  border-bottom: 1px solid rgba(247, 242, 232, 0.22);
+  border-bottom: 1px solid rgba(243, 240, 231, 0.22);
   border-radius: 0;
   padding: 0.5rem 0 0.65rem;
   background: transparent;
@@ -2003,7 +2003,7 @@ svg {
 
 .form-field input::placeholder,
 .form-field textarea::placeholder {
-  color: rgba(247, 242, 232, 0.5);
+  color: rgba(243, 240, 231, 0.5);
 }
 
 .form-field input:focus,
@@ -2021,7 +2021,7 @@ svg {
 }
 
 .form-note {
-  color: rgba(247, 242, 232, 0.5);
+  color: rgba(243, 240, 231, 0.5);
   font-family: var(--font-mono);
   font-size: 0.54rem;
   letter-spacing: 0.04em;
@@ -2052,9 +2052,9 @@ svg {
 .site-footer {
   padding-top: clamp(2.5rem, 5vw, 4rem);
   padding-bottom: 2rem;
-  border-top: 1px solid rgba(247, 242, 232, 0.16);
+  border-top: 1px solid rgba(243, 240, 231, 0.16);
   background: var(--color-ink);
-  color: rgba(247, 242, 232, 0.65);
+  color: rgba(243, 240, 231, 0.65);
 }
 
 .skip-link {
@@ -2100,13 +2100,13 @@ svg {
 .footer-note {
   max-width: 20rem;
   margin-top: 0.8rem;
-  color: rgba(247, 242, 232, 0.58);
+  color: rgba(243, 240, 231, 0.58);
   font-size: 0.8rem;
   line-height: 1.6;
 }
 
 .footer-col h3 {
-  color: rgba(247, 242, 232, 0.55);
+  color: rgba(243, 240, 231, 0.55);
   font-family: var(--font-mono);
   font-size: 0.56rem;
   font-weight: 500;
@@ -2124,7 +2124,7 @@ svg {
 
 .footer-col a,
 .footer-col li {
-  color: rgba(247, 242, 232, 0.64);
+  color: rgba(243, 240, 231, 0.64);
   font-size: 0.8rem;
 }
 
@@ -2139,8 +2139,8 @@ svg {
   justify-content: space-between;
   gap: 1rem;
   padding-top: 1.2rem;
-  border-top: 1px solid rgba(247, 242, 232, 0.12);
-  color: rgba(247, 242, 232, 0.5);
+  border-top: 1px solid rgba(243, 240, 231, 0.12);
+  color: rgba(243, 240, 231, 0.5);
   font-family: var(--font-mono);
   font-size: 0.55rem;
   letter-spacing: 0.04em;
@@ -2169,7 +2169,7 @@ svg {
   align-items: center;
   gap: 0.5rem;
   padding: 0.45rem;
-  border: 1px solid rgba(247, 242, 232, 0.14);
+  border: 1px solid rgba(243, 240, 231, 0.14);
   border-radius: 1rem;
   background: color-mix(in srgb, var(--color-ink) 94%, transparent);
   box-shadow: 0 12px 30px rgba(22, 20, 17, 0.18);

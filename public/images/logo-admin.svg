@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 140">
-  <rect width="140" height="140" rx="30" fill="#161411"/>
-  <text x="70" y="94" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="56" font-style="italic" fill="#f7f2e8">AB</text>
-  <circle cx="116" cy="28" r="7" fill="#c2410c"/>
-  <text x="170" y="76" font-family="Georgia, 'Times New Roman', serif" font-size="42" fill="#161411">Aji Bimantoro</text>
-  <text x="172" y="106" font-family="'JetBrains Mono', monospace" font-size="13" letter-spacing="3" fill="#6e675c">CONTENT MANAGER</text>
+  <rect width="140" height="140" rx="30" fill="#101a1a"/>
+  <text x="70" y="94" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="56" font-style="italic" fill="#f3f0e7">AB</text>
+  <circle cx="116" cy="28" r="7" fill="#0e6f73"/>
+  <text x="170" y="76" font-family="Georgia, 'Times New Roman', serif" font-size="42" fill="#101a1a">Aji Bimantoro</text>
+  <text x="172" y="106" font-family="'JetBrains Mono', monospace" font-size="13" letter-spacing="3" fill="#5e6b64">CONTENT MANAGER</text>
 </svg>

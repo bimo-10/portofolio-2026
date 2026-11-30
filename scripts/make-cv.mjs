@@ -316,7 +316,7 @@ function html(lang) {
   .page { padding: 0; }
   header { display: flex; justify-content: space-between; gap: 24px; padding-bottom: 10px; border-bottom: 2px solid #1b1916; }
   h1 { margin: 0; font-family: Fraunces, Georgia, serif; font-size: 26pt; font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
-  .headline { margin-top: 4px; color: #c2410c; font-size: 8pt; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+  .headline { margin-top: 4px; color: #0e6f73; font-size: 8pt; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
   .contact { flex: 0 0 44%; text-align: right; font-size: 7.4pt; color: #5d574d; line-height: 1.6; white-space: normal; overflow-wrap: anywhere; }
   .contact strong { color: #1b1916; font-weight: 500; }
   .section { margin-top: 14px; }
@@ -327,11 +327,11 @@ function html(lang) {
   .item-head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
   .item-company { font-family: Fraunces, Georgia, serif; font-size: 12.5pt; font-weight: 500; letter-spacing: -0.02em; }
   .item-period { color: #8a8173; font-size: 7.2pt; white-space: nowrap; }
-  .item-role { margin-top: 1px; color: #c2410c; font-size: 7.4pt; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+  .item-role { margin-top: 1px; color: #0e6f73; font-size: 7.4pt; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
   .item-role span { color: #8a8173; font-weight: 400; text-transform: none; letter-spacing: 0; }
   ul { margin: 4px 0 0; padding-left: 12px; }
   li { margin-bottom: 2px; color: #3d3933; }
-  li::marker { color: #c2410c; }
+  li::marker { color: #0e6f73; }
   .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
   .skill-label { color: #1b1916; font-weight: 600; font-size: 8pt; margin-bottom: 2px; }
   .skill-text { color: #4b463e; font-size: 8.2pt; line-height: 1.5; }
@@ -341,14 +341,14 @@ function html(lang) {
   .edu-note { color: #8a8173; font-size: 7.4pt; white-space: nowrap; text-align: right; }
   .cert-list { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 24px; padding: 0; margin: 0; list-style: none; }
   .cert-list li { position: relative; padding-left: 10px; color: #4b463e; font-size: 7.8pt; }
-  .cert-list li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 3px; height: 3px; border-radius: 50%; background: #c2410c; }
+  .cert-list li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 3px; height: 3px; border-radius: 50%; background: #0e6f73; }
   .page-break { break-before: page; }
   .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 24px; }
   .project { break-inside: avoid; padding-bottom: 6px; border-bottom: 1px solid #eee8dd; }
   .project-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
   .project-name { font-family: Fraunces, Georgia, serif; font-size: 10.5pt; font-weight: 500; letter-spacing: -0.02em; }
   .project-year { color: #8a8173; font-size: 7pt; white-space: nowrap; }
-  .project-role { margin-top: 1px; color: #c2410c; font-size: 6.8pt; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+  .project-role { margin-top: 1px; color: #0e6f73; font-size: 6.8pt; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
   .project-desc { margin-top: 2px; color: #4b463e; font-size: 7.6pt; line-height: 1.4; }
   .project-stack { margin-top: 2px; color: #8a8173; font-size: 6.8pt; }
   .portfolio-note { margin-top: 8px; color: #8a8173; font-size: 7pt; }
@@ -357,7 +357,7 @@ function html(lang) {
   .qr-block img { width: 62px; height: 62px; }
   .qr-title { color: #1b1916; font-weight: 600; font-size: 8.2pt; }
   .qr-text { color: #5d574d; font-size: 7.4pt; margin-top: 2px; }
-  .qr-url { color: #c2410c; font-size: 7pt; margin-top: 3px; }
+  .qr-url { color: #0e6f73; font-size: 7pt; margin-top: 3px; }
   .footer { margin-top: 16px; padding-top: 8px; border-top: 1px solid #ded5c6; color: #9a9183; font-size: 6.8pt; letter-spacing: 0.08em; text-transform: uppercase; display: flex; justify-content: space-between; }
 </style>
 </head>

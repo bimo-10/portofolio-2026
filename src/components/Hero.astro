@@ -13,7 +13,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const photoAlt = lang === 'id' ? 'Foto Aji Bimantoro' : 'Portrait of Aji Bimantoro';
+const photoAlt = lang === 'id' ? 'Ilustrasi avatar Aji Bimantoro sebagai programmer' : 'Illustration of Aji Bimantoro as a programmer';
 const portraitBase = profile.photo.replace(/\.webp$/i, '').replace(/^\//, '');
 const portraitSmall = `${portraitBase}-450.webp`;
 const hasPortraitVariants = existsSync(join(process.cwd(), 'public', portraitSmall));

@@ -167,8 +167,8 @@ collections:
               - { label: ID, name: id, widget: string }
               - { label: Perusahaan, name: company, widget: string }
               - { label: Lokasi, name: location, widget: string }
-              - { label: Mulai, name: start, widget: date, date_format: 'YYYY-MM-DD', time_format: false, picker_utc: true }
-              - { label: Selesai, name: end, widget: date, required: false, date_format: 'YYYY-MM-DD', time_format: false, picker_utc: true, hint: 'Kosongkan jika masih berjalan.' }
+              - { label: Mulai, name: start, widget: string, hint: 'Format: YYYY-MM-DD' }
+              - { label: Selesai, name: end, widget: string, required: false, hint: 'Format: YYYY-MM-DD. Kosongkan jika masih berjalan.' }
               - label: Peran
                 name: role
                 widget: object
@@ -208,8 +208,8 @@ collections:
               - { label: ID, name: id, widget: string }
               - { label: Institusi, name: institution, widget: string }
               - { label: Lokasi, name: location, widget: string }
-              - { label: Mulai, name: start, widget: date, date_format: 'YYYY-MM-DD', time_format: false, picker_utc: true }
-              - { label: Selesai, name: end, widget: date, required: false, date_format: 'YYYY-MM-DD', time_format: false, picker_utc: true }
+              - { label: Mulai, name: start, widget: string, hint: 'Format: YYYY-MM-DD' }
+              - { label: Selesai, name: end, widget: string, required: false, hint: 'Format: YYYY-MM-DD' }
               - label: Gelar
                 name: degree
                 widget: object
@@ -244,8 +244,8 @@ collections:
                 fields:
                   - { label: Indonesia, name: id, widget: string }
                   - { label: English, name: en, widget: string }
-              - { label: Mulai, name: start, widget: date, date_format: 'YYYY-MM-DD', time_format: false, picker_utc: true }
-              - { label: Selesai, name: end, widget: date, required: false, date_format: 'YYYY-MM-DD', time_format: false, picker_utc: true }
+              - { label: Mulai, name: start, widget: string, hint: 'Format: YYYY-MM-DD' }
+              - { label: Selesai, name: end, widget: string, required: false, hint: 'Format: YYYY-MM-DD' }
               - label: Tipe
                 name: type
                 widget: select

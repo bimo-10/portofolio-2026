@@ -26,7 +26,7 @@ const covers = [
       <div class="grid"></div>
       <div style="position:absolute;left:80px;top:80px;right:80px;display:flex;justify-content:space-between;align-items:flex-start">
         <div class="eyebrow" style="color:#9fb0cd">Project cover / ERP system / 2025</div>
-        <div class="eyebrow" style="color:#e35d5d">Sanwa Internal</div>
+        <div class="eyebrow" style="color:#0e6f73">Sanwa Internal</div>
       </div>
       <div style="position:absolute;left:80px;top:170px;width:600px">
         <div class="title" style="font-size:150px;color:#f2eee5">SANWA</div>
@@ -44,7 +44,7 @@ const covers = [
               ${['Overview','Inventory','Purchasing','Finance','Reports','Settings'].map((x,i)=>`<div style="font-size:12px;padding:10px 10px;border-radius:7px;margin-bottom:5px;${i===0?'background:#223252;color:#fff':''}">${x}</div>`).join('')}
             </div>
             <div style="flex:1;padding:26px 24px;background:#f7f5f0">
-              <div style="display:flex;justify-content:space-between;align-items:center"><div style="font:600 18px Inter;color:#1a2233">Good morning, Aji</div><div style="width:32px;height:32px;border-radius:50%;background:#e35d5d;color:#fff;display:grid;place-items:center;font-size:11px">AB</div></div>
+              <div style="display:flex;justify-content:space-between;align-items:center"><div style="font:600 18px Inter;color:#1a2233">Good morning, Aji</div><div style="width:32px;height:32px;border-radius:50%;background:#0e6f73;color:#fff;display:grid;place-items:center;font-size:11px">AB</div></div>
               <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px">
                 ${[['Inventory','In stock','Synced'],['Purchasing','Orders','Tracked'],['Finance','Ledger','Closed']].map(([a,b,c])=>`<div style="background:#fff;border:1px solid #e8e2d8;border-radius:10px;padding:14px"><div style="font-size:10px;color:#8d887e;text-transform:uppercase;letter-spacing:.1em">${a}</div><div style="font:600 20px Inter;color:#1a2233;margin-top:8px">${b}</div><div style="font:11px 'JetBrains Mono';color:#8a7a5f;margin-top:5px">${c}</div></div>`).join('')}
               </div>
@@ -142,10 +142,10 @@ const covers = [
   {
     slug: 'dewa-rackindo',
     html: `
-    <div class="canvas" style="background:#c2410c;color:#fdf4e8">
+    <div class="canvas" style="background:#0b4f52;color:#f3f0e7">
       <div class="grid" style="opacity:.35"></div>
       <div style="position:absolute;left:80px;top:80px;right:80px;display:flex;justify-content:space-between" class="eyebrow">
-        <span style="color:#f4c9b1">Project cover / Growth campaign / 2025–2026</span><span style="color:#fdf4e8">Dewa Rackindo</span>
+        <span style="color:#f4c9b1">Project cover / Growth campaign / 2025–2026</span><span style="color:#f3f0e7">Dewa Rackindo</span>
       </div>
       <div style="position:absolute;left:80px;top:170px;width:620px">
         <div class="title" style="font-size:112px">DEWA<br/>RACKINDO</div>
@@ -155,27 +155,27 @@ const covers = [
         </div>
       </div>
       <div style="position:absolute;right:80px;top:140px;width:600px;transform:rotate(1.5deg)">
-        <div class="card" style="background:#fdf6ea">
+        <div class="card" style="background:#f3f0e7">
           <div class="browser"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">campaign / monthly report</span></div>
           <div style="padding:28px">
             <div style="display:flex;justify-content:space-between;align-items:flex-start">
-              <div><div style="font:10px 'JetBrains Mono';letter-spacing:.16em;color:#a06a4b">PERFORMANCE OVERVIEW</div><div style="font-family:Fraunces,serif;font-size:29px;color:#1c1814;margin-top:8px">Reach that converts.</div></div>
-              <div style="background:#1c1814;color:#fdf6ea;border-radius:8px;padding:8px 12px;font:11px Inter">Last 30 days</div>
+              <div><div style="font:10px 'JetBrains Mono';letter-spacing:.16em;color:#a06a4b">PERFORMANCE OVERVIEW</div><div style="font-family:Fraunces,serif;font-size:29px;color:#101a1a;margin-top:8px">Reach that converts.</div></div>
+              <div style="background:#101a1a;color:#f3f0e7;border-radius:8px;padding:8px 12px;font:11px Inter">Last 30 days</div>
             </div>
             <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px">
-              ${[['Google Ads','Search'],['Meta Ads','Social'],['SEO','Organic']].map(([a,b])=>`<div style="border:1px solid #eadcc9;border-radius:10px;padding:13px"><div style="font-size:9px;color:#8e7a65;text-transform:uppercase;letter-spacing:.1em">${a}</div><div style="font:600 18px Inter;color:#1c1814;margin-top:7px">${b}</div><div style="height:4px;width:46px;border-radius:3px;background:#c2410c;margin-top:9px"></div></div>`).join('')}
+              ${[['Google Ads','Search'],['Meta Ads','Social'],['SEO','Organic']].map(([a,b])=>`<div style="border:1px solid #d5d1c5;border-radius:10px;padding:13px"><div style="font-size:9px;color:#5e6b64;text-transform:uppercase;letter-spacing:.1em">${a}</div><div style="font:600 18px Inter;color:#101a1a;margin-top:7px">${b}</div><div style="height:4px;width:46px;border-radius:3px;background:#0e6f73;margin-top:9px"></div></div>`).join('')}
             </div>
             <div style="display:grid;grid-template-columns:1.3fr .7fr;gap:14px;margin-top:14px">
-              <div style="border:1px solid #eadcc9;border-radius:10px;padding:16px">
-                <div style="font:600 11px Inter;color:#1c1814;margin-bottom:16px">Channel mix</div>
+              <div style="border:1px solid #d5d1c5;border-radius:10px;padding:16px">
+                <div style="font:600 11px Inter;color:#101a1a;margin-bottom:16px">Channel mix</div>
                 <div style="display:flex;align-items:flex-end;gap:12px;height:132px">
-                  ${[52,78,44,96,70,88,62].map((h,i)=>`<div style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:5px"><div style="height:${h}%;background:${i===3?'#c2410c':'#e3d2bd'};border-radius:4px 4px 0 0"></div><div style="font:8px 'JetBrains Mono';color:#9a8874;text-align:center">${['G','M','T','S','IG','SEO','EM'][i]}</div></div>`).join('')}
+                  ${[52,78,44,96,70,88,62].map((h,i)=>`<div style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:5px"><div style="height:${h}%;background:${i===3?'#0e6f73':'#c9e2de'};border-radius:4px 4px 0 0"></div><div style="font:8px 'JetBrains Mono';color:#5e6b64;text-align:center">${['G','M','T','S','IG','SEO','EM'][i]}</div></div>`).join('')}
                 </div>
               </div>
-              <div style="background:#1c1814;border-radius:10px;padding:16px;color:#fdf6ea">
+              <div style="background:#101a1a;border-radius:10px;padding:16px;color:#f3f0e7">
                 <div style="font:10px 'JetBrains Mono';color:#c9b39d">CONTENT</div>
                 <div style="font-family:Fraunces,serif;font-size:24px;line-height:1.1;margin-top:12px">Post.<br/>Reel.<br/>Report.</div>
-                <div style="margin-top:20px;display:flex;gap:6px">${[1,2,3,4].map(i=>`<div style="width:22px;height:22px;border-radius:5px;background:${i===1?'#c2410c':'#3b342d'}"></div>`).join('')}</div>
+                <div style="margin-top:20px;display:flex;gap:6px">${[1,2,3,4].map(i=>`<div style="width:22px;height:22px;border-radius:5px;background:${i===1?'#0e6f73':'#1a2625'}"></div>`).join('')}</div>
               </div>
             </div>
           </div>
