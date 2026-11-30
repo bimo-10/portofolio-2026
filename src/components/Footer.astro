@@ -1,0 +1,69 @@
+---
+import Icon from './Icon.astro';
+import { profile, cvHref } from '../data/content';
+import type { Lang } from '../i18n/utils';
+import { homePath, useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const base = homePath(lang);
+
+const navItems = [
+  { href: `${base}#work`, label: t.nav.work },
+  { href: `${base}#about`, label: t.nav.about },
+  { href: `${base}#experience`, label: t.nav.experience },
+  { href: `${base}#credentials`, label: t.nav.credentials },
+  { href: `${base}#contact`, label: t.nav.contact },
+];
+---
+
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer-grid">
+      <div class="footer-brand-block">
+        <a class="footer-brand" href={`${base}#top`}>
+          <span class="brand-mark">AB</span>
+          <span class="brand-name">{profile.name}</span>
+        </a>
+        <p class="footer-note">
+          {profile.headline[lang]} — {profile.location[lang]}
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>{t.footer.navigate}</h3>
+        <ul>
+          {navItems.map((item) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>{t.footer.connect}</h3>
+        <ul>
+          <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+          <li>
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+              LinkedIn <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li><a href={cvHref(lang)} download>{t.actions.downloadCv}</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>{t.footer.rights}</span>
+      <span>{t.footer.built}</span>
+      <a href={`${base}#top`}>
+        {t.footer.top}
+        <Icon name="arrow-up-right" size={13} />
+      </a>
+    </div>
+  </div>
+</footer>

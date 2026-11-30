@@ -1,0 +1,22 @@
+---
+const items = [
+  'Full-stack development',
+  'Digital marketing',
+  'Next.js',
+  'React',
+  'Laravel',
+  'Ruby on Rails',
+  'Google Ads',
+  'Meta Ads',
+  'SEO',
+  'Content',
+  'E-commerce',
+];
+const repeated = [...items, ...items, ...items];
+---
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" data-ticker-track>
+    {repeated.map((item) => <span>{item}</span>)}
+  </div>
+</div>

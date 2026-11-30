@@ -1,0 +1,15 @@
+---
+interface Props {
+  number: string;
+  label: string;
+  dark?: boolean;
+}
+
+const { number, label, dark = false } = Astro.props;
+---
+
+<div class:list={['section-kicker', { 'section-kicker--dark': dark }]} data-reveal>
+  <span class="num">{number}</span>
+  <span>{label}</span>
+  <span class="line"></span>
+</div>

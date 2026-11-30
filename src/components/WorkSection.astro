@@ -1,0 +1,64 @@
+---
+import SectionKicker from './SectionKicker.astro';
+import WorkIndex from './WorkIndex';
+import { projects, localize } from '../data/content';
+import type { Lang } from '../i18n/utils';
+import { useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const localizedProjects = projects.map((project) => ({
+  id: project.id,
+  title: localize(project.title, lang),
+  role: localize(project.role, lang),
+  description: localize(project.description, lang),
+  category: project.category,
+  categoryLabel: t.work.filters[project.category],
+  year: project.year,
+  status: project.status,
+  statusLabel: t.work.status[project.status],
+  url: project.url,
+  image: project.image,
+  cover: project.cover,
+  stack: project.stack,
+  featured: project.featured,
+}));
+
+const labels = {
+  hint: t.work.hint,
+  cover: t.work.labels.cover,
+  role: t.work.labels.role,
+  year: t.work.labels.year,
+  stack: t.work.labels.stack,
+  viewProject: t.work.labels.viewProject,
+  empty: t.work.labels.empty,
+  noLink: t.work.labels.noLink,
+  filterLabel: t.work.labels.filterLabel,
+  filters: t.work.filters,
+  resultCount: t.work.labels.resultCount,
+  showAll: t.work.labels.showAll,
+  showLess: t.work.labels.showLess,
+};
+---
+
+<section id="work" class="section work-section">
+  <div class="shell">
+    <SectionKicker number="01" label={t.sections.work} />
+
+    <div class="work-head">
+      <h2 class="display-lg" data-reveal>{t.work.heading}</h2>
+      <p class="lede" data-reveal style="--reveal-delay: 90ms">{t.work.intro}</p>
+    </div>
+
+    <WorkIndex
+      client:visible
+      projects={localizedProjects}
+      labels={labels}
+    />
+  </div>
+</section>

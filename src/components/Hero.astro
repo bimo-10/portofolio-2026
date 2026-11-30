@@ -1,0 +1,98 @@
+---
+import Icon from './Icon.astro';
+import Ticker from './Ticker.astro';
+import { profile, cvHref } from '../data/content';
+import type { Lang } from '../i18n/utils';
+import { useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const photoAlt = lang === 'id' ? 'Foto Aji Bimantoro' : 'Portrait of Aji Bimantoro';
+---
+
+<section id="top" class="hero">
+  <div class="shell hero-grid">
+    <div class="hero-copy">
+      <p class="hero-eyebrow eyebrow">{t.hero.eyebrow}</p>
+
+      <h1 class="hero-title">
+        <span class="line"><span>Aji</span></span>
+        <span class="line"><span>Bimantoro</span></span>
+      </h1>
+
+      <div class="hero-role">{profile.headline[lang]}</div>
+
+      <p class="hero-tagline">{profile.tagline[lang]}</p>
+
+      <div class="hero-actions">
+        <a class="btn btn--solid" href="#work" data-magnetic>
+          {t.actions.viewWork}
+          <Icon name="arrow-down" class="icon" />
+        </a>
+        <a class="btn" href={cvHref(lang)} download data-magnetic>
+          {t.actions.downloadCv}
+          <Icon name="download" class="icon" />
+        </a>
+      </div>
+
+      <div class="hero-meta">
+        <span>{profile.location[lang]}</span>
+        <span>{lang === 'id' ? 'Web development + growth' : 'Web development + growth'}</span>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-frame">
+        <figure class="hero-photo">
+          <img
+            src={profile.photo}
+            srcset="/images/profile/aji-portrait-450.webp 450w, /images/profile/aji-portrait.webp 900w"
+            sizes="(max-width: 900px) 85vw, 432px"
+            alt={photoAlt}
+            width="900"
+            height="1125"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </figure>
+        <div class="hero-stamp">AB / 2026</div>
+      </div>
+      <div class="hero-caption">
+        <span>{lang === 'id' ? 'Sidoarjo, Indonesia' : 'Sidoarjo, Indonesia'}</span>
+        <span>—</span>
+        <span>Portfolio 2026</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="shell hero-bottom">
+    <div class="hero-stats">
+      {profile.stats.map((stat) => {
+        const numeric = String(stat.value).replace(/[^\d]/g, '');
+        const suffix = String(stat.value).replace(/\d/g, '');
+        return (
+          <div class="hero-stat">
+            <span
+              class="value"
+              data-count
+              data-count-to={numeric}
+              data-count-suffix={suffix}
+            >{stat.value}</span>
+            <span class="label">{stat.label[lang]}</span>
+          </div>
+        );
+      })}
+    </div>
+
+    <a class="scroll-cue" href="#work">
+      <span class="cue-line"></span>
+      {t.hero.scroll}
+    </a>
+  </div>
+
+  <Ticker />
+</section>

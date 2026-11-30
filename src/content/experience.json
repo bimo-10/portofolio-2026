@@ -1,0 +1,178 @@
+{
+  "items": [
+    {
+      "id": "sentosa-illahi-persada",
+      "company": "PT. Sentosa Illahi Persada",
+      "location": "Surabaya, Indonesia",
+      "start": "2026-04-01",
+      "end": "2026-07-31",
+      "role": {
+        "id": "Web & Advertising",
+        "en": "Web & Advertising"
+      },
+      "summary": {
+        "id": "Mengembangkan website dan kampanye digital untuk brand travel dan layanan lingkungan.",
+        "en": "Developed websites and digital campaigns for travel and environmental service brands."
+      },
+      "highlights": {
+        "id": [
+          "Membangun dan meluncurkan website Cahaya Madinah, Creatives IP, dan Enviro Facility.",
+          "Merencanakan dan mengoptimalkan kampanye Meta Ads untuk Cahaya Madinah.",
+          "Melakukan keyword research dan menulis artikel SEO untuk meningkatkan traffic organik.",
+          "Menganalisis performa website dan iklan untuk rekomendasi ROI."
+        ],
+        "en": [
+          "Built and launched the Cahaya Madinah, Creatives IP, and Enviro Facility websites.",
+          "Planned and optimized Meta Ads campaigns for Cahaya Madinah.",
+          "Conducted keyword research and wrote SEO articles to grow organic traffic.",
+          "Analyzed website and campaign performance to recommend ROI improvements."
+        ]
+      },
+      "stack": [
+        "Web Development",
+        "Meta Ads",
+        "SEO",
+        "Analytics"
+      ]
+    },
+    {
+      "id": "dewa-rackindo",
+      "company": "CV. Dewa Rackindo",
+      "location": "Gresik, Indonesia",
+      "start": "2025-09-01",
+      "end": "2026-03-31",
+      "role": {
+        "id": "Web & Advertising",
+        "en": "Web & Advertising"
+      },
+      "summary": {
+        "id": "Mengelola konten, iklan berbayar, SEO, dan operasional marketplace untuk brand retail.",
+        "en": "Managed content, paid advertising, SEO, and marketplace operations for a retail brand."
+      },
+      "highlights": {
+        "id": [
+          "Menyusun content calendar Instagram dan copywriting sesuai brand tone.",
+          "Memproduksi aset visual, konten video, dan reels pendek.",
+          "Mengelola Google Ads, memperbaiki targeting/bidding, dan menganalisis ROI.",
+          "Menerapkan SEO, menulis blog, dan mengelola operasional Shopee.",
+          "Merancang layout rak berdasarkan kebutuhan pelanggan."
+        ],
+        "en": [
+          "Planned Instagram content calendars and wrote copy aligned with the brand tone.",
+          "Produced visual assets, video content, and short-form reels.",
+          "Managed Google Ads, improved targeting and bidding, and analyzed ROI.",
+          "Applied SEO, wrote blog content, and handled Shopee operations.",
+          "Designed shelf layouts based on customer requirements."
+        ]
+      },
+      "stack": [
+        "Google Ads",
+        "Meta Ads",
+        "SEO",
+        "Shopee",
+        "Content"
+      ]
+    },
+    {
+      "id": "mydevteam",
+      "company": "MyDevTeam",
+      "location": "Surabaya, Indonesia",
+      "start": "2025-03-01",
+      "end": "2025-08-31",
+      "role": {
+        "id": "IT Developer Internship",
+        "en": "IT Developer Internship"
+      },
+      "summary": {
+        "id": "Membangun ERP dan website perusahaan menggunakan Ruby on Rails dan PHP Native.",
+        "en": "Built ERPs and company websites using Ruby on Rails and native PHP."
+      },
+      "highlights": {
+        "id": [
+          "Mengembangkan ERP Renaja dan Sanwa dengan Ruby on Rails.",
+          "Membangun website Renaja.co.id, Qonnected, Elang Nusa Air, dan All Insurance dengan PHP Native.",
+          "Menangani backend, frontend, dan full-stack development."
+        ],
+        "en": [
+          "Developed the Renaja and Sanwa ERPs with Ruby on Rails.",
+          "Built Renaja.co.id, Qonnected, Elang Nusa Air, and All Insurance websites with native PHP.",
+          "Handled backend, frontend, and full-stack development."
+        ]
+      },
+      "stack": [
+        "Ruby on Rails",
+        "PHP Native",
+        "MySQL",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "id": "yatim-mandiri",
+      "company": "Lembaga Amil Zakat Yatim Mandiri",
+      "location": "Surabaya, Indonesia",
+      "start": "2023-10-01",
+      "end": "2024-02-29",
+      "role": {
+        "id": "Staff IT",
+        "en": "IT Staff"
+      },
+      "summary": {
+        "id": "Mengembangkan produk digital dan mendukung operasional IT organisasi.",
+        "en": "Developed digital products and supported the organization's IT operations."
+      },
+      "highlights": {
+        "id": [
+          "Memperbarui website majalah dan donasi Yatim Mandiri dengan Next.js.",
+          "Membuat aplikasi admin majalah dengan Next.js.",
+          "Menangani backend, frontend, dan full-stack development.",
+          "Melakukan perawatan printer dan laptop."
+        ],
+        "en": [
+          "Updated the Yatim Mandiri web magazine and donation website with Next.js.",
+          "Built a magazine admin application with Next.js.",
+          "Handled backend, frontend, and full-stack development.",
+          "Maintained printers and laptops."
+        ]
+      },
+      "stack": [
+        "Next.js",
+        "React",
+        "Backend"
+      ]
+    },
+    {
+      "id": "rsu-haji",
+      "company": "RSU Haji Surabaya",
+      "location": "Surabaya, Indonesia",
+      "start": "2021-02-01",
+      "end": "2021-07-31",
+      "role": {
+        "id": "IT Support Intern",
+        "en": "IT Support Intern"
+      },
+      "summary": {
+        "id": "Mendukung infrastruktur jaringan dan operasional IT rumah sakit.",
+        "en": "Supported network infrastructure and IT operations at the hospital."
+      },
+      "highlights": {
+        "id": [
+          "Mengelola server room, memperbaiki software, dan menangani gangguan WiFi.",
+          "Melakukan crimping UTP, instalasi LAN, dan perakitan PC.",
+          "Membuat simulasi jaringan dan memprioritaskan permintaan bantuan IT.",
+          "Melakukan survei dan wawancara staf untuk pengumpulan data."
+        ],
+        "en": [
+          "Managed the server room, repaired software, and resolved WiFi issues.",
+          "Crimped UTP cables, installed LAN connections, and assembled PCs.",
+          "Built a network simulation and prioritized IT support requests.",
+          "Surveyed and interviewed hospital staff for data collection."
+        ]
+      },
+      "stack": [
+        "IT Support",
+        "Networking",
+        "Hardware"
+      ]
+    }
+  ]
+}

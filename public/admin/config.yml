@@ -1,0 +1,328 @@
+backend:
+  name: github
+  repo: YOUR_GITHUB_USERNAME/aji-bimantoro-portfolio
+  branch: main
+  base_url: https://api.netlify.com
+  auth_endpoint: auth
+
+local_backend: true
+publish_mode: simple
+
+site_url: https://ajibimantoro.netlify.app
+display_url: https://ajibimantoro.netlify.app
+logo_url: /images/logo-admin.svg
+
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: projects
+    label: Projects
+    label_singular: Project
+    media_folder: public/images/projects
+    public_folder: /images/projects
+    files:
+      - name: projects
+        label: Semua project
+        file: src/content/projects.json
+        fields:
+          - label: Projects
+            name: items
+            widget: list
+            summary: '{{fields.title.id}} — {{fields.year}}'
+            fields:
+              - { label: ID, name: id, widget: string, hint: 'Slug unik, contoh: nama-project. Jangan pakai spasi.' }
+              - { label: Urutan, name: order, widget: number, default: 10, value_type: int }
+              - { label: Tampilkan di website, name: published, widget: boolean, default: true }
+              - { label: Featured, name: featured, widget: boolean, default: false }
+              - label: Kategori
+                name: category
+                widget: select
+                options:
+                  - { label: Web App, value: web-app }
+                  - { label: Company Site, value: company }
+                  - { label: Growth, value: growth }
+              - { label: Tahun, name: year, widget: string, hint: 'Contoh: 2025 atau 2025–2026' }
+              - label: Status
+                name: status
+                widget: select
+                options:
+                  - { label: Live, value: live }
+                  - { label: Sistem internal, value: internal }
+                  - { label: Portal klien, value: portal }
+                  - { label: Sedang offline, value: offline }
+                  - { label: Kampanye, value: campaign }
+              - { label: URL live, name: url, widget: string, required: false, hint: 'Kosongkan jika tidak ada link publik.' }
+              - { label: Gambar, name: image, widget: image, hint: 'Gunakan screenshot 16:10 atau project cover.' }
+              - { label: Project cover, name: cover, widget: boolean, default: false, hint: 'Aktifkan jika gambar adalah cover desain, bukan screenshot asli.' }
+              - label: Stack
+                name: stack
+                widget: list
+                default: []
+                field: { label: Teknologi, name: teknologi, widget: string }
+              - label: Judul
+                name: title
+                widget: object
+                fields:
+                  - { label: Indonesia, name: id, widget: string }
+                  - { label: English, name: en, widget: string }
+              - label: Peran
+                name: role
+                widget: object
+                fields:
+                  - { label: Indonesia, name: id, widget: string }
+                  - { label: English, name: en, widget: string }
+              - label: Deskripsi
+                name: description
+                widget: object
+                fields:
+                  - { label: Indonesia, name: id, widget: text }
+                  - { label: English, name: en, widget: text }
+
+  - name: profile
+    label: Profile & Hero
+    media_folder: public/images/profile
+    public_folder: /images/profile
+    files:
+      - name: profile
+        label: Profil
+        file: src/content/profile.json
+        fields:
+          - { label: Nama, name: name, widget: string }
+          - { label: Email, name: email, widget: string }
+          - { label: LinkedIn, name: linkedin, widget: string }
+          - label: Lokasi
+            name: location
+            widget: object
+            fields:
+              - { label: Indonesia, name: id, widget: string }
+              - { label: English, name: en, widget: string }
+          - { label: Foto, name: photo, widget: image }
+          - label: Headline
+            name: headline
+            widget: object
+            fields:
+              - { label: Indonesia, name: id, widget: string }
+              - { label: English, name: en, widget: string }
+          - label: Tagline
+            name: tagline
+            widget: object
+            fields:
+              - { label: Indonesia, name: id, widget: text }
+              - { label: English, name: en, widget: text }
+          - label: Bio
+            name: bio
+            widget: object
+            fields:
+              - { label: Indonesia, name: id, widget: list, field: { label: Paragraf, name: paragraf, widget: text } }
+              - { label: English, name: en, widget: list, field: { label: Paragraph, name: paragraph, widget: text } }
+          - label: Statistik
+            name: stats
+            widget: list
+            fields:
+              - { label: Nilai, name: value, widget: string, hint: 'Contoh: 10+' }
+              - label: Label
+                name: label
+                widget: object
+                fields:
+                  - { label: Indonesia, name: id, widget: string }
+                  - { label: English, name: en, widget: string }
+
+  - name: downloads
+    label: CV & Downloads
+    media_folder: public/downloads
+    public_folder: /downloads
+    files:
+      - name: downloads
+        label: File CV
+        file: src/content/downloads.json
+        fields:
+          - label: CV
+            name: cv
+            widget: object
+            fields:
+              - { label: CV Indonesia (PDF), name: id, widget: file }
+              - { label: CV English (PDF), name: en, widget: file }
+          - { label: Versi, name: version, widget: string, hint: 'Ganti setiap upload CV baru, contoh: 2026-12-01. Dipakai untuk cache busting.' }
+          - { label: Terakhir diperbarui, name: updated, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, picker_utc: true }
+          - label: Label
+            name: labels
+            widget: object
+            fields:
+              - { label: Indonesia, name: id, widget: string }
+              - { label: English, name: en, widget: string }
+
+  - name: experience
+    label: Experience
+    files:
+      - name: experience
+        label: Timeline pengalaman
+        file: src/content/experience.json
+        fields:
+          - label: Pengalaman
+            name: items
+            widget: list
+            summary: '{{fields.company}} — {{fields.role.id}}'
+            fields:
+              - { label: ID, name: id, widget: string }
+              - { label: Perusahaan, name: company, widget: string }
+              - { label: Lokasi, name: location, widget: string }
+              - { label: Mulai, name: start, widget: date, date_format: 'YYYY-MM-DD', time_format: false, picker_utc: true }
+              - { label: Selesai, name: end, widget: date, required: false, date_format: 'YYYY-MM-DD', time_format: false, picker_utc: true, hint: 'Kosongkan jika masih berjalan.' }
+              - label: Peran
+                name: role
+                widget: object
+                fields:
+                  - { label: Indonesia, name: id, widget: string }
+                  - { label: English, name: en, widget: string }
+              - label: Ringkasan
+                name: summary
+                widget: object
+                fields:
+                  - { label: Indonesia, name: id, widget: text }
+                  - { label: English, name: en, widget: text }
+              - label: Highlights
+                name: highlights
+                widget: object
+                fields:
+                  - { label: Indonesia, name: id, widget: list, field: { label: Poin, name: poin, widget: text } }
+                  - { label: English, name: en, widget: list, field: { label: Point, name: point, widget: text } }
+              - label: Stack
+                name: stack
+                widget: list
+                default: []
+                field: { label: Teknologi, name: teknologi, widget: string }
+
+  - name: education
+    label: Education
+    files:
+      - name: education
+        label: Pendidikan
+        file: src/content/education.json
+        fields:
+          - label: Pendidikan
+            name: items
+            widget: list
+            summary: '{{fields.institution}}'
+            fields:
+              - { label: ID, name: id, widget: string }
+              - { label: Institusi, name: institution, widget: string }
+              - { label: Lokasi, name: location, widget: string }
+              - { label: Mulai, name: start, widget: date, date_format: 'YYYY-MM-DD', time_format: false, picker_utc: true }
+              - { label: Selesai, name: end, widget: date, required: false, date_format: 'YYYY-MM-DD', time_format: false, picker_utc: true }
+              - label: Gelar
+                name: degree
+                widget: object
+                fields:
+                  - { label: Indonesia, name: id, widget: string }
+                  - { label: English, name: en, widget: string }
+              - { label: IPK, name: grade, widget: string, required: false }
+              - label: Highlights
+                name: highlights
+                widget: object
+                fields:
+                  - { label: Indonesia, name: id, widget: list, field: { label: Item, name: item, widget: string } }
+                  - { label: English, name: en, widget: list, field: { label: Item, name: item, widget: string } }
+
+  - name: certifications
+    label: Certifications
+    files:
+      - name: certifications
+        label: Sertifikasi & bootcamp
+        file: src/content/certifications.json
+        fields:
+          - label: Sertifikasi
+            name: items
+            widget: list
+            summary: '{{fields.issuer}} — {{fields.title.id}}'
+            fields:
+              - { label: ID, name: id, widget: string }
+              - { label: Penerbit, name: issuer, widget: string }
+              - label: Judul
+                name: title
+                widget: object
+                fields:
+                  - { label: Indonesia, name: id, widget: string }
+                  - { label: English, name: en, widget: string }
+              - { label: Mulai, name: start, widget: date, date_format: 'YYYY-MM-DD', time_format: false, picker_utc: true }
+              - { label: Selesai, name: end, widget: date, required: false, date_format: 'YYYY-MM-DD', time_format: false, picker_utc: true }
+              - label: Tipe
+                name: type
+                widget: select
+                options:
+                  - { label: Bootcamp, value: bootcamp }
+                  - { label: Sertifikasi, value: certification }
+              - { label: URL verifikasi, name: credentialUrl, widget: string, required: false }
+              - { label: ID sertifikat, name: credentialId, widget: string, required: false }
+              - label: Deskripsi
+                name: description
+                widget: object
+                fields:
+                  - { label: Indonesia, name: id, widget: text }
+                  - { label: English, name: en, widget: text }
+
+  - name: skills
+    label: Skills
+    files:
+      - name: skills
+        label: Skills & bahasa
+        file: src/content/skills.json
+        fields:
+          - label: Grup skill
+            name: groups
+            widget: list
+            summary: '{{fields.label.id}}'
+            fields:
+              - { label: ID, name: id, widget: string }
+              - label: Label
+                name: label
+                widget: object
+                fields:
+                  - { label: Indonesia, name: id, widget: string }
+                  - { label: English, name: en, widget: string }
+              - { label: Items, name: items, widget: list, default: [], field: { label: Skill, name: skill, widget: string } }
+          - label: Soft skills
+            name: soft
+            widget: object
+            fields:
+              - { label: Indonesia, name: id, widget: text }
+              - { label: English, name: en, widget: text }
+          - label: Bahasa
+            name: languages
+            widget: list
+            fields:
+              - label: Nama
+                name: name
+                widget: object
+                fields:
+                  - { label: Indonesia, name: id, widget: string }
+                  - { label: English, name: en, widget: string }
+              - label: Level
+                name: level
+                widget: object
+                fields:
+                  - { label: Indonesia, name: id, widget: string }
+                  - { label: English, name: en, widget: string }
+
+  - name: seo
+    label: SEO
+    media_folder: public/images
+    public_folder: /images
+    files:
+      - name: seo
+        label: Meta & OG image
+        file: src/content/seo.json
+        fields:
+          - label: Title
+            name: title
+            widget: object
+            fields:
+              - { label: Indonesia, name: id, widget: string }
+              - { label: English, name: en, widget: string }
+          - label: Description
+            name: description
+            widget: object
+            fields:
+              - { label: Indonesia, name: id, widget: text }
+              - { label: English, name: en, widget: text }
+          - { label: OG image, name: ogImage, widget: image }

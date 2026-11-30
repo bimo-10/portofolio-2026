@@ -1,0 +1,324 @@
+{
+  "items": [
+    {
+      "id": "renaja-app",
+      "order": 1,
+      "published": true,
+      "featured": true,
+      "category": "web-app",
+      "year": "2025",
+      "status": "live",
+      "url": "https://renaja.mydevteam.id",
+      "image": "/images/projects/renaja-app.webp",
+      "cover": false,
+      "stack": [
+        "Ruby on Rails",
+        "PostgreSQL",
+        "Tailwind CSS"
+      ],
+      "title": {
+        "id": "Renaja",
+        "en": "Renaja"
+      },
+      "role": {
+        "id": "Full-Stack Developer",
+        "en": "Full-Stack Developer"
+      },
+      "description": {
+        "id": "Platform sewa perlengkapan bayi dan mainan anak dengan katalog, transaksi, dan pengelolaan operasional.",
+        "en": "A baby gear and toy rental platform with catalog, transactions, and operational management."
+      }
+    },
+    {
+      "id": "renaja-co",
+      "order": 2,
+      "published": true,
+      "featured": false,
+      "category": "company",
+      "year": "2025",
+      "status": "live",
+      "url": "https://renaja.co.id",
+      "image": "/images/projects/renaja-co.webp",
+      "cover": false,
+      "stack": [
+        "PHP",
+        "MySQL",
+        "JavaScript"
+      ],
+      "title": {
+        "id": "Renaja.co.id",
+        "en": "Renaja.co.id"
+      },
+      "role": {
+        "id": "Full-Stack Developer",
+        "en": "Full-Stack Developer"
+      },
+      "description": {
+        "id": "Marketplace sewa-jual barang berkualitas dengan pengalaman belanja yang ringkas dan ramah pengguna.",
+        "en": "A rental and resale marketplace with a streamlined, user-friendly shopping experience."
+      }
+    },
+    {
+      "id": "qonnected",
+      "order": 3,
+      "published": true,
+      "featured": true,
+      "category": "web-app",
+      "year": "2025",
+      "status": "live",
+      "url": "https://qonnected.id",
+      "image": "/images/projects/qonnected.webp",
+      "cover": false,
+      "stack": [
+        "PHP",
+        "MySQL",
+        "JavaScript"
+      ],
+      "title": {
+        "id": "Qonnected",
+        "en": "Qonnected"
+      },
+      "role": {
+        "id": "Full-Stack Developer",
+        "en": "Full-Stack Developer"
+      },
+      "description": {
+        "id": "Website HR technology untuk absensi, payroll, dan pengelolaan tim dalam satu dasbor.",
+        "en": "An HR technology website for attendance, payroll, and team management in one dashboard."
+      }
+    },
+    {
+      "id": "elang-nusa-air",
+      "order": 4,
+      "published": true,
+      "featured": false,
+      "category": "company",
+      "year": "2025",
+      "status": "live",
+      "url": "https://elangnusaair.com",
+      "image": "/images/projects/elang-nusa-air.webp",
+      "cover": false,
+      "stack": [
+        "PHP",
+        "MySQL",
+        "JavaScript"
+      ],
+      "title": {
+        "id": "Elang Nusa Air",
+        "en": "Elang Nusa Air"
+      },
+      "role": {
+        "id": "Full-Stack Developer",
+        "en": "Full-Stack Developer"
+      },
+      "description": {
+        "id": "Company profile untuk layanan penerbangan, kargo, dan misi khusus ke destinasi terpencil di Indonesia.",
+        "en": "A company profile for charter flights, cargo, and special missions to Indonesia's most remote destinations."
+      }
+    },
+    {
+      "id": "sanwa",
+      "order": 5,
+      "published": true,
+      "featured": false,
+      "category": "web-app",
+      "year": "2025",
+      "status": "internal",
+      "url": "https://sanwa.mydevteam.id",
+      "image": "/images/projects/sanwa-cover.webp",
+      "cover": true,
+      "stack": [
+        "Ruby on Rails",
+        "PostgreSQL",
+        "ERP"
+      ],
+      "title": {
+        "id": "Sanwa ERP",
+        "en": "Sanwa ERP"
+      },
+      "role": {
+        "id": "Full-Stack Developer",
+        "en": "Full-Stack Developer"
+      },
+      "description": {
+        "id": "ERP internal untuk inventori, purchasing, finance, dan alur kerja operasional.",
+        "en": "An internal ERP for inventory, purchasing, finance, and operational workflows."
+      }
+    },
+    {
+      "id": "all-insurance",
+      "order": 6,
+      "published": true,
+      "featured": false,
+      "category": "company",
+      "year": "2025",
+      "status": "live",
+      "url": "https://allinsurance.co.id",
+      "image": "/images/projects/all-insurance.webp",
+      "cover": false,
+      "stack": [
+        "PHP",
+        "MySQL",
+        "JavaScript"
+      ],
+      "title": {
+        "id": "All Insurance",
+        "en": "All Insurance"
+      },
+      "role": {
+        "id": "Full-Stack Developer",
+        "en": "Full-Stack Developer"
+      },
+      "description": {
+        "id": "Website korporat untuk produk asuransi kendaraan, properti, dan kebutuhan bisnis.",
+        "en": "A corporate website for vehicle, property, and business insurance products."
+      }
+    },
+    {
+      "id": "cahaya-madinah",
+      "order": 7,
+      "published": true,
+      "featured": true,
+      "category": "growth",
+      "year": "2026",
+      "status": "live",
+      "url": "https://cahayamadinah.id",
+      "image": "/images/projects/cahaya-madinah.webp",
+      "cover": false,
+      "stack": [
+        "Meta Ads",
+        "SEO",
+        "Web Development"
+      ],
+      "title": {
+        "id": "Cahaya Madinah",
+        "en": "Cahaya Madinah"
+      },
+      "role": {
+        "id": "Web Developer & Digital Marketer",
+        "en": "Web Developer & Digital Marketer"
+      },
+      "description": {
+        "id": "Website travel umrah dengan kampanye Meta Ads, keyword research, dan artikel SEO untuk meningkatkan traffic dan konversi.",
+        "en": "An Umrah travel website supported by Meta Ads campaigns, keyword research, and SEO articles to grow traffic and conversions."
+      }
+    },
+    {
+      "id": "creatives-ip",
+      "order": 8,
+      "published": true,
+      "featured": false,
+      "category": "company",
+      "year": "2026",
+      "status": "portal",
+      "url": "https://creativesip.id",
+      "image": "/images/projects/creatives-ip-cover.webp",
+      "cover": true,
+      "stack": [
+        "Web portal",
+        "Booking flow",
+        "UX"
+      ],
+      "title": {
+        "id": "Creatives IP",
+        "en": "Creatives IP"
+      },
+      "role": {
+        "id": "Web Developer",
+        "en": "Web Developer"
+      },
+      "description": {
+        "id": "Portal booking dan pengalaman klien untuk ekosistem travel Cahaya Madinah.",
+        "en": "A booking portal and client experience for the Cahaya Madinah travel ecosystem."
+      }
+    },
+    {
+      "id": "enviro-facility",
+      "order": 9,
+      "published": true,
+      "featured": false,
+      "category": "company",
+      "year": "2026",
+      "status": "offline",
+      "url": "",
+      "image": "/images/projects/enviro-facility-cover.webp",
+      "cover": true,
+      "stack": [
+        "Web design",
+        "SEO",
+        "Corporate profile"
+      ],
+      "title": {
+        "id": "Enviro Facility",
+        "en": "Enviro Facility"
+      },
+      "role": {
+        "id": "Web Developer",
+        "en": "Web Developer"
+      },
+      "description": {
+        "id": "Corporate website untuk layanan fasilitas lingkungan dengan fokus pada kejelasan dan kepercayaan.",
+        "en": "A corporate website for environmental facility services, focused on clarity and trust."
+      }
+    },
+    {
+      "id": "yatim-mandiri",
+      "order": 10,
+      "published": true,
+      "featured": false,
+      "category": "web-app",
+      "year": "2024",
+      "status": "live",
+      "url": "https://yatimmandiri.org",
+      "image": "/images/projects/yatim-mandiri.webp",
+      "cover": false,
+      "stack": [
+        "Next.js",
+        "React",
+        "Content admin"
+      ],
+      "title": {
+        "id": "Yatim Mandiri",
+        "en": "Yatim Mandiri"
+      },
+      "role": {
+        "id": "Staff IT",
+        "en": "IT Staff"
+      },
+      "description": {
+        "id": "Pengembangan website majalah, donasi, dan admin konten untuk Lembaga Amil Zakat Yatim Mandiri.",
+        "en": "Web magazine, donation, and content admin development for Yatim Mandiri, a national zakat institution."
+      }
+    },
+    {
+      "id": "dewa-rackindo",
+      "order": 11,
+      "published": true,
+      "featured": false,
+      "category": "growth",
+      "year": "2025–2026",
+      "status": "campaign",
+      "url": "",
+      "image": "/images/projects/dewa-rackindo-cover.webp",
+      "cover": true,
+      "stack": [
+        "Google Ads",
+        "Meta Ads",
+        "SEO",
+        "Shopee"
+      ],
+      "title": {
+        "id": "Dewa Rackindo",
+        "en": "Dewa Rackindo"
+      },
+      "role": {
+        "id": "Digital Marketing",
+        "en": "Digital Marketing"
+      },
+      "description": {
+        "id": "Perencanaan konten, iklan Google/Meta/TikTok, SEO, dan operasional Shopee untuk brand retail.",
+        "en": "Content planning, Google/Meta/TikTok ads, SEO, and Shopee operations for a retail brand."
+      }
+    }
+  ]
+}

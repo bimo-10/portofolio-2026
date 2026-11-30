@@ -1,0 +1,35 @@
+---
+import type { Lang } from '../i18n/utils';
+import { homePath, useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const base = homePath(lang);
+
+const sections = [
+  { id: 'work', number: '01', label: t.nav.work },
+  { id: 'about', number: '02', label: t.nav.about },
+  { id: 'experience', number: '03', label: t.nav.experience },
+  { id: 'credentials', number: '04', label: t.nav.credentials },
+  { id: 'contact', number: '05', label: t.nav.contact },
+];
+---
+
+<nav class="editorial-rail" aria-label="Section navigation">
+  {sections.map((section) => (
+    <a
+      href={`${base}#${section.id}`}
+      data-rail-link
+      data-section={section.id}
+      aria-label={`${section.number} — ${section.label}`}
+    >
+      <span class="rail-line"></span>
+      <span>{section.number}</span>
+      <span class="rail-label mono">{section.label}</span>
+    </a>
+  ))}
+</nav>

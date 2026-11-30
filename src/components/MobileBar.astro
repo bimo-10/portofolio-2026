@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+import { cvHref } from '../data/content';
+import type { Lang } from '../i18n/utils';
+import { homePath, useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const base = homePath(lang);
+---
+
+<div class="mobile-bar" data-mobile-bar>
+  <a class="btn btn--solid" href={cvHref(lang)} download>
+    {t.actions.cvShort}
+    <Icon name="download" class="icon" />
+  </a>
+  <a class="btn btn--accent" href={`${base}#contact`}>
+    {t.actions.contactShort}
+    <Icon name="arrow-up-right" class="icon" />
+  </a>
+</div>

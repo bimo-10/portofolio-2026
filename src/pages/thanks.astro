@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { profile } from '../data/content';
+import { useTranslations } from '../i18n/utils';
+
+const t = useTranslations('id');
+---
+
+<BaseLayout lang="id" noindex showRail={false} title={`Terima kasih — ${profile.name}`}>
+  <section class="section">
+    <div class="shell" style="min-height: 58vh; display: grid; align-content: center;">
+      <span
+        style="display: grid; width: 3rem; height: 3rem; place-items: center; border-radius: 50%; background: var(--color-accent); color: var(--color-paper); margin-bottom: 1.5rem;"
+        data-reveal
+      >
+        <Icon name="check" size={20} />
+      </span>
+      <h1 class="display-xl" style="max-width: 14ch;" data-reveal>{t.thanks.title}</h1>
+      <p class="lede" style="margin-top: 1.2rem;" data-reveal>{t.thanks.text}</p>
+      <div style="margin-top: 2rem;" data-reveal>
+        <a class="btn btn--solid" href="/">
+          {t.thanks.back}
+          <Icon name="arrow-up-right" class="icon" />
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

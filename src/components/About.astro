@@ -1,0 +1,65 @@
+---
+import SectionKicker from './SectionKicker.astro';
+import { profile, skills } from '../data/content';
+import type { Lang } from '../i18n/utils';
+import { useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="about" class="section section--paper-2">
+  <div class="shell">
+    <SectionKicker number="02" label={t.sections.about} />
+
+    <div class="about-grid">
+      <aside class="about-aside">
+        <h2 class="display-lg" data-reveal>{t.about.heading}</h2>
+        <p class="about-quote" data-reveal style="--reveal-delay: 100ms">
+          “{t.about.quote}”
+        </p>
+      </aside>
+
+      <div class="about-copy">
+        {profile.bio[lang].map((paragraph, index) => (
+          <p data-reveal style={`--reveal-delay: ${index * 80}ms`}>{paragraph}</p>
+        ))}
+
+        <div class="skills-grid">
+          {skills.groups.map((group, index) => (
+            <div class="skill-block" data-reveal style={`--reveal-delay: ${160 + index * 80}ms`}>
+              <h3>
+                <span>{String(index + 1).padStart(2, '0')}.</span> {group.label[lang]}
+              </h3>
+              <div class="skill-tags">
+                {group.items.map((item) => <span class="tag">{item}</span>)}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="skill-extra" data-reveal style="--reveal-delay: 300ms">
+          <div>
+            <h3>{t.about.soft}</h3>
+            <p>{skills.soft[lang]}</p>
+          </div>
+          <div>
+            <h3>{t.about.languages}</h3>
+            <div class="lang-list">
+              {skills.languages.map((language) => (
+                <div>
+                  <span>{language.name[lang]}</span>
+                  <span>{language.level[lang]}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

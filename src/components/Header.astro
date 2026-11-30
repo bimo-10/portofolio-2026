@@ -1,0 +1,112 @@
+---
+import Icon from './Icon.astro';
+import { profile, cvHref } from '../data/content';
+import type { Lang } from '../i18n/utils';
+import { homePath, useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const base = homePath(lang);
+
+const navItems = [
+  { href: `${base}#work`, id: 'work', label: t.nav.work },
+  { href: `${base}#about`, id: 'about', label: t.nav.about },
+  { href: `${base}#experience`, id: 'experience', label: t.nav.experience },
+  { href: `${base}#credentials`, id: 'credentials', label: t.nav.credentials },
+  { href: `${base}#contact`, id: 'contact', label: t.nav.contact },
+];
+---
+
+<header class="site-header" data-header>
+  <div class="shell header-inner">
+    <a class="brand" href={`${base}#top`} aria-label={`${profile.name} — home`}>
+      <span class="brand-mark">AB</span>
+      <span class="brand-name">{profile.name}</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary">
+      {navItems.map((item) => (
+        <a href={item.href} data-nav-link data-section={item.id}>{item.label}</a>
+      ))}
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label={t.lang.switch}>
+        <a
+          href="/"
+          hreflang="id"
+          lang="id"
+          aria-current={lang === 'id' ? 'true' : undefined}
+          data-lang-switch
+        >ID</a>
+        <a
+          href="/en/"
+          hreflang="en"
+          lang="en"
+          aria-current={lang === 'en' ? 'true' : undefined}
+          data-lang-switch
+        >EN</a>
+      </div>
+
+      <a class="btn btn--small btn--solid" href={cvHref(lang)} download data-magnetic>
+        {t.actions.downloadCv}
+        <Icon name="download" class="icon" />
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        data-menu-toggle
+        aria-haspopup="dialog"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        aria-label={t.a11y.menu}
+      >
+        <Icon name="menu" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog id="mobile-menu" class="mobile-menu" data-menu-dialog>
+  <div class="shell mobile-menu-head">
+    <a class="brand" href={`${base}#top`} data-menu-link>
+      <span class="brand-mark">AB</span>
+      <span class="brand-name">{profile.name}</span>
+    </a>
+    <button
+      class="menu-toggle"
+      type="button"
+      data-menu-close
+      aria-label={t.a11y.close}
+    >
+      <Icon name="close" />
+    </button>
+  </div>
+
+  <div class="shell">
+    <nav class="mobile-menu-nav" aria-label="Mobile primary">
+      {navItems.map((item, index) => (
+        <a href={item.href} data-menu-link>
+          <span>{String(index + 1).padStart(2, '0')}</span>
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="mobile-menu-foot">
+      <a class="btn btn--solid" href={cvHref(lang)} download>
+        {t.actions.downloadCv}
+        <Icon name="download" class="icon" />
+      </a>
+      <a class="btn" href={`mailto:${profile.email}`}>
+        {profile.email}
+        <Icon name="arrow-up-right" class="icon" />
+      </a>
+    </div>
+  </div>
+</dialog>

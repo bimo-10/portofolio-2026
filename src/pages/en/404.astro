@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { profile } from '../../data/content';
+import { useTranslations } from '../../i18n/utils';
+
+const t = useTranslations('en');
+---
+
+<BaseLayout lang="en" noindex showRail={false} title={`404 — ${profile.name}`}>
+  <section class="section">
+    <div class="shell" style="min-height: 58vh; display: grid; align-content: center;">
+      <p class="eyebrow" data-reveal>404</p>
+      <h1 class="display-xl" style="max-width: 14ch; margin-top: 1rem;" data-reveal>
+        {t.notFound.title}
+      </h1>
+      <p class="lede" style="margin-top: 1.2rem;" data-reveal>
+        {t.notFound.text}
+      </p>
+      <div style="margin-top: 2rem;" data-reveal>
+        <a class="btn btn--solid" href="/en/">
+          {t.notFound.back}
+          <Icon name="arrow-up-right" class="icon" />
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,140 @@
+---
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/fraunces/opsz.css';
+import '@fontsource-variable/fraunces/opsz-italic.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
+import '../styles/global.css';
+
+import { ClientRouter } from 'astro:transitions';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileBar from '../components/MobileBar.astro';
+import EditorialRail from '../components/EditorialRail.astro';
+import { profile, seo, absoluteUrl } from '../data/content';
+import type { Lang } from '../i18n/utils';
+import { useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  noindex?: boolean;
+  showRail?: boolean;
+}
+
+const {
+  lang,
+  title = seo.title[lang],
+  description = seo.description[lang],
+  ogImage = seo.ogImage,
+  noindex = false,
+  showRail = true,
+} = Astro.props;
+
+const t = useTranslations(lang);
+const site = Astro.site ?? new URL('https://ajibimantoro.netlify.app');
+const canonical = new URL(Astro.url.pathname, site);
+const ogImageUrl = absoluteUrl(ogImage, site);
+const isEnglish = lang === 'en';
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.headline[lang],
+  description,
+  url: canonical.toString(),
+  image: absoluteUrl(profile.photo, site),
+  email: `mailto:${profile.email}`,
+  sameAs: [profile.linkedin],
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Sidoarjo',
+    addressRegion: isEnglish ? 'East Java' : 'Jawa Timur',
+    addressCountry: 'ID',
+  },
+  knowsAbout: [
+    'Web Development',
+    'Full-Stack Development',
+    'React',
+    'Next.js',
+    'Laravel',
+    'Ruby on Rails',
+    'Digital Marketing',
+    'Google Ads',
+    'Meta Ads',
+    'SEO',
+  ],
+};
+---
+
+<!doctype html>
+<html lang={lang === 'id' ? 'id-ID' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#f7f2e8" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      as="image"
+      href={profile.photo}
+      imagesrcset="/images/profile/aji-portrait-450.webp 450w, /images/profile/aji-portrait.webp 900w"
+      imagesizes="(max-width: 900px) 85vw, 432px"
+      fetchpriority="high"
+    />
+    <link rel="alternate" hreflang="id" href={new URL('/', site)} />
+    <link rel="alternate" hreflang="en" href={new URL('/en/', site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL('/', site)} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={isEnglish ? 'en_US' : 'id_ID'} />
+    <meta property="og:locale:alternate" content={isEnglish ? 'id_ID' : 'en_US'} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+    <ClientRouter />
+
+    <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+  </head>
+  <body class:list={[`lang-${lang}`]} data-cursor-text={t.actions.viewLive}>
+    <a class="skip-link" href="#main">{t.a11y.skip}</a>
+    <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+    <div class="cursor-label" data-cursor-label aria-hidden="true"></div>
+    {showRail && <EditorialRail lang={lang} />}
+
+    <Header lang={lang} />
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <Footer lang={lang} />
+    <MobileBar lang={lang} />
+
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,61 @@
+{
+  "groups": [
+    {
+      "id": "build",
+      "label": { "id": "Build", "en": "Build" },
+      "items": [
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Node.js",
+        "PHP",
+        "Laravel",
+        "Ruby on Rails",
+        "HTML",
+        "CSS",
+        "SCSS",
+        "Tailwind CSS",
+        "MySQL",
+        "PostgreSQL",
+        "MongoDB",
+        "Prisma",
+        "REST API",
+        "Git"
+      ]
+    },
+    {
+      "id": "grow",
+      "label": { "id": "Grow", "en": "Grow" },
+      "items": [
+        "Google Ads",
+        "Meta Ads",
+        "TikTok Ads",
+        "Shopee Ads",
+        "Google Analytics",
+        "SEO",
+        "Content Planning",
+        "Copywriting",
+        "Scriptwriting",
+        "Social Media Management",
+        "Marketplace Operations",
+        "Canva",
+        "CapCut"
+      ]
+    }
+  ],
+  "soft": {
+    "id": "Analytical Thinking, Problem Solving, Attention to Detail, Team Collaboration, Time Management, Communication",
+    "en": "Analytical Thinking, Problem Solving, Attention to Detail, Team Collaboration, Time Management, Communication"
+  },
+  "languages": [
+    {
+      "name": { "id": "Bahasa Indonesia", "en": "Indonesian" },
+      "level": { "id": "Native", "en": "Native" }
+    },
+    {
+      "name": { "id": "English", "en": "English" },
+      "level": { "id": "Intermediate", "en": "Intermediate" }
+    }
+  ]
+}

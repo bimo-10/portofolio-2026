@@ -1,0 +1,106 @@
+{
+  "items": [
+    {
+      "id": "harisenin-full-stack",
+      "issuer": "Harisenin.com",
+      "title": {
+        "id": "Full Stack Developer Bootcamp",
+        "en": "Full Stack Developer Bootcamp"
+      },
+      "start": "2022-12-01",
+      "end": "2023-03-31",
+      "type": "bootcamp",
+      "credentialUrl": "",
+      "credentialId": "",
+      "description": {
+        "id": "Final project: website e-commerce; HTML, CSS, JavaScript, React, Tailwind CSS, MySQL, dan Node.js.",
+        "en": "Final project: e-commerce website; HTML, CSS, JavaScript, React, Tailwind CSS, MySQL, and Node.js."
+      }
+    },
+    {
+      "id": "sanbercode-react",
+      "issuer": "Sanbercode",
+      "title": {
+        "id": "React JS Web Frontend",
+        "en": "React JS Web Frontend"
+      },
+      "start": "2023-03-01",
+      "end": "2023-03-31",
+      "type": "bootcamp",
+      "credentialUrl": "https://sanbercode.com/sertifikat/generate/a92b525d-cb65-46ee-93c1-404acf0d613e",
+      "credentialId": "",
+      "description": {
+        "id": "HTML, CSS, JavaScript, React JS, dan Node.js.",
+        "en": "HTML, CSS, JavaScript, React JS, and Node.js."
+      }
+    },
+    {
+      "id": "coding-studio-networking",
+      "issuer": "Coding Studio",
+      "title": {
+        "id": "Menguasai Fundamental Jaringan Komputer",
+        "en": "Computer Networking Fundamentals"
+      },
+      "start": "2022-01-01",
+      "end": "2022-02-28",
+      "type": "certification",
+      "credentialUrl": "",
+      "credentialId": "2426540205",
+      "description": {
+        "id": "Sertifikat penyelesaian, diterbitkan Februari 2022.",
+        "en": "Certificate of completion, issued February 2022."
+      }
+    },
+    {
+      "id": "coding-studio-linux",
+      "issuer": "Coding Studio",
+      "title": {
+        "id": "Belajar Dasar Command Linux",
+        "en": "Linux Command Basics"
+      },
+      "start": "2022-01-01",
+      "end": "2022-02-28",
+      "type": "certification",
+      "credentialUrl": "",
+      "credentialId": "2426540206",
+      "description": {
+        "id": "Sertifikat penyelesaian, diterbitkan Februari 2022.",
+        "en": "Certificate of completion, issued February 2022."
+      }
+    },
+    {
+      "id": "eduwork-social-media",
+      "issuer": "Eduwork",
+      "title": {
+        "id": "Social Media Specialist Bootcamp",
+        "en": "Social Media Specialist Bootcamp"
+      },
+      "start": "2025-12-01",
+      "end": "2026-01-31",
+      "type": "bootcamp",
+      "credentialUrl": "",
+      "credentialId": "",
+      "description": {
+        "id": "Strategi konten, community management, analytics, dan social media advertising.",
+        "en": "Content strategy, community management, analytics, and social media advertising."
+      }
+    },
+    {
+      "id": "myskill-digital-marketing",
+      "issuer": "MySkill",
+      "title": {
+        "id": "Digital Marketing Bootcamp",
+        "en": "Digital Marketing Bootcamp"
+      },
+      "start": "2026-01-01",
+      "end": "2026-03-31",
+      "type": "bootcamp",
+      "credentialUrl": "",
+      "credentialId": "",
+      "description": {
+        "id": "Digital marketing fundamentals, content strategy, copywriting, dan performance marketing.",
+        "en": "Digital marketing fundamentals, content strategy, copywriting, and performance marketing."
+      }
+    }
+  ]
+}

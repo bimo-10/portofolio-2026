@@ -1,0 +1,55 @@
+---
+import SectionKicker from './SectionKicker.astro';
+import { experience, formatPeriod, localize } from '../data/content';
+import type { Lang } from '../i18n/utils';
+import { useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="experience" class="section">
+  <div class="shell">
+    <SectionKicker number="03" label={t.sections.experience} />
+
+    <div class="experience-grid">
+      <aside class="experience-aside">
+        <h2 class="display-lg" data-reveal>{t.experience.heading}</h2>
+        <p class="lede" data-reveal style="--reveal-delay: 90ms">{t.experience.intro}</p>
+      </aside>
+
+      <div class="timeline" data-timeline>
+        <div class="timeline-progress" data-timeline-progress aria-hidden="true"></div>
+
+        {experience.map((item, index) => (
+          <article
+            class:list={['timeline-item', { 'is-current': !item.end }]}
+            data-reveal
+            style={`--reveal-delay: ${index * 60}ms`}
+          >
+            <div class="timeline-period">
+              <span>{formatPeriod(lang, item.start, item.end)}</span>
+              {!item.end && <span class="current">{t.experience.present}</span>}
+            </div>
+
+            <h3 class="timeline-company">{item.company}</h3>
+            <p class="timeline-role">{localize(item.role, lang)} · {item.location}</p>
+            <p class="timeline-summary">{localize(item.summary, lang)}</p>
+
+            <ul class="timeline-points">
+              {item.highlights[lang].map((point) => <li>{point}</li>)}
+            </ul>
+
+            <div class="timeline-tags">
+              {item.stack.map((tag) => <span class="tag">{tag}</span>)}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

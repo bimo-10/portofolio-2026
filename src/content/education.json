@@ -1,0 +1,48 @@
+{
+  "items": [
+    {
+      "id": "upn-veteran-jatim",
+      "institution": "UPN Veteran Jawa Timur",
+      "location": "Surabaya, Indonesia",
+      "start": "2014-09-01",
+      "end": "2021-07-31",
+      "degree": {
+        "id": "S1 Teknik Informatika",
+        "en": "Bachelor of Informatics Engineering"
+      },
+      "grade": "3.06 / 4.00",
+      "highlights": {
+        "id": [
+          "Database",
+          "Web Development",
+          "Sistem",
+          "HTML",
+          "JavaScript"
+        ],
+        "en": [
+          "Database",
+          "Web Development",
+          "Systems",
+          "HTML",
+          "JavaScript"
+        ]
+      }
+    },
+    {
+      "id": "sma-hang-tuah-2",
+      "institution": "SMA Hang Tuah 2 Sidoarjo",
+      "location": "Sidoarjo, Indonesia",
+      "start": "2010-07-01",
+      "end": "2013-06-30",
+      "degree": {
+        "id": "Sekolah Menengah Atas",
+        "en": "Senior High School"
+      },
+      "grade": "",
+      "highlights": {
+        "id": [],
+        "en": []
+      }
+    }
+  ]
+}

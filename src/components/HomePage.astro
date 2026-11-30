@@ -1,0 +1,22 @@
+---
+import Hero from './Hero.astro';
+import WorkSection from './WorkSection.astro';
+import About from './About.astro';
+import Experience from './Experience.astro';
+import Credentials from './Credentials.astro';
+import Contact from './Contact.astro';
+import type { Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<Hero lang={lang} />
+<WorkSection lang={lang} />
+<About lang={lang} />
+<Experience lang={lang} />
+<Credentials lang={lang} />
+<Contact lang={lang} />

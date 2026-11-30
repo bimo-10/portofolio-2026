@@ -1,0 +1,333 @@
+import { useEffect, useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { ArrowDown, ArrowUp, ArrowUpRight } from 'lucide-react';
+
+export type WorkCategory = 'web-app' | 'company' | 'growth';
+export type WorkStatus = 'live' | 'internal' | 'portal' | 'offline' | 'campaign';
+
+export interface WorkProject {
+  id: string;
+  title: string;
+  role: string;
+  description: string;
+  category: WorkCategory;
+  categoryLabel: string;
+  year: string;
+  status: WorkStatus;
+  statusLabel: string;
+  url: string;
+  image: string;
+  cover: boolean;
+  stack: string[];
+  featured: boolean;
+}
+
+export interface WorkLabels {
+  hint: string;
+  cover: string;
+  role: string;
+  year: string;
+  stack: string;
+  viewProject: string;
+  empty: string;
+  noLink: string;
+  filterLabel: string;
+  filters: Record<'all' | WorkCategory, string>;
+  resultCount: string;
+  showAll: string;
+  showLess: string;
+}
+
+interface Props {
+  projects: WorkProject[];
+  labels: WorkLabels;
+}
+
+type Filter = 'all' | WorkCategory;
+
+const filters: Filter[] = ['all', 'web-app', 'company', 'growth'];
+
+function hasPublicLink(project: WorkProject): boolean {
+  return Boolean(project.url) && project.status !== 'offline' && project.status !== 'campaign';
+}
+
+function imageSrcSet(path: string): string {
+  const base = path.replace(/\.webp$/i, '');
+  return `${base}-480.webp 480w, ${base}-900.webp 900w, ${path} 1440w`;
+}
+
+export default function WorkIndex({ projects, labels }: Props) {
+  const [filter, setFilter] = useState<Filter>('all');
+  const [activeId, setActiveId] = useState(projects[0]?.id ?? '');
+  const [showAllMobile, setShowAllMobile] = useState(false);
+
+  const filtered = useMemo(
+    () => projects.filter((project) => filter === 'all' || project.category === filter),
+    [filter, projects],
+  );
+
+  const active = filtered.find((project) => project.id === activeId) ?? filtered[0];
+
+  useEffect(() => {
+    if (!filtered.some((project) => project.id === activeId)) {
+      setActiveId(filtered[0]?.id ?? '');
+    }
+  }, [activeId, filtered]);
+
+  const resultLabel = labels.resultCount.replace('{count}', String(filtered.length));
+
+  return (
+    <div className="work-index">
+      <div className="work-toolbar">
+        <div className="work-filters" role="group" aria-label={labels.filterLabel}>
+          {filters.map((key) => {
+            const isActive = filter === key;
+            return (
+              <button
+                key={key}
+                type="button"
+                className={`work-filter${isActive ? ' is-active' : ''}`}
+                aria-pressed={isActive}
+                onClick={() => {
+                  setFilter(key);
+                  setShowAllMobile(false);
+                }}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="work-filter-ink"
+                    className="work-filter-ink"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                  />
+                )}
+                <span>{labels.filters[key]}</span>
+              </button>
+            );
+          })}
+        </div>
+        <span className="work-hint">{labels.hint}</span>
+      </div>
+
+      <p className="sr-only" aria-live="polite">{resultLabel}</p>
+
+      <div className="work-layout">
+        <motion.ul layout className="work-list">
+          <AnimatePresence initial={false}>
+            {filtered.map((project, index) => {
+              const isActive = active?.id === project.id;
+              const rowClass = `work-row${isActive ? ' is-active' : ''}`;
+              const commonProps = {
+                className: rowClass,
+                onMouseEnter: () => setActiveId(project.id),
+                onFocus: () => setActiveId(project.id),
+              };
+
+              const content = (
+                <>
+                  <span className="index">{String(index + 1).padStart(2, '0')}</span>
+                  <span className="row-main">
+                    <span className="row-title">{project.title}</span>
+                    <span className="row-meta">
+                      {project.categoryLabel} · {project.role}
+                    </span>
+                  </span>
+                  <span className="row-year">{project.year}</span>
+                  <span className="row-arrow" aria-hidden="true">
+                    <ArrowUpRight size={13} strokeWidth={1.7} />
+                  </span>
+                </>
+              );
+
+              return (
+                <motion.li
+                  key={project.id}
+                  layout
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  {hasPublicLink(project) ? (
+                    <a
+                      {...commonProps}
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${project.title} — ${labels.viewProject}`}
+                    >
+                      {content}
+                    </a>
+                  ) : (
+                    <button
+                      {...commonProps}
+                      type="button"
+                      onClick={() => setActiveId(project.id)}
+                      aria-label={`${project.title} — ${project.statusLabel}`}
+                    >
+                      {content}
+                    </button>
+                  )}
+                </motion.li>
+              );
+            })}
+          </AnimatePresence>
+        </motion.ul>
+
+        <div className="work-preview">
+          <div className="work-preview-sticky">
+            {active ? (
+              <>
+                <div className="work-preview-frame">
+                  <div className="work-preview-browser" aria-hidden="true">
+                    <i></i><i></i><i></i>
+                    <span className="browser-url">{active.url || active.title.toLowerCase().replace(/\s+/g, '')}</span>
+                  </div>
+                  <div className="work-preview-image">
+                    <AnimatePresence mode="wait" initial={false}>
+                      <motion.img
+                        key={active.id}
+                        src={active.image}
+                        srcSet={imageSrcSet(active.image)}
+                        sizes="(max-width: 1080px) 90vw, 42vw"
+                        width="1440"
+                        height="900"
+                        alt={`${active.title} preview`}
+                        loading="lazy"
+                        decoding="async"
+                        initial={{ opacity: 0, scale: 1.03 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                      />
+                    </AnimatePresence>
+                  </div>
+                </div>
+
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={active.id}
+                    className="work-preview-info"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                  >
+                    <div className="work-preview-kicker">
+                      <span>{active.categoryLabel}</span>
+                      <span>·</span>
+                      <span>{active.year}</span>
+                      <span className="work-status">{active.statusLabel}</span>
+                      {active.cover && <span>· {labels.cover}</span>}
+                    </div>
+                    <h3 className="work-preview-title">{active.title}</h3>
+                    <p className="work-preview-desc">{active.description}</p>
+                    <div className="work-preview-tags">
+                      {active.stack.map((item) => <span className="tag" key={item}>{item}</span>)}
+                    </div>
+                    {hasPublicLink(active) ? (
+                      <a
+                        className="work-preview-link"
+                        href={active.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {labels.viewProject}
+                        <ArrowUpRight size={14} strokeWidth={1.7} />
+                      </a>
+                    ) : (
+                      <span className="work-preview-link" style={{ color: 'var(--color-muted-2)' }}>
+                        {active.status === 'offline' ? labels.noLink : active.statusLabel}
+                      </span>
+                    )}
+                  </motion.div>
+                </AnimatePresence>
+              </>
+            ) : (
+              <p className="work-empty">{labels.empty}</p>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div className={`work-mobile${showAllMobile ? ' is-expanded' : ''}`}>
+        {filtered.map((project) => {
+          const cardBody = (
+            <>
+              <div className="work-card-image">
+                <img
+                  src={project.image}
+                  srcSet={imageSrcSet(project.image)}
+                  sizes="(max-width: 640px) calc(100vw - 2.5rem), 45vw"
+                  width="1440"
+                  height="900"
+                  alt={`${project.title} preview`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div className="work-card-body">
+                <div className="work-card-meta">
+                  <span>{project.categoryLabel}</span>
+                  <span>·</span>
+                  <span>{project.year}</span>
+                  <span className="work-status">{project.statusLabel}</span>
+                  {project.cover && <span>· {labels.cover}</span>}
+                </div>
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                <div className="work-card-foot">
+                  <div className="work-preview-tags">
+                    {project.stack.slice(0, 3).map((item) => (
+                      <span className="tag" key={item}>{item}</span>
+                    ))}
+                  </div>
+                  {hasPublicLink(project) ? (
+                    <span className="work-preview-link">
+                      {labels.viewProject}
+                      <ArrowUpRight size={14} strokeWidth={1.7} />
+                    </span>
+                  ) : (
+                    <span className="work-preview-link" style={{ color: 'var(--color-muted-2)' }}>
+                      {project.status === 'offline' ? labels.noLink : project.statusLabel}
+                    </span>
+                  )}
+                </div>
+              </div>
+            </>
+          );
+
+          return hasPublicLink(project) ? (
+            <a
+              className="work-card"
+              key={project.id}
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {cardBody}
+            </a>
+          ) : (
+            <article className="work-card" key={project.id}>
+              {cardBody}
+            </article>
+          );
+        })}
+
+        {filtered.length > 6 && (
+          <button
+            className="work-more"
+            type="button"
+            onClick={() => setShowAllMobile((value) => !value)}
+          >
+            {showAllMobile
+              ? labels.showLess
+              : labels.showAll.replace('{count}', String(filtered.length))}
+            {showAllMobile
+              ? <ArrowUp size={15} strokeWidth={1.7} />
+              : <ArrowDown size={15} strokeWidth={1.7} />}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
