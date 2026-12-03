@@ -295,6 +295,216 @@ async function handleContactSubmit(form: HTMLFormElement) {
   }
 }
 
+const tiltState = new WeakMap<HTMLElement, number>();
+
+function handleTilt(event: PointerEvent) {
+  const tilt = (event.target as Element).closest<HTMLElement>('[data-tilt]');
+  if (!tilt || !finePointer.matches || prefersReducedMotion.matches) return;
+
+  const rect = tilt.getBoundingClientRect();
+  const px = clamp((event.clientX - rect.left) / rect.width, 0, 1);
+  const py = clamp((event.clientY - rect.top) / rect.height, 0, 1);
+  const max = Number(tilt.dataset.tiltMax ?? 8);
+
+  cancelAnimationFrame(tiltState.get(tilt) ?? 0);
+  tiltState.set(
+    tilt,
+    requestAnimationFrame(() => {
+      tilt.classList.add('is-tilting');
+      tilt.style.setProperty('--tilt-x', `${((0.5 - py) * max * 2).toFixed(2)}deg`);
+      tilt.style.setProperty('--tilt-y', `${((px - 0.5) * max * 2).toFixed(2)}deg`);
+      tilt.style.setProperty('--glare-x', `${(px * 100).toFixed(1)}%`);
+      tilt.style.setProperty('--glare-y', `${(py * 100).toFixed(1)}%`);
+      tilt.style.setProperty('--glare-o', '1');
+    }),
+  );
+}
+
+function resetTilt(tilt: HTMLElement) {
+  cancelAnimationFrame(tiltState.get(tilt) ?? 0);
+  tilt.classList.remove('is-tilting');
+  tilt.style.setProperty('--tilt-x', '0deg');
+  tilt.style.setProperty('--tilt-y', '0deg');
+  tilt.style.setProperty('--glare-o', '0');
+}
+
+let sceneCleanups: Array<() => void> = [];
+
+function runWhenIdle(callback: () => void) {
+  const idle = (window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number })
+    .requestIdleCallback;
+  if (idle) idle(callback, { timeout: 1200 });
+  else window.setTimeout(callback, 200);
+}
+
+function initHeroScene() {
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-hero-scene]');
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  if (!canvas || !hero || canvas.dataset.mounted === 'true') return;
+  canvas.dataset.mounted = 'true';
+
+  runWhenIdle(() => {
+    import('./hero-scene')
+      .then(({ mountHeroScene }) => {
+        if (!canvas.isConnected) return;
+        sceneCleanups.push(mountHeroScene(canvas, hero));
+      })
+      .catch(() => {
+        canvas.hidden = true;
+      });
+  });
+}
+
+function initSkillGlobe() {
+  const globe = document.querySelector<HTMLElement>('[data-skill-globe]');
+  if (!globe || globe.dataset.mounted === 'true') return;
+  globe.dataset.mounted = 'true';
+
+  import('./skill-globe')
+    .then(({ mountSkillGlobe }) => {
+      if (!globe.isConnected) return;
+      sceneCleanups.push(mountSkillGlobe(globe));
+    })
+    .catch(() => {
+      globe.hidden = true;
+    });
+}
+
+const wideScreen = window.matchMedia('(min-width: 901px)');
+
+/** Import and mount a scene only once its element comes within ~400px of the viewport. */
+function mountWhenNear(element: HTMLElement, mount: () => Promise<() => void>) {
+  if (element.dataset.mounted === 'true') return;
+  element.dataset.mounted = 'true';
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      mount()
+        .then((cleanup) => {
+          if (element.isConnected) sceneCleanups.push(cleanup);
+          else cleanup();
+        })
+        .catch(() => {
+          element.hidden = true;
+        });
+    },
+    { rootMargin: '400px 0px' },
+  );
+  observer.observe(element);
+  sceneCleanups.push(() => observer.disconnect());
+}
+
+function initSectionScenes() {
+  if (!wideScreen.matches) return;
+
+  const path = document.querySelector<HTMLCanvasElement>('[data-experience-path]');
+  if (path) {
+    mountWhenNear(path, async () => {
+      const { mountExperiencePath } = await import('./experience-path');
+      return mountExperiencePath(path);
+    });
+  }
+
+  const pinboard = document.querySelector<HTMLElement>('[data-pinboard]');
+  if (pinboard) {
+    mountWhenNear(pinboard, async () => {
+      const { mountPinboard } = await import('./pinboard');
+      return mountPinboard(pinboard);
+    });
+  }
+}
+
+function initContactScene() {
+  if (!wideScreen.matches) return;
+  const section = document.getElementById('contact');
+  const globe = section?.querySelector<HTMLCanvasElement>('[data-contact-globe]');
+  if (!section || !globe) return;
+  mountWhenNear(globe, async () => {
+    const { mountContactGlobe } = await import('./contact-globe');
+    return mountContactGlobe(globe, section);
+  });
+}
+
+function destroyScenes() {
+  sceneCleanups.forEach((cleanup) => cleanup());
+  sceneCleanups = [];
+}
+
+// ---------- Theme (light / dark / system) ----------
+type ThemePref = 'light' | 'dark' | 'system';
+const darkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+
+function readThemePref(): ThemePref {
+  const pref = document.documentElement.dataset.themePref;
+  return pref === 'light' || pref === 'dark' ? pref : 'system';
+}
+
+function syncThemeSwitches() {
+  const pref = readThemePref();
+  document.querySelectorAll<HTMLElement>('[data-theme-option]').forEach((button) => {
+    button.setAttribute('aria-checked', String(button.dataset.themeOption === pref));
+  });
+}
+
+function applyThemePref() {
+  const before = document.documentElement.dataset.theme;
+  (window as Window & { __applyTheme?: () => void }).__applyTheme?.();
+  syncThemeSwitches();
+  if (document.documentElement.dataset.theme !== before) {
+    document.dispatchEvent(new CustomEvent('themechange', { detail: { theme: document.documentElement.dataset.theme } }));
+  }
+}
+
+function setThemePref(pref: ThemePref, origin?: HTMLElement) {
+  try {
+    localStorage.setItem('theme', pref);
+  } catch {
+    // Storage unavailable (private mode): still apply for this page view.
+    document.documentElement.dataset.themePref = pref;
+  }
+
+  const willChange =
+    (pref === 'dark' || (pref === 'system' && darkScheme.matches)) !==
+    (document.documentElement.dataset.theme === 'dark');
+  const doc = document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } };
+
+  if (!willChange || !doc.startViewTransition || prefersReducedMotion.matches) {
+    applyThemePref();
+    return;
+  }
+
+  // Circular reveal from the clicked button.
+  const rect = origin?.getBoundingClientRect();
+  const x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+  const y = rect ? rect.top + rect.height / 2 : 0;
+  const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+  const root = document.documentElement;
+  root.classList.add('is-theme-switching');
+  const transition = doc.startViewTransition(() => applyThemePref());
+  transition.ready
+    .then(() =>
+      root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 650, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', pseudoElement: '::view-transition-new(root)' },
+      ).finished,
+    )
+    .catch(() => {})
+    .finally(() => root.classList.remove('is-theme-switching'));
+}
+
+// Follow the OS while on "system". Also re-check when the tab comes back into view,
+// in case the OS setting changed while the page was in the background.
+const followSystem = () => {
+  if (readThemePref() === 'system') applyThemePref();
+};
+darkScheme.addEventListener('change', followSystem);
+window.addEventListener('focus', followSystem);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) followSystem();
+});
+
 // Global listeners, attached once per document.
 // Language switches must resolve before Astro's View Transition click handler.
 document.addEventListener(
@@ -348,6 +558,13 @@ document.addEventListener('click', (event) => {
     return;
   }
 
+  const themeOption = target.closest<HTMLElement>('[data-theme-option]');
+  if (themeOption) {
+    const value = themeOption.dataset.themeOption;
+    if (value === 'light' || value === 'dark' || value === 'system') setThemePref(value, themeOption);
+    return;
+  }
+
   const copyButton = target.closest<HTMLElement>('[data-copy-email]');
   if (copyButton) {
     handleCopy(copyButton);
@@ -356,6 +573,7 @@ document.addEventListener('click', (event) => {
 
 document.addEventListener('pointermove', (event) => {
   const target = event.target as Element;
+  handleTilt(event);
   const magnetic = target.closest<HTMLElement>('[data-magnetic]');
   if (magnetic && finePointer.matches && !prefersReducedMotion.matches) {
     const rect = magnetic.getBoundingClientRect();
@@ -383,6 +601,11 @@ document.addEventListener('pointermove', (event) => {
 });
 
 document.addEventListener('pointerout', (event) => {
+  const tilt = (event.target as Element).closest<HTMLElement>('[data-tilt]');
+  if (tilt && !tilt.contains(event.relatedTarget as Node | null)) {
+    resetTilt(tilt);
+  }
+
   const magnetic = (event.target as Element).closest<HTMLElement>('[data-magnetic]');
   if (magnetic && !magnetic.contains(event.relatedTarget as Node | null)) {
     magnetic.style.transform = '';
@@ -399,6 +622,11 @@ function initPage() {
   initCursorLabel();
   initContactCurtain();
   initContactForm();
+  initHeroScene();
+  initSkillGlobe();
+  syncThemeSwitches();
+  initSectionScenes();
+  initContactScene();
   updateScrollUI();
 
   if (window.location.hash) {
@@ -412,6 +640,7 @@ function initPage() {
 initPage();
 (window as Window & { __ajiMotionReady?: boolean }).__ajiMotionReady = true;
 document.addEventListener('astro:page-load', initPage);
+document.addEventListener('astro:before-swap', destroyScenes);
 
 prefersReducedMotion.addEventListener('change', (event) => {
   if (event.matches) {

@@ -1,0 +1,27 @@
+---
+import mark from '../data/logo-mark.json';
+
+interface Props {
+  class?: string;
+  title?: string;
+}
+
+const { class: className, title } = Astro.props;
+---
+
+<svg
+  class:list={['logo-mark', className]}
+  viewBox={mark.viewBox}
+  xmlns="http://www.w3.org/2000/svg"
+  role={title ? 'img' : undefined}
+  aria-hidden={title ? undefined : 'true'}
+  aria-label={title}
+  focusable="false"
+>
+  <g fill="none" stroke="currentColor" stroke-width={mark.strokeWidth} stroke-linecap="round" stroke-linejoin="round">
+    <path class="logo-chart" d={mark.chart} />
+    <path class="logo-b" d={mark.b} />
+    <path class="logo-arrow" d={mark.arrow} stroke="var(--logo-accent, #8fd6d4)" />
+  </g>
+  <circle class="logo-dot" cx={mark.dot.cx} cy={mark.dot.cy} r={mark.dot.r} fill="var(--logo-accent, #8fd6d4)" />
+</svg>

@@ -82,11 +82,33 @@ const personJsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#f3f0e7" />
+    <script is:inline>
+      // Apply the saved theme before first paint. Preference: light | dark | system.
+      (function () {
+        function apply() {
+          var pref = 'system';
+          try {
+            pref = localStorage.getItem('theme') || 'system';
+          } catch (e) {}
+          if (pref !== 'light' && pref !== 'dark') pref = 'system';
+          var dark = pref === 'dark' || (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var root = document.documentElement;
+          root.dataset.theme = dark ? 'dark' : 'light';
+          root.dataset.themePref = pref;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', dark ? '#0d1716' : '#f3f0e7');
+        }
+        window.__applyTheme = apply;
+        apply();
+        document.addEventListener('astro:after-swap', apply);
+      })();
+    </script>
 
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link
       rel="preload"
       as="image"

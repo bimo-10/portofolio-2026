@@ -19,7 +19,9 @@ const portraitSmall = `${portraitBase}-450.webp`;
 const hasPortraitVariants = existsSync(join(process.cwd(), 'public', portraitSmall));
 ---
 
-<section id="top" class="hero">
+<section id="top" class="hero" data-hero>
+  <canvas class="hero-scene" data-hero-scene aria-hidden="true"></canvas>
+
   <div class="shell hero-grid">
     <div class="hero-copy">
       <p class="hero-eyebrow eyebrow">{t.hero.eyebrow}</p>
@@ -51,8 +53,8 @@ const hasPortraitVariants = existsSync(join(process.cwd(), 'public', portraitSma
     </div>
 
     <div class="hero-visual">
-      <div class="hero-frame">
-        <figure class="hero-photo">
+      <div class="hero-frame" data-tilt>
+        <figure class="hero-photo" data-depth style="--depth: 18">
           <img
             src={profile.photo}
             srcset={hasPortraitVariants ? `/${portraitSmall} 450w, ${profile.photo} 900w` : undefined}
@@ -64,7 +66,8 @@ const hasPortraitVariants = existsSync(join(process.cwd(), 'public', portraitSma
             fetchpriority="high"
           />
         </figure>
-        <div class="hero-stamp">AB / 2026</div>
+        <div class="hero-stamp" data-depth style="--depth: 48">2026</div>
+        <span class="tilt-glare" aria-hidden="true"></span>
       </div>
       <div class="hero-caption">
         <span>{lang === 'id' ? 'Sidoarjo, Indonesia' : 'Sidoarjo, Indonesia'}</span>

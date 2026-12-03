@@ -49,6 +49,12 @@ type Filter = 'all' | WorkCategory;
 
 const filters: Filter[] = ['all', 'web-app', 'company', 'growth'];
 
+function galleryImage(project: WorkProject): string {
+  return project.srcSet ? project.image.replace(/\.webp$/i, '-900.webp') : project.image;
+}
+
+type GalleryController = import('../scripts/work-gallery').WorkGallery;
+
 function hasPublicLink(project: WorkProject): boolean {
   return Boolean(project.url) && project.status !== 'offline' && project.status !== 'campaign';
 }
@@ -60,6 +66,10 @@ export default function WorkIndex({ projects, labels }: Props) {
   const reduceMotion = useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
   const manualPreviewRef = useRef(false);
+  const galleryCanvasRef = useRef<HTMLCanvasElement>(null);
+  const galleryRef = useRef<GalleryController | null>(null);
+  const [galleryReady, setGalleryReady] = useState(false);
+  const [galleryTick, setGalleryTick] = useState(0);
 
   const filtered = useMemo(
     () => projects.filter((project) => filter === 'all' || project.category === filter),
@@ -98,6 +108,42 @@ export default function WorkIndex({ projects, labels }: Props) {
     rows.forEach((row) => observer.observe(row));
     return () => observer.disconnect();
   }, [filtered]);
+
+  // 3D gallery (desktop, fine pointer, motion allowed). Falls back to the static preview.
+  useEffect(() => {
+    const canvas = galleryCanvasRef.current;
+    const root = rootRef.current;
+    if (!canvas || !root || reduceMotion) return;
+    if (!window.matchMedia('(min-width: 1081px) and (pointer: fine)').matches) return;
+
+    let cancelled = false;
+    import('../scripts/work-gallery')
+      .then(({ mountWorkGallery }) => {
+        if (cancelled) return;
+        galleryRef.current = mountWorkGallery(canvas, root, () => {
+          if (!cancelled) setGalleryReady(true);
+        });
+        setGalleryTick((tick) => tick + 1);
+      })
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+      galleryRef.current?.destroy();
+      galleryRef.current = null;
+      setGalleryReady(false);
+    };
+  }, [reduceMotion]);
+
+
+  useEffect(() => {
+    galleryRef.current?.setItems(filtered.map(galleryImage));
+  }, [filtered, galleryTick]);
+
+  useEffect(() => {
+    if (!active) return;
+    galleryRef.current?.setActive(filtered.findIndex((project) => project.id === active.id));
+  }, [active, filtered, galleryTick]);
 
   const activeIndex = active ? filtered.findIndex((project) => project.id === active.id) + 1 : 0;
   const counter = `${String(activeIndex).padStart(2, '0')} / ${String(filtered.length).padStart(2, '0')}`;
@@ -213,11 +259,13 @@ export default function WorkIndex({ projects, labels }: Props) {
           </AnimatePresence>
         </motion.ul>
 
-        <div className="work-preview">
+        <div className={`work-preview${galleryReady ? ' has-gallery' : ''}`}>
           <div className="work-preview-sticky">
+            <canvas className="work-gallery" ref={galleryCanvasRef} aria-hidden="true" />
             {active ? (
               <>
-                <div className="work-preview-frame">
+                <div className="work-preview-frame" data-tilt data-tilt-max="6">
+                  <span className="tilt-glare" aria-hidden="true"></span>
                   <div className="work-preview-browser" aria-hidden="true">
                     <i></i><i></i><i></i>
                     <span className="browser-url">{active.url || active.title.toLowerCase().replace(/\s+/g, '')}</span>
@@ -301,7 +349,7 @@ export default function WorkIndex({ projects, labels }: Props) {
         {filtered.map((project) => {
           const cardBody = (
             <>
-              <div className="work-card-image">
+              <div className="work-card-image" data-tilt>
                 <img
                   src={project.image}
                   srcSet={project.srcSet || undefined}

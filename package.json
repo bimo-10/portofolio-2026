@@ -10,7 +10,8 @@
     "check": "astro check",
     "cms": "decap-server",
     "capture": "node scripts/capture.mjs",
-    "cv": "node scripts/make-cv.mjs"
+    "cv": "node scripts/make-cv.mjs",
+    "logo": "node scripts/make-logo.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
@@ -24,12 +25,14 @@
     "motion": "^14.14.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "tailwindcss": "^4.3.5"
+    "tailwindcss": "^4.3.5",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.187.0",
     "decap-server": "^3.11.6",
     "playwright": "^1.65.1",
     "typescript": "^5.9.0"

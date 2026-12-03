@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import Logo from './Logo.astro';
 import { profile, cvHref } from '../data/content';
 import type { Lang } from '../i18n/utils';
 import { homePath, useTranslations } from '../i18n/utils';
@@ -26,7 +27,7 @@ const navItems = [
     <div class="footer-grid">
       <div class="footer-brand-block">
         <a class="footer-brand" href={`${base}#top`}>
-          <span class="brand-mark">AB</span>
+          <span class="brand-mark"><Logo /></span>
           <span class="brand-name">{profile.name}</span>
         </a>
         <p class="footer-note">

@@ -22,6 +22,17 @@ const t = useTranslations(lang);
         <p class="about-quote" data-reveal style="--reveal-delay: 100ms">
           “{t.about.quote}”
         </p>
+
+        <div class="skill-globe" data-skill-globe aria-hidden="true" data-reveal style="--reveal-delay: 180ms">
+          <div class="skill-globe-stage">
+            {skills.groups.flatMap((group) =>
+              group.items.map((item) => (
+                <span class={`globe-tag globe-tag--${group.id}`} data-globe-tag>{item}</span>
+              )),
+            )}
+          </div>
+          <span class="skill-globe-hint">{lang === 'id' ? 'Geser untuk memutar' : 'Drag to spin'}</span>
+        </div>
       </aside>
 
       <div class="about-copy">

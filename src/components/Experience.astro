@@ -23,6 +23,7 @@ const t = useTranslations(lang);
         <div class="experience-year" aria-hidden="true">
           <span class="experience-year-label">{lang === 'id' ? 'Tahun' : 'Year'}</span>
           <span class="experience-year-value" data-experience-year>{formatYear(experience[0].start)}</span>
+          <canvas class="experience-path" data-experience-path aria-hidden="true"></canvas>
         </div>
       </aside>
 

@@ -1,5 +1,7 @@
 ---
 import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import ThemeSwitch from './ThemeSwitch.astro';
 import { profile, cvHref } from '../data/content';
 import type { Lang } from '../i18n/utils';
 import { homePath, useTranslations } from '../i18n/utils';
@@ -24,7 +26,7 @@ const navItems = [
 <header class="site-header" data-header>
   <div class="shell header-inner">
     <a class="brand" href={`${base}#top`} aria-label={`AB — ${profile.name}, home`}>
-      <span class="brand-mark">AB</span>
+      <span class="brand-mark"><Logo /></span>
       <span class="brand-name">{profile.name}</span>
     </a>
 
@@ -52,6 +54,8 @@ const navItems = [
         >EN</a>
       </div>
 
+      <ThemeSwitch lang={lang} class="theme-switch--header" />
+
       <a class="btn btn--small btn--solid" href={cvHref(lang)} download data-magnetic>
         {t.actions.downloadCv}
         <Icon name="download" class="icon" />
@@ -75,7 +79,7 @@ const navItems = [
 <dialog id="mobile-menu" class="mobile-menu" data-menu-dialog>
   <div class="shell mobile-menu-head">
     <a class="brand" href={`${base}#top`} data-menu-link>
-      <span class="brand-mark">AB</span>
+      <span class="brand-mark"><Logo /></span>
       <span class="brand-name">{profile.name}</span>
     </a>
     <button
@@ -99,6 +103,7 @@ const navItems = [
     </nav>
 
     <div class="mobile-menu-foot">
+      <ThemeSwitch lang={lang} labelled />
       <a class="btn btn--solid" href={cvHref(lang)} download>
         {t.actions.downloadCv}
         <Icon name="download" class="icon" />

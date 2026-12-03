@@ -11,11 +11,7 @@
       "url": "https://mediajayarak.com",
       "image": "/images/projects/media-jaya-rak.webp",
       "cover": false,
-      "stack": [
-        "Astro",
-        "Tailwind CSS",
-        "Hostinger"
-      ],
+      "stack": ["Astro", "Tailwind CSS", "Hostinger"],
       "title": {
         "id": "Media Jaya Rak",
         "en": "Media Jaya Rak"
@@ -54,11 +50,7 @@
       "url": "https://renaja.mydevteam.id",
       "image": "/images/projects/renaja-app.webp",
       "cover": false,
-      "stack": [
-        "Ruby on Rails",
-        "PostgreSQL",
-        "Tailwind CSS"
-      ],
+      "stack": ["Ruby on Rails", "PostgreSQL", "Tailwind CSS"],
       "title": {
         "id": "Renaja",
         "en": "Renaja"
@@ -83,11 +75,7 @@
       "url": "https://renaja.co.id",
       "image": "/images/projects/renaja-co.webp",
       "cover": false,
-      "stack": [
-        "PHP",
-        "MySQL",
-        "JavaScript"
-      ],
+      "stack": ["PHP", "MySQL", "JavaScript"],
       "title": {
         "id": "Renaja.co.id",
         "en": "Renaja.co.id"
@@ -112,11 +100,7 @@
       "url": "https://qonnected.id",
       "image": "/images/projects/qonnected.webp",
       "cover": false,
-      "stack": [
-        "PHP",
-        "MySQL",
-        "JavaScript"
-      ],
+      "stack": ["PHP", "MySQL", "JavaScript"],
       "title": {
         "id": "Qonnected",
         "en": "Qonnected"
@@ -141,11 +125,7 @@
       "url": "https://elangnusaair.com",
       "image": "/images/projects/elang-nusa-air.webp",
       "cover": false,
-      "stack": [
-        "PHP",
-        "MySQL",
-        "JavaScript"
-      ],
+      "stack": ["PHP", "MySQL", "JavaScript"],
       "title": {
         "id": "Elang Nusa Air",
         "en": "Elang Nusa Air"
@@ -170,11 +150,7 @@
       "url": "https://sanwa.mydevteam.id",
       "image": "/images/projects/sanwa-cover.webp",
       "cover": true,
-      "stack": [
-        "Ruby on Rails",
-        "PostgreSQL",
-        "ERP"
-      ],
+      "stack": ["Ruby on Rails", "PostgreSQL", "ERP"],
       "title": {
         "id": "Sanwa ERP",
         "en": "Sanwa ERP"
@@ -199,11 +175,7 @@
       "url": "https://allinsurance.co.id",
       "image": "/images/projects/all-insurance.webp",
       "cover": false,
-      "stack": [
-        "PHP",
-        "MySQL",
-        "JavaScript"
-      ],
+      "stack": ["PHP", "MySQL", "JavaScript"],
       "title": {
         "id": "All Insurance",
         "en": "All Insurance"
@@ -228,11 +200,7 @@
       "url": "https://cahayamadinah.id",
       "image": "/images/projects/cahaya-madinah.webp",
       "cover": false,
-      "stack": [
-        "Meta Ads",
-        "SEO",
-        "Web Development"
-      ],
+      "stack": ["Meta Ads", "SEO", "Web Development"],
       "title": {
         "id": "Cahaya Madinah",
         "en": "Cahaya Madinah"
@@ -247,7 +215,7 @@
       }
     },
     {
-      "id": "creatives-ip",
+      "id": "creative-sip",
       "order": 8,
       "published": true,
       "featured": false,
@@ -255,16 +223,12 @@
       "year": "2026",
       "status": "portal",
       "url": "https://creativesip.id",
-      "image": "/images/projects/creatives-ip-cover.webp",
+      "image": "/images/projects/creative-sip-cover.webp",
       "cover": true,
-      "stack": [
-        "Web portal",
-        "Booking flow",
-        "UX"
-      ],
+      "stack": ["Web portal", "Booking flow", "UX"],
       "title": {
-        "id": "Creatives IP",
-        "en": "Creatives IP"
+        "id": "Creative SIP",
+        "en": "Creative SIP"
       },
       "role": {
         "id": "Web Developer",
@@ -286,11 +250,7 @@
       "url": "",
       "image": "/images/projects/enviro-facility-cover.webp",
       "cover": true,
-      "stack": [
-        "Web design",
-        "SEO",
-        "Corporate profile"
-      ],
+      "stack": ["Web design", "SEO", "Corporate profile"],
       "title": {
         "id": "Enviro Facility",
         "en": "Enviro Facility"
@@ -315,11 +275,7 @@
       "url": "https://yatimmandiri.org",
       "image": "/images/projects/yatim-mandiri.webp",
       "cover": false,
-      "stack": [
-        "Next.js",
-        "React",
-        "Content admin"
-      ],
+      "stack": ["Next.js", "React", "Content admin"],
       "title": {
         "id": "Yatim Mandiri",
         "en": "Yatim Mandiri"
@@ -344,12 +300,7 @@
       "url": "",
       "image": "/images/projects/dewa-rackindo-cover.webp",
       "cover": true,
-      "stack": [
-        "Google Ads",
-        "Meta Ads",
-        "SEO",
-        "Shopee"
-      ],
+      "stack": ["Google Ads", "Meta Ads", "SEO", "Shopee"],
       "title": {
         "id": "Dewa Rackindo",
         "en": "Dewa Rackindo"

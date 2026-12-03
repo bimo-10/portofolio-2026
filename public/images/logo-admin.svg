@@ -1,7 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 140">
-  <rect width="140" height="140" rx="30" fill="#101a1a"/>
-  <text x="70" y="94" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="56" font-style="italic" fill="#f3f0e7">AB</text>
-  <circle cx="116" cy="28" r="7" fill="#0e6f73"/>
-  <text x="170" y="76" font-family="Georgia, 'Times New Roman', serif" font-size="42" fill="#101a1a">Aji Bimantoro</text>
-  <text x="172" y="106" font-family="'JetBrains Mono', monospace" font-size="13" letter-spacing="3" fill="#5e6b64">CONTENT MANAGER</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 124">
+  <g transform="translate(6 12) scale(1.6129)"><g fill="none" stroke="#0b1c1b" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 56 L17 12 L30 56 L46 6"/><path d="M41.5 20 H46 C55 20 55 38 44 38 H35.8 M35.8 38 H44 C57 38 55 56 40 56 H30"/><path d="M39.4 10.5 L46 6 L48.8 13.5" stroke="#0b5d61"/></g><circle cx="17.4" cy="42" r="3.8" fill="#0b5d61"/></g>
+  <text x="128" y="66" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="46" letter-spacing="-1" fill="#0b1c1b">Aji Bimantoro</text>
+  <text x="130" y="98" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" letter-spacing="3.2" fill="#5e655d">WEB DEVELOPER · DIGITAL MARKETER</text>
 </svg>
