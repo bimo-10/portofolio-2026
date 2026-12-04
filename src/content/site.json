@@ -1,0 +1,85 @@
+{
+  "ticker": [
+    "Full-stack development",
+    "Digital marketing",
+    "Next.js",
+    "React",
+    "Laravel",
+    "Ruby on Rails",
+    "Google Ads",
+    "Meta Ads",
+    "SEO",
+    "Content",
+    "E-commerce"
+  ],
+  "copy": {
+    "id": {
+      "hero": {
+        "eyebrow": "Portofolio 2026 — Sidoarjo, Indonesia",
+        "badge": "Web development + growth",
+        "caption": "Sidoarjo, Indonesia"
+      },
+      "work": {
+        "heading": "Website yang sudah live, bukan sekadar konsep.",
+        "intro": "Saya menangani proses dari desain dan pengembangan sampai kampanye digital yang membuat website benar-benar bekerja."
+      },
+      "about": {
+        "heading": "Dari database sampai kampanye.",
+        "quote": "Saya menyukai proyek yang punya tujuan jelas: dipakai orang, ditemukan orang, dan memberi hasil."
+      },
+      "experience": {
+        "heading": "Perjalanan yang membentuk cara saya bekerja.",
+        "intro": "Dari IT support dan pengembangan full-stack sampai kampanye yang mendatangkan hasil."
+      },
+      "credentials": {
+        "heading": "Belajar terus, tapi yang paling penting adalah praktik.",
+        "intro": "Pendidikan formal, bootcamp, dan sertifikasi yang mendukung cara saya bekerja."
+      },
+      "contact": {
+        "headingLead": "Punya proyek?",
+        "headingAccent": "Mari bicarakan.",
+        "intro": "Saya terbuka untuk peluang penuh waktu, freelance, dan kolaborasi yang menggabungkan pengembangan web dan digital marketing."
+      },
+      "blog": {
+        "heading": "Cerita di balik proyek, dan pelajaran yang bisa dipakai.",
+        "intro": "Studi kasus proyek nyata serta artikel seputar website, SEO, dan iklan digital — ditulis dari pengalaman lapangan.",
+        "ctaHeading": "Punya proyek serupa?",
+        "ctaText": "Ceritakan kebutuhan Anda — saya bantu dari website sampai kampanye yang mendatangkan hasil."
+      }
+    },
+    "en": {
+      "hero": {
+        "eyebrow": "Portfolio 2026 — Sidoarjo, Indonesia",
+        "badge": "Web development + growth",
+        "caption": "Sidoarjo, Indonesia"
+      },
+      "work": {
+        "heading": "Live websites, not just concepts.",
+        "intro": "I handle the process from design and development through the digital campaigns that make a website actually perform."
+      },
+      "about": {
+        "heading": "From database to campaign.",
+        "quote": "I like projects with a clear purpose: built for people, found by people, and delivering results."
+      },
+      "experience": {
+        "heading": "The journey that shaped how I work.",
+        "intro": "From IT support and full-stack development to campaigns that deliver results."
+      },
+      "credentials": {
+        "heading": "Always learning, but practice is what matters.",
+        "intro": "Formal education, bootcamps, and certifications that support how I work."
+      },
+      "contact": {
+        "headingLead": "Have a project?",
+        "headingAccent": "Let’s talk.",
+        "intro": "I’m open to full-time roles, freelance projects, and collaborations that combine web development and digital marketing."
+      },
+      "blog": {
+        "heading": "The stories behind the projects, and lessons you can use.",
+        "intro": "Case studies from real projects plus articles on websites, SEO, and digital ads — written from hands-on experience.",
+        "ctaHeading": "Have a similar project?",
+        "ctaText": "Tell me what you need — I can help from the website to the campaigns that bring results."
+      }
+    }
+  }
+}

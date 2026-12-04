@@ -22,6 +22,8 @@ export const ui = {
     hero: {
       eyebrow: "Portofolio 2026 — Sidoarjo, Indonesia",
       scroll: "Gulir untuk menjelajah",
+      badge: "Web development + growth",
+      caption: "Sidoarjo, Indonesia",
     },
     sections: {
       work: "Karya Pilihan",
@@ -200,6 +202,8 @@ export const ui = {
     hero: {
       eyebrow: "Portfolio 2026 — Sidoarjo, Indonesia",
       scroll: "Scroll to explore",
+      badge: "Web development + growth",
+      caption: "Sidoarjo, Indonesia",
     },
     sections: {
       work: "Selected Work",

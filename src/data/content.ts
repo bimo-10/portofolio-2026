@@ -6,6 +6,7 @@ import skillsData from '../content/skills.json';
 import profileData from '../content/profile.json';
 import downloadsData from '../content/downloads.json';
 import seoData from '../content/seo.json';
+import siteData from '../content/site.json';
 
 export type Locale = 'id' | 'en';
 export type Localized<T> = Record<Locale, T>;
@@ -106,6 +107,14 @@ export interface Seo {
   ogImage: string;
 }
 
+export interface Site {
+  /** Words scrolling in the homepage ticker band. */
+  ticker: string[];
+  /** Per-locale overrides for marketing copy in src/i18n/ui.ts (merged in useTranslations). */
+  copy: Localized<Record<string, Record<string, string>>>;
+}
+
+export const site = siteData as Site;
 export const profile = profileData as Profile;
 export const downloads = downloadsData as Downloads;
 export const seo = seoData as Seo;

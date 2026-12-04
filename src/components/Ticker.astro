@@ -1,17 +1,7 @@
 ---
-const items = [
-  'Full-stack development',
-  'Digital marketing',
-  'Next.js',
-  'React',
-  'Laravel',
-  'Ruby on Rails',
-  'Google Ads',
-  'Meta Ads',
-  'SEO',
-  'Content',
-  'E-commerce',
-];
+import site from '../content/site.json';
+
+const items: string[] = site.ticker;
 // Each track repeats its items three times so shifting by a third loops seamlessly.
 const front = [...items, ...items, ...items];
 const backItems = [...items].reverse();

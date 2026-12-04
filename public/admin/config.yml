@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: YOUR_GITHUB_USERNAME/aji-bimantoro-portfolio
+  repo: bimo-10/portofolio-2026
   branch: main
   base_url: https://api.netlify.com
   auth_endpoint: auth
@@ -164,6 +164,48 @@ collections:
       - { label: Cover, name: cover, widget: image, required: false, hint: 'Rasio 16:10, minimal 1600px lebar.' }
       - { label: Tag, name: tags, widget: list, default: [], required: false }
       - { label: Draf (sembunyikan dari website), name: draft, widget: boolean, default: true }
+      - { label: Isi, name: body, widget: markdown }
+
+  - name: docs_id
+    label: Dokumentasi (Indonesia)
+    label_singular: Halaman
+    folder: src/content/docs/docs
+    create: true
+    slug: '{{slug}}'
+    extension: md
+    format: frontmatter
+    summary: '{{title}}'
+    fields:
+      - { label: Judul, name: title, widget: string }
+      - { label: Deskripsi, name: description, widget: text, required: false }
+      - label: Sidebar
+        name: sidebar
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { label: Urutan, name: order, widget: number, value_type: int, required: false }
+      - { label: Isi, name: body, widget: markdown }
+
+  - name: docs_en
+    label: Docs (English)
+    label_singular: Halaman
+    folder: src/content/docs/en/docs
+    create: true
+    slug: '{{slug}}'
+    extension: md
+    format: frontmatter
+    summary: '{{title}}'
+    fields:
+      - { label: Judul, name: title, widget: string }
+      - { label: Deskripsi, name: description, widget: text, required: false }
+      - label: Sidebar
+        name: sidebar
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { label: Urutan, name: order, widget: number, value_type: int, required: false }
       - { label: Isi, name: body, widget: markdown }
 
   - name: profile
@@ -415,3 +457,137 @@ collections:
               - { label: Indonesia, name: id, widget: text }
               - { label: English, name: en, widget: text }
           - { label: OG image, name: ogImage, widget: image }
+
+  - name: site
+    label: Teks Situs
+    files:
+      - name: site
+        label: Ticker & judul section
+        file: src/content/site.json
+        fields:
+          - label: Ticker
+            name: ticker
+            widget: list
+            hint: 'Kata-kata yang berjalan di pita homepage.'
+            field: { label: Item, name: item, widget: string }
+          - label: Copy
+            name: copy
+            widget: object
+            hint: 'Kosongkan field untuk memakai teks bawaan.'
+            fields:
+              - label: Indonesia
+                name: id
+                widget: object
+                collapsed: true
+                fields:
+                  - label: Hero
+                    name: hero
+                    widget: object
+                    collapsed: true
+                    fields:
+                      - { label: 'Eyebrow (teks kecil di atas nama)', name: eyebrow, widget: string, required: false }
+                      - { label: 'Label di bawah tombol', name: badge, widget: string, required: false }
+                      - { label: 'Caption foto', name: caption, widget: string, required: false }
+                  - label: Karya
+                    name: work
+                    widget: object
+                    collapsed: true
+                    fields:
+                      - { label: 'Judul', name: heading, widget: string, required: false }
+                      - { label: 'Intro', name: intro, widget: text, required: false }
+                  - label: Tentang
+                    name: about
+                    widget: object
+                    collapsed: true
+                    fields:
+                      - { label: 'Judul', name: heading, widget: string, required: false }
+                      - { label: 'Kutipan', name: quote, widget: text, required: false }
+                  - label: Pengalaman
+                    name: experience
+                    widget: object
+                    collapsed: true
+                    fields:
+                      - { label: 'Judul', name: heading, widget: string, required: false }
+                      - { label: 'Intro', name: intro, widget: text, required: false }
+                  - label: Kredensial
+                    name: credentials
+                    widget: object
+                    collapsed: true
+                    fields:
+                      - { label: 'Judul', name: heading, widget: string, required: false }
+                      - { label: 'Intro', name: intro, widget: text, required: false }
+                  - label: Kontak
+                    name: contact
+                    widget: object
+                    collapsed: true
+                    fields:
+                      - { label: 'Judul (baris 1)', name: headingLead, widget: string, required: false }
+                      - { label: 'Judul (baris 2, aksen)', name: headingAccent, widget: string, required: false }
+                      - { label: 'Intro', name: intro, widget: text, required: false }
+                  - label: Catatan
+                    name: blog
+                    widget: object
+                    collapsed: true
+                    fields:
+                      - { label: 'Judul halaman', name: heading, widget: string, required: false }
+                      - { label: 'Intro', name: intro, widget: text, required: false }
+                      - { label: 'Judul CTA di akhir tulisan', name: ctaHeading, widget: string, required: false }
+                      - { label: 'Teks CTA', name: ctaText, widget: text, required: false }
+              - label: English
+                name: en
+                widget: object
+                collapsed: true
+                fields:
+                  - label: Hero
+                    name: hero
+                    widget: object
+                    collapsed: true
+                    fields:
+                      - { label: 'Eyebrow (teks kecil di atas nama)', name: eyebrow, widget: string, required: false }
+                      - { label: 'Label di bawah tombol', name: badge, widget: string, required: false }
+                      - { label: 'Caption foto', name: caption, widget: string, required: false }
+                  - label: Karya
+                    name: work
+                    widget: object
+                    collapsed: true
+                    fields:
+                      - { label: 'Judul', name: heading, widget: string, required: false }
+                      - { label: 'Intro', name: intro, widget: text, required: false }
+                  - label: Tentang
+                    name: about
+                    widget: object
+                    collapsed: true
+                    fields:
+                      - { label: 'Judul', name: heading, widget: string, required: false }
+                      - { label: 'Kutipan', name: quote, widget: text, required: false }
+                  - label: Pengalaman
+                    name: experience
+                    widget: object
+                    collapsed: true
+                    fields:
+                      - { label: 'Judul', name: heading, widget: string, required: false }
+                      - { label: 'Intro', name: intro, widget: text, required: false }
+                  - label: Kredensial
+                    name: credentials
+                    widget: object
+                    collapsed: true
+                    fields:
+                      - { label: 'Judul', name: heading, widget: string, required: false }
+                      - { label: 'Intro', name: intro, widget: text, required: false }
+                  - label: Kontak
+                    name: contact
+                    widget: object
+                    collapsed: true
+                    fields:
+                      - { label: 'Judul (baris 1)', name: headingLead, widget: string, required: false }
+                      - { label: 'Judul (baris 2, aksen)', name: headingAccent, widget: string, required: false }
+                      - { label: 'Intro', name: intro, widget: text, required: false }
+                  - label: Catatan
+                    name: blog
+                    widget: object
+                    collapsed: true
+                    fields:
+                      - { label: 'Judul halaman', name: heading, widget: string, required: false }
+                      - { label: 'Intro', name: intro, widget: text, required: false }
+                      - { label: 'Judul CTA di akhir tulisan', name: ctaHeading, widget: string, required: false }
+                      - { label: 'Teks CTA', name: ctaText, widget: text, required: false }

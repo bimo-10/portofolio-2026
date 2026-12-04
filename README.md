@@ -40,6 +40,9 @@ Output static ada di `dist/`. Deploy ke Netlify menggunakan `netlify.toml` (`npm
 | `src/content/certifications.json` | Sertifikasi & bootcamp |
 | `src/content/skills.json` | Skill, soft skills, bahasa |
 | `src/content/seo.json` | Meta title/description dan OG image |
+| `src/content/site.json` | Ticker homepage & judul/intro tiap section (menimpa default di `src/i18n/ui.ts`) |
+| `src/content/blog/{id,en}/*.mdx` | Catatan: studi kasus & artikel |
+| `src/content/docs/**` | Dokumentasi Starlight (`/docs/`, `/en/docs/`) |
 
 Font, warna, dan motion token ada di `src/styles/global.css`.
 
@@ -52,12 +55,14 @@ Dashboard ada di `/admin/` setelah deploy. Login menggunakan akun GitHub yang pu
 - Tambah/edit/hapus project, upload gambar, atur urutan, featured, dan publish/unpublish.
 - Upload PDF CV Indonesia dan English, lengkap dengan versi untuk cache busting.
 - Edit profile, hero, experience, education, certifications, skills, dan SEO.
+- Tulis/edit catatan (blog) ID & EN, serta halaman dokumentasi Starlight.
+- Ubah teks ticker dan judul/intro tiap section lewat **Teks Situs** (field kosong = teks bawaan).
 - Setiap publish membuat commit ke GitHub dan memicu build Netlify (±1–2 menit).
 - Riwayat konten tersimpan di Git; rollback build bisa dilakukan dari Netlify.
 
 ### Setup produksi (sekali)
 
-1. Buat repo GitHub, lalu ubah `backend.repo` di `public/admin/config.yml` dari placeholder menjadi `username/nama-repo`.
+1. `backend.repo` di `public/admin/config.yml` sudah diarahkan ke `bimo-10/portofolio-2026` (ganti jika repo pindah).
 2. Hubungkan repo tersebut ke site Netlify.
 3. Buat GitHub OAuth App:
    - Buka GitHub → Settings → Developer settings → OAuth Apps → New OAuth App.
