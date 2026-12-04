@@ -23,6 +23,11 @@ interface Props {
   ogImage?: string;
   noindex?: boolean;
   showRail?: boolean;
+  /** Counterpart URLs per language; drives hreflang tags and the header language switch. */
+  alternates?: Partial<Record<Lang, string>>;
+  ogType?: 'website' | 'article';
+  /** Extra structured data for this page (e.g. a BlogPosting). */
+  jsonLd?: Record<string, unknown>;
 }
 
 const {
@@ -32,6 +37,9 @@ const {
   ogImage = seo.ogImage,
   noindex = false,
   showRail = true,
+  alternates,
+  ogType = 'website',
+  jsonLd,
 } = Astro.props;
 
 const t = useTranslations(lang);
@@ -39,6 +47,7 @@ const site = Astro.site ?? new URL('https://ajibimantoro.netlify.app');
 const canonical = new URL(Astro.url.pathname, site);
 const ogImageUrl = absoluteUrl(ogImage, site);
 const isEnglish = lang === 'en';
+const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '/en/';
 
 const portraitBase = profile.photo.replace(/\.webp$/i, '').replace(/^\//, '');
 const portraitSmall = `${portraitBase}-450.webp`;
@@ -109,19 +118,31 @@ const personJsonLd = {
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link
-      rel="preload"
-      as="image"
-      href={profile.photo}
-      imagesrcset={hasPortraitVariants ? `/${portraitSmall} 450w, ${profile.photo} 900w` : undefined}
-      imagesizes={hasPortraitVariants ? '(max-width: 900px) 85vw, 432px' : undefined}
-      fetchpriority="high"
-    />
-    <link rel="alternate" hreflang="id" href={new URL('/', site)} />
-    <link rel="alternate" hreflang="en" href={new URL('/en/', site)} />
-    <link rel="alternate" hreflang="x-default" href={new URL('/', site)} />
+    {isHome && (
+      <link
+        rel="preload"
+        as="image"
+        href={profile.photo}
+        imagesrcset={hasPortraitVariants ? `/${portraitSmall} 450w, ${profile.photo} 900w` : undefined}
+        imagesizes={hasPortraitVariants ? '(max-width: 900px) 85vw, 432px' : undefined}
+        fetchpriority="high"
+      />
+    )}
+    {alternates ? (
+      <>
+        {alternates.id && <link rel="alternate" hreflang="id" href={new URL(alternates.id, site)} />}
+        {alternates.en && <link rel="alternate" hreflang="en" href={new URL(alternates.en, site)} />}
+        {alternates.id && <link rel="alternate" hreflang="x-default" href={new URL(alternates.id, site)} />}
+      </>
+    ) : (
+      <>
+        <link rel="alternate" hreflang="id" href={new URL('/', site)} />
+        <link rel="alternate" hreflang="en" href={new URL('/en/', site)} />
+        <link rel="alternate" hreflang="x-default" href={new URL('/', site)} />
+      </>
+    )}
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={profile.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -148,6 +169,7 @@ const personJsonLd = {
     <ClientRouter />
 
     <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body class:list={[`lang-${lang}`]} data-cursor-text={t.actions.viewLive}>
     <a class="skip-link" href="#main">{t.a11y.skip}</a>
@@ -155,7 +177,7 @@ const personJsonLd = {
     <div class="cursor-label" data-cursor-label aria-hidden="true"></div>
     {showRail && <EditorialRail lang={lang} />}
 
-    <Header lang={lang} />
+    <Header lang={lang} alternates={alternates} />
 
     <main id="main">
       <slot />

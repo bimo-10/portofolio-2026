@@ -3,24 +3,34 @@ import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import ThemeSwitch from './ThemeSwitch.astro';
 import { profile, cvHref } from '../data/content';
+import { getPosts, notesPath } from '../data/blog';
 import type { Lang } from '../i18n/utils';
 import { homePath, useTranslations } from '../i18n/utils';
 
 interface Props {
   lang: Lang;
+  /** Exact counterpart URLs for the language switch (e.g. a translated post). Defaults to the home pages. */
+  alternates?: Partial<Record<Lang, string>>;
 }
 
-const { lang } = Astro.props;
+const { lang, alternates } = Astro.props;
 const t = useTranslations(lang);
 const base = homePath(lang);
+const notesHref = notesPath(lang);
+const onNotes = Astro.url.pathname.startsWith(notesHref);
+const hasNotes = (await getPosts(lang)).length > 0;
 
 const navItems = [
   { href: `${base}#work`, id: 'work', label: t.nav.work },
   { href: `${base}#about`, id: 'about', label: t.nav.about },
   { href: `${base}#experience`, id: 'experience', label: t.nav.experience },
   { href: `${base}#credentials`, id: 'credentials', label: t.nav.credentials },
+  ...(hasNotes || onNotes ? [{ href: notesHref, id: 'notes', label: t.nav.notes }] : []),
   { href: `${base}#contact`, id: 'contact', label: t.nav.contact },
 ];
+
+const langHref = { id: alternates?.id ?? '/', en: alternates?.en ?? '/en/' };
+const exactLang = Boolean(alternates);
 ---
 
 <header class="site-header" data-header>
@@ -32,21 +42,28 @@ const navItems = [
 
     <nav class="desktop-nav" aria-label="Primary">
       {navItems.map((item) => (
-        <a href={item.href} data-nav-link data-section={item.id}>{item.label}</a>
+        <a
+          href={item.href}
+          data-nav-link
+          data-section={item.id}
+          aria-current={item.id === 'notes' && onNotes ? 'page' : undefined}
+        >{item.label}</a>
       ))}
     </nav>
 
     <div class="header-actions">
       <div class="lang-switch" role="group" aria-label={t.lang.switch}>
         <a
-          href="/"
+          href={langHref.id}
           hreflang="id"
           lang="id"
           aria-current={lang === 'id' ? 'true' : undefined}
           data-lang-switch
+          data-lang-exact={exactLang ? '' : undefined}
         >ID</a>
         <a
-          href="/en/"
+          href={langHref.en}
+          data-lang-exact={exactLang ? '' : undefined}
           hreflang="en"
           lang="en"
           aria-current={lang === 'en' ? 'true' : undefined}

@@ -11,11 +11,14 @@
     "cms": "decap-server",
     "capture": "node scripts/capture.mjs",
     "cv": "node scripts/make-cv.mjs",
-    "logo": "node scripts/make-logo.mjs"
+    "logo": "node scripts/make-logo.mjs",
+    "cutout": "node scripts/make-cutout.mjs"
   },
   "dependencies": {
+    "@astrojs/mdx": "^8.1.6",
     "@astrojs/react": "^7.1.9",
     "@astrojs/sitemap": "^3.7.6",
+    "@astrojs/starlight": "^0.43.2",
     "@fontsource-variable/fraunces": "^5.3.0",
     "@fontsource-variable/inter": "^5.3.0",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
@@ -25,6 +28,7 @@
     "motion": "^14.14.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
+    "starlight-llms-txt": "^0.12.0",
     "tailwindcss": "^4.3.5",
     "three": "^0.187.0"
   },

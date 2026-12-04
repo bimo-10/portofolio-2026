@@ -38,6 +38,8 @@ export function mountHeroScene(canvas: HTMLCanvasElement, hero: HTMLElement): ()
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isSmall = window.matchMedia('(max-width: 900px)').matches;
+  // With a transparent cut-out portrait the cluster orbits behind the person instead of hiding behind a frame.
+  const cutout = hero.querySelector<HTMLElement>('.hero-cutout');
 
   let renderer: THREE.WebGLRenderer;
   try {
@@ -165,7 +167,8 @@ export function mountHeroScene(canvas: HTMLCanvasElement, hero: HTMLElement): ()
     );
     const mesh = new THREE.Mesh(geometry, material);
     const angle = (i / count) * Math.PI * 2 + 0.4;
-    const radius = 3.3 + (i % 3) * 0.55;
+    // Wider orbit around a cut-out so satellites clear the silhouette.
+    const radius = (3.3 + (i % 3) * 0.55) * (cutout ? 1.18 : 1);
     const base = new THREE.Vector3(
       Math.cos(angle) * radius,
       Math.sin(angle) * radius * 0.72,
@@ -212,6 +215,20 @@ export function mountHeroScene(canvas: HTMLCanvasElement, hero: HTMLElement): ()
     const narrow = width < 900;
     const visibleHeight = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
     const visibleWidth = visibleHeight * camera.aspect;
+    if (cutout && cutout.offsetWidth > 0) {
+      // Centre the gem behind the head/shoulders of the cut-out portrait.
+      const canvasRect = canvas.getBoundingClientRect();
+      const rect = cutout.getBoundingClientRect();
+      const px = rect.left + rect.width / 2 - canvasRect.left;
+      const py = rect.top + rect.height * 0.34 - canvasRect.top;
+      root.position.x = (px / width - 0.5) * visibleWidth;
+      root.position.y = (0.5 - py / height) * visibleHeight;
+      // Size the cluster to the portrait so it frames the person at any width.
+      const portraitWorldWidth = (rect.width / width) * visibleWidth;
+      root.scale.setScalar(THREE.MathUtils.clamp(portraitWorldWidth / 5.2, 0.5, 1.05));
+      baseRootY = root.position.y;
+      return;
+    }
     if (narrow) {
       // Sit beside the title, ~170px below the top of the hero.
       root.position.x = visibleWidth * 0.3;
@@ -357,6 +374,8 @@ export function mountHeroScene(canvas: HTMLCanvasElement, hero: HTMLElement): ()
 
   const resizeObserver = new ResizeObserver(onResize);
   resizeObserver.observe(canvas);
+  // The cut-out's box changes once its image loads; re-anchor the cluster when it does.
+  if (cutout) resizeObserver.observe(cutout);
 
   resize();
   elapsedTotal = 2.4;

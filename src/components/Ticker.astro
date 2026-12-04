@@ -12,11 +12,21 @@ const items = [
   'Content',
   'E-commerce',
 ];
-const repeated = [...items, ...items, ...items];
+// Each track repeats its items three times so shifting by a third loops seamlessly.
+const front = [...items, ...items, ...items];
+const backItems = [...items].reverse();
+const back = [...backItems, ...backItems, ...backItems];
 ---
 
 <div class="ticker" aria-hidden="true">
-  <div class="ticker-track" data-ticker-track>
-    {repeated.map((item) => <span>{item}</span>)}
+  <div class="ticker-band ticker-band--back">
+    <div class="ticker-track ticker-track--reverse">
+      {back.map((item) => <span>{item}</span>)}
+    </div>
+  </div>
+  <div class="ticker-band ticker-band--front">
+    <div class="ticker-track" data-ticker-track>
+      {front.map((item) => <span class="text-white">{item}</span>)}
+    </div>
   </div>
 </div>

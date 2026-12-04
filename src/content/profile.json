@@ -2,11 +2,13 @@
   "name": "Aji Bimantoro",
   "email": "ajibimantoro10@gmail.com",
   "linkedin": "https://www.linkedin.com/in/ajibimantoro/",
+  "whatsapp": "6287856780933",
   "location": {
     "id": "Sidoarjo, Jawa Timur, Indonesia",
     "en": "Sidoarjo, East Java, Indonesia"
   },
   "photo": "/images/profile/aji-photo.webp",
+  "cutout": "/images/profile/aji-cutout.webp",
   "headline": {
     "id": "Full-Stack Developer & Digital Marketer",
     "en": "Full-Stack Developer & Digital Marketer"

@@ -4,6 +4,7 @@ import Logo from './Logo.astro';
 import { profile, cvHref } from '../data/content';
 import type { Lang } from '../i18n/utils';
 import { homePath, useTranslations } from '../i18n/utils';
+import { getPosts, notesPath } from '../data/blog';
 
 interface Props {
   lang: Lang;
@@ -12,13 +13,16 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const base = homePath(lang);
+const hasNotes = (await getPosts(lang)).length > 0;
 
 const navItems = [
   { href: `${base}#work`, label: t.nav.work },
   { href: `${base}#about`, label: t.nav.about },
   { href: `${base}#experience`, label: t.nav.experience },
   { href: `${base}#credentials`, label: t.nav.credentials },
+  ...(hasNotes ? [{ href: notesPath(lang), label: t.nav.notes }] : []),
   { href: `${base}#contact`, label: t.nav.contact },
+  { href: lang === 'id' ? '/docs/' : '/en/docs/', label: t.footer.docs },
 ];
 ---
 

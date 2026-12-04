@@ -82,8 +82,11 @@ export interface Profile {
   name: string;
   email: string;
   linkedin: string;
+  whatsapp: string;
   location: Localized<string>;
   photo: string;
+  /** Transparent cut-out portrait for the hero; falls back to the framed photo when the file is missing. */
+  cutout?: string;
   headline: Localized<string>;
   tagline: Localized<string>;
   bio: Localized<string[]>;

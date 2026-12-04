@@ -1,0 +1,42 @@
+---
+import Icon from '../Icon.astro';
+import type { Post } from '../../data/blog';
+import { formatPostDate, postHref, readingTime } from '../../data/blog';
+import { useTranslations } from '../../i18n/utils';
+
+interface Props {
+  post: Post;
+  index?: number;
+}
+
+const { post, index = 0 } = Astro.props;
+const { lang, type, title, description, date, cover, draft } = post.data;
+const t = useTranslations(lang);
+const minutes = readingTime(post.body);
+---
+
+<article
+  class="note-card"
+  data-note-type={type}
+  data-reveal
+  style={`--reveal-delay: ${Math.min(index, 5) * 70}ms`}
+>
+  <a class="note-card-link" href={postHref(post)}>
+    {cover && (
+      <span class="note-card-cover">
+        <img src={cover} alt="" loading="lazy" decoding="async" width="800" height="500" />
+      </span>
+    )}
+    <span class="note-card-meta mono">
+      <span class="note-card-type">{t.blog.types[type]}</span>
+      <span aria-hidden="true">·</span>
+      <time datetime={date.toISOString()}>{formatPostDate(lang, date)}</time>
+      <span aria-hidden="true">·</span>
+      <span>{t.blog.readingTime.replace('{min}', String(minutes))}</span>
+      {draft && <span class="tag">{t.blog.draft}</span>}
+    </span>
+    <h3 class="note-card-title">{title}</h3>
+    <p class="note-card-desc">{description}</p>
+    <span class="note-card-arrow" aria-hidden="true"><Icon name="arrow-up-right" size={18} /></span>
+  </a>
+</article>

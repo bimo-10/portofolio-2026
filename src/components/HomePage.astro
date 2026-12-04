@@ -5,6 +5,8 @@ import About from './About.astro';
 import Experience from './Experience.astro';
 import Credentials from './Credentials.astro';
 import Contact from './Contact.astro';
+import LatestNotes from './blog/LatestNotes.astro';
+import { getPosts } from '../data/blog';
 import type { Lang } from '../i18n/utils';
 
 interface Props {
@@ -12,6 +14,7 @@ interface Props {
 }
 
 const { lang } = Astro.props;
+const latest = (await getPosts(lang)).slice(0, 3);
 ---
 
 <Hero lang={lang} />
@@ -19,4 +22,5 @@ const { lang } = Astro.props;
 <About lang={lang} />
 <Experience lang={lang} />
 <Credentials lang={lang} />
-<Contact lang={lang} />
+{latest.length > 0 && <LatestNotes lang={lang} posts={latest} number="05" />}
+<Contact lang={lang} number={latest.length > 0 ? '06' : '05'} />

@@ -1,0 +1,67 @@
+---
+title: "Why a Company Profile Website Must Be Fast, and Why I Use Astro"
+description: "A slow website quietly loses buyers. Here is why speed matters for B2B company profiles, and how Astro helps build lightweight sites."
+date: 2026-12-04
+lang: en
+translationKey: fast-company-profile
+type: article
+tags: ["Astro", "Web Performance", "Company Profile", "SEO"]
+draft: false
+---
+
+Picture a minimarket owner looking for new shelving while waiting for customers at the till. They type "minimarket shelving" on their phone, open three websites, and close whichever one takes longest to load. No complaint, no message. They just leave.
+
+That is the cost of a slow website: it never shows up in a report, but it happens every day.
+
+## Speed is not just a technical concern
+
+For a company profile website, especially a B2B business such as a manufacturer, distributor, or service provider, speed affects three things:
+
+1. **First impressions.** A page that appears instantly feels professional. A page that stays blank feels like a business nobody looks after.
+2. **Google rankings.** Google uses page experience, including speed and layout stability (Core Web Vitals), as one of its ranking signals. It is not the only factor, but between otherwise equal competitors the faster site has an edge.
+3. **Ad spend.** If you pay for Google Ads or Meta Ads to bring visitors in, everyone who leaves before the page loads is wasted money.
+
+## Why so many company profiles are slow
+
+The causes I see most often:
+
+- **Heavy themes and plugins.** A simple website loads sliders, animations, fonts, and scripts from a dozen plugins, most of them unused.
+- **Unoptimised images.** Product photos uploaded straight from the camera at several megabytes each.
+- **Everything rendered in the browser.** Pages whose content is static still wait for a large JavaScript bundle before showing anything.
+
+Yet a company profile's content barely changes from day to day: company profile, product list, testimonials, and contact details.
+
+## Astro: ship HTML, not JavaScript
+
+Astro is a web framework built for content-driven sites. The idea is simple: **pages are built into static HTML at build time**, and JavaScript is only sent for the parts that are genuinely interactive.
+
+For a company profile, that means:
+
+- **Pages appear almost instantly** because the browser has little script to run.
+- **Search engines index it easily** because all the content is already in the HTML.
+- **Hosting is cheap and secure.** A static site runs on ordinary hosting or a CDN, with no database to defend.
+- **It stays flexible.** If one part needs interactivity, such as a product filter or a calculator, that component can be added without weighing down every other page.
+
+I pair Astro with **Tailwind CSS** so the design stays consistent across pages and only the CSS actually used is shipped.
+
+## A real example: Media Jaya Rak
+
+For [Media Jaya Rak](/en/notes/media-jaya-rak-case-study/), a manufacturer of minimarket and warehouse shelving, I built the website with Astro and Tailwind CSS. The structure follows the buyer's questions: rack types, material quality, a comparison with ordinary racks, promos, an FAQ, and a WhatsApp button on every product so buyers can ask for a price straight away.
+
+Because the pages are light, mobile visitors don't wait long before seeing products and tapping the consultation button.
+
+## A quick checklist for your company profile
+
+Check your own site:
+
+- [ ] Open it on your phone using mobile data. Does the main content appear within 2–3 seconds?
+- [ ] Test it on [PageSpeed Insights](https://pagespeed.web.dev/). What is the mobile score?
+- [ ] Are images in a modern format (WebP/AVIF) and sized for how they are displayed?
+- [ ] How many plugins or third-party scripts load? Are they all used?
+- [ ] Is the contact or WhatsApp button visible without scrolling far?
+
+If some of these answers give you pause, your website may be quietly losing buyers.
+
+## Conclusion
+
+A company profile website doesn't need to be complicated. It needs content that answers buyers' questions, loads fast on mobile, and offers a clear way to get in touch. Astro is one of the best tools for that, because it sends visitors what they need and nothing more.

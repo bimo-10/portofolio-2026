@@ -7,17 +7,19 @@ import { useTranslations } from '../i18n/utils';
 
 interface Props {
   lang: Lang;
+  number?: string;
 }
 
-const { lang } = Astro.props;
+const { lang, number = '05' } = Astro.props;
 const t = useTranslations(lang);
-const thanksPath = lang === 'id' ? '/thanks/' : '/en/thanks/';
+const waLocal = profile.whatsapp.replace(/^62/, '0');
+const waDisplay = waLocal.replace(/^(\d{4})(\d{4})(\d+)$/, '$1-$2-$3');
 ---
 
 <section id="contact" class="section section--ink contact">
   <canvas class="contact-globe" data-contact-globe aria-hidden="true"></canvas>
   <div class="shell">
-    <SectionKicker number="05" label={t.sections.contact} dark />
+    <SectionKicker number={number} label={t.sections.contact} dark />
 
     <div class="contact-head">
       <h2 data-reveal>
@@ -50,6 +52,12 @@ const thanksPath = lang === 'id' ? '/thanks/' : '/en/thanks/';
             </a>
           </div>
           <div class="contact-link-row">
+            <span>{t.contact.whatsapp}</span>
+            <a href={`https://wa.me/${profile.whatsapp}`} target="_blank" rel="noopener noreferrer">
+              {waDisplay} ↗
+            </a>
+          </div>
+          <div class="contact-link-row">
             <span>{t.contact.location}</span>
             <p>{profile.location[lang]}</p>
           </div>
@@ -59,20 +67,12 @@ const thanksPath = lang === 'id' ? '/thanks/' : '/en/thanks/';
       <form
         class="contact-form"
         name="contact"
-        method="POST"
-        action={thanksPath}
-        data-netlify="true"
-        netlify-honeypot="bot-field"
         data-contact-form
+        data-whatsapp={profile.whatsapp}
+        data-wa-template={t.contact.form.waTemplate}
         data-success={t.contact.form.success}
         data-error={t.contact.form.error}
-        data-sending={t.contact.form.sending}
       >
-        <input type="hidden" name="form-name" value="contact" />
-        <input type="hidden" name="locale" value={lang} />
-        <p hidden>
-          <label>Don’t fill this out if you’re human: <input name="bot-field" /></label>
-        </p>
 
         <div class="form-row">
           <div class="form-field">
@@ -97,6 +97,20 @@ const thanksPath = lang === 'id' ? '/thanks/' : '/en/thanks/';
               required
             />
           </div>
+        </div>
+
+        <div class="form-field">
+          <label for="contact-number">{t.contact.form.number}</label>
+          <input
+            id="contact-number"
+            name="number"
+            type="tel"
+            inputmode="tel"
+            autocomplete="tel"
+            placeholder={t.contact.form.numberPlaceholder}
+            pattern="[0-9+\-\s]{9,20}"
+            required
+          />
         </div>
 
         <div class="form-field">

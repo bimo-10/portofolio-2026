@@ -17,6 +17,12 @@ const photoAlt = lang === 'id' ? 'Foto Aji Bimantoro' : 'Portrait of Aji Bimanto
 const portraitBase = profile.photo.replace(/\.webp$/i, '').replace(/^\//, '');
 const portraitSmall = `${portraitBase}-450.webp`;
 const hasPortraitVariants = existsSync(join(process.cwd(), 'public', portraitSmall));
+
+// A transparent cut-out lets the 3D scene orbit behind the portrait; until one exists, keep the framed photo.
+const cutoutPath = profile.cutout?.replace(/^\//, '');
+const hasCutout = Boolean(cutoutPath && existsSync(join(process.cwd(), 'public', cutoutPath)));
+const cutoutSmall = cutoutPath?.replace(/\.(webp|png)$/i, '-450.$1');
+const hasCutoutVariants = Boolean(hasCutout && cutoutSmall && existsSync(join(process.cwd(), 'public', cutoutSmall)));
 ---
 
 <section id="top" class="hero" data-hero>
@@ -52,7 +58,22 @@ const hasPortraitVariants = existsSync(join(process.cwd(), 'public', portraitSma
       </div>
     </div>
 
-    <div class="hero-visual">
+    <div class:list={['hero-visual', { 'hero-visual--cutout': hasCutout }]} data-hero-anchor>
+      {hasCutout ? (
+        <figure class="hero-cutout">
+          <img
+            src={profile.cutout}
+            srcset={hasCutoutVariants ? `/${cutoutSmall} 450w, ${profile.cutout} 891w` : undefined}
+            sizes={hasCutoutVariants ? '(max-width: 900px) 80vw, 460px' : undefined}
+            alt={photoAlt}
+            width="891"
+            height="1134"
+            loading="eager"
+            fetchpriority="high"
+          />
+          <div class="hero-stamp">2026</div>
+        </figure>
+      ) : (
       <div class="hero-frame" data-tilt>
         <figure class="hero-photo" data-depth style="--depth: 18">
           <img
@@ -69,6 +90,7 @@ const hasPortraitVariants = existsSync(join(process.cwd(), 'public', portraitSma
         <div class="hero-stamp" data-depth style="--depth: 48">2026</div>
         <span class="tilt-glare" aria-hidden="true"></span>
       </div>
+      )}
       <div class="hero-caption">
         <span>{lang === 'id' ? 'Sidoarjo, Indonesia' : 'Sidoarjo, Indonesia'}</span>
         <span>—</span>

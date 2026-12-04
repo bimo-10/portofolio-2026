@@ -1,0 +1,67 @@
+---
+title: "Kenapa Website Company Profile Harus Cepat, dan Kenapa Saya Memakai Astro"
+description: "Website lambat diam-diam menghilangkan calon pembeli. Ini alasan kecepatan penting untuk company profile B2B, dan bagaimana Astro membantu membangun situs yang ringan."
+date: 2026-12-04
+lang: id
+translationKey: fast-company-profile
+type: article
+tags: ["Astro", "Performa Website", "Company Profile", "SEO"]
+draft: false
+---
+
+Bayangkan pemilik minimarket yang mencari rak baru sambil menunggu pelanggan di kasir. Ia mengetik "rak minimarket" di ponsel, membuka tiga website, lalu menutup yang paling lama terbuka. Tidak ada keluhan, tidak ada pesan. Ia hanya pergi.
+
+Itulah kerugian website lambat: tidak terlihat di laporan mana pun, tetapi terjadi setiap hari.
+
+## Kecepatan bukan sekadar urusan teknis
+
+Untuk website company profile, terutama bisnis B2B seperti manufaktur, distributor, atau jasa, kecepatan memengaruhi tiga hal:
+
+1. **Kesan pertama.** Halaman yang langsung tampil terasa profesional. Halaman yang lama kosong terasa seperti bisnis yang tidak terurus.
+2. **Peringkat di Google.** Google memakai pengalaman halaman, termasuk kecepatan dan stabilitas tampilan (Core Web Vitals), sebagai salah satu sinyal peringkat. Ini bukan satu-satunya faktor, tetapi di antara pesaing yang setara, situs yang lebih cepat punya keunggulan.
+3. **Biaya iklan.** Jika Anda membayar Google Ads atau Meta Ads untuk mendatangkan pengunjung, setiap orang yang pergi sebelum halaman terbuka adalah uang yang terbuang.
+
+## Kenapa banyak company profile lambat
+
+Penyebab yang paling sering saya temui:
+
+- **Tema dan plugin berlebihan.** Satu website sederhana memuat slider, animasi, font, dan skrip dari belasan plugin yang sebagian besar tidak dipakai.
+- **Gambar tidak dioptimasi.** Foto produk langsung diunggah dari kamera dengan ukuran beberapa megabyte.
+- **Semua dirender di browser.** Halaman yang isinya statis tetap menunggu JavaScript besar selesai dimuat sebelum tampil.
+
+Padahal isi company profile hampir selalu sama dari hari ke hari: profil perusahaan, daftar produk, testimoni, dan kontak.
+
+## Astro: kirim HTML, bukan JavaScript
+
+Astro adalah framework web yang dirancang untuk situs berbasis konten. Prinsipnya sederhana: **halaman dibangun menjadi HTML statis saat build**, dan JavaScript hanya dikirim untuk bagian yang benar-benar interaktif.
+
+Untuk company profile, artinya:
+
+- **Halaman tampil hampir seketika** karena browser tidak perlu menjalankan banyak skrip.
+- **Mudah diindeks mesin pencari** karena seluruh konten sudah ada di HTML.
+- **Hosting murah dan aman.** Situs statis bisa dihosting di hosting biasa atau CDN, tanpa database yang perlu dijaga dari serangan.
+- **Tetap fleksibel.** Jika suatu bagian perlu interaktif, misalnya filter produk atau kalkulator, komponen itu bisa ditambahkan tanpa membebani halaman lain.
+
+Saya memasangkan Astro dengan **Tailwind CSS** agar desain konsisten di semua halaman dan CSS yang dikirim hanya yang benar-benar dipakai.
+
+## Contoh nyata: Media Jaya Rak
+
+Untuk [Media Jaya Rak](/catatan/studi-kasus-media-jaya-rak/), produsen rak minimarket dan gudang, saya membangun website dengan Astro dan Tailwind CSS. Strukturnya fokus pada pertanyaan pembeli: jenis rak, kualitas bahan, perbandingan dengan rak biasa, promo, FAQ, lalu tombol WhatsApp di setiap produk agar calon pembeli bisa langsung bertanya harga.
+
+Karena halamannya ringan, pengunjung dari ponsel tidak perlu menunggu lama sebelum melihat produk dan menekan tombol konsultasi.
+
+## Checklist cepat untuk website company profile Anda
+
+Coba periksa website Anda sendiri:
+
+- [ ] Buka di ponsel dengan data seluler. Apakah konten utama tampil dalam 2–3 detik?
+- [ ] Uji di [PageSpeed Insights](https://pagespeed.web.dev/). Bagaimana skor mobile-nya?
+- [ ] Apakah gambar sudah dalam format modern (WebP/AVIF) dan ukurannya sesuai tampilan?
+- [ ] Berapa banyak plugin atau skrip pihak ketiga yang dimuat? Apakah semuanya dipakai?
+- [ ] Apakah tombol kontak atau WhatsApp langsung terlihat tanpa harus menggulir jauh?
+
+Jika beberapa jawaban membuat Anda ragu, mungkin website Anda sedang diam-diam kehilangan calon pembeli.
+
+## Kesimpulan
+
+Website company profile tidak perlu rumit. Yang dibutuhkan adalah konten yang menjawab pertanyaan pembeli, tampil cepat di ponsel, dan jalur kontak yang jelas. Astro adalah salah satu alat terbaik untuk itu karena ia mengirim apa yang dibutuhkan pengunjung, tidak lebih.

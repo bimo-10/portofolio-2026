@@ -1,0 +1,46 @@
+/* Starlight theme tuned to the portfolio palette (see global.css tokens). */
+
+/* Dark theme (Starlight default). */
+:root {
+  --sl-font: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --sl-font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --ab-font-display: "Fraunces Variable", Georgia, serif;
+
+  --sl-color-accent-low: #1f3d3c;
+  --sl-color-accent: #5ec3c0;
+  --sl-color-accent-high: #c9e2de;
+
+  --sl-color-white: #ece6d8;
+  --sl-color-gray-1: #d6d0c1;
+  --sl-color-gray-2: #b9b3a5;
+  --sl-color-gray-3: #9da79f;
+  --sl-color-gray-4: #5e6862;
+  --sl-color-gray-5: #283734;
+  --sl-color-gray-6: #152220;
+  --sl-color-black: #0d1716;
+}
+
+/* Light theme. */
+:root[data-theme="light"] {
+  --sl-color-accent-low: #c9e2de;
+  --sl-color-accent: #0b5d61;
+  --sl-color-accent-high: #0b3e3f;
+
+  --sl-color-white: #0b1c1b;
+  --sl-color-gray-1: #1a2421;
+  --sl-color-gray-2: #3e514a;
+  --sl-color-gray-3: #5e655d;
+  --sl-color-gray-4: #8b8f86;
+  --sl-color-gray-5: #d8d2c5;
+  --sl-color-gray-6: #eae6da;
+  --sl-color-gray-7: #fbf7ee;
+  --sl-color-black: #f3f0e7;
+}
+
+/* Editorial serif headings, as on the portfolio. */
+.sl-markdown-content :is(h1, h2, h3),
+h1#_top {
+  font-family: var(--ab-font-display);
+  font-weight: 450;
+  letter-spacing: -0.02em;
+}

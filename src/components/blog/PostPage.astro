@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostArticle from './PostArticle.astro';
+import type { Post } from '../../data/blog';
+import { getTranslation, postHref } from '../../data/blog';
+import { absoluteUrl, profile } from '../../data/content';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { lang, title, description, date, updated, cover, draft } = post.data;
+const site = Astro.site;
+const translation = await getTranslation(post);
+
+const alternates = {
+  [lang]: postHref(post),
+  ...(translation ? { [translation.data.lang]: postHref(translation) } : {}),
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  inLanguage: lang === 'id' ? 'id-ID' : 'en',
+  datePublished: date.toISOString(),
+  dateModified: (updated ?? date).toISOString(),
+  mainEntityOfPage: absoluteUrl(postHref(post), site),
+  ...(cover ? { image: absoluteUrl(cover, site) } : {}),
+  author: { '@type': 'Person', name: profile.name, url: absoluteUrl('/', site) },
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${title} — ${profile.name}`}
+  description={description}
+  ogImage={cover}
+  ogType="article"
+  alternates={alternates}
+  jsonLd={jsonLd}
+  noindex={draft}
+  showRail={false}
+>
+  <PostArticle post={post} />
+</BaseLayout>

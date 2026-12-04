@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NotesIndex from '../../components/blog/NotesIndex.astro';
+import { getPosts, notesPath } from '../../data/blog';
+import { useTranslations } from '../../i18n/utils';
+
+const t = useTranslations('id');
+const isEmpty = (await getPosts('id')).length === 0;
+---
+
+<BaseLayout
+  lang="id"
+  title={t.blog.metaTitle}
+  description={t.blog.intro}
+  alternates={{ id: notesPath('id'), en: notesPath('en') }}
+  showRail={false}
+  noindex={isEmpty}
+>
+  <NotesIndex lang="id" />
+</BaseLayout>

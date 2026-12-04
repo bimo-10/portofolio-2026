@@ -1,0 +1,56 @@
+---
+title: "Studi Kasus: Membangun ERP Sanwa dan Platform Renaja dengan Ruby on Rails"
+description: "Pengalaman mengembangkan ERP internal untuk inventori, pengadaan, dan keuangan, serta platform sewa perlengkapan bayi, dengan Ruby on Rails dan PostgreSQL di tim MyDevTeam."
+date: 2026-11-18
+lang: id
+translationKey: sanwa-erp
+type: case-study
+project: sanwa
+cover: /images/projects/sanwa-cover.webp
+tags: ["Ruby on Rails", "PostgreSQL", "ERP", "Web App"]
+draft: false
+---
+
+## Ringkasan
+
+- **Proyek:** Sanwa ERP (sistem internal) dan Renaja (platform sewa perlengkapan bayi dan mainan anak)
+- **Peran saya:** Full-Stack Developer, sebagai IT Developer Intern di tim MyDevTeam
+- **Periode:** Maret–Agustus 2025
+- **Stack:** Ruby on Rails, PostgreSQL, Tailwind CSS
+- **Akses:** Sanwa adalah sistem internal di balik login. Renaja bisa dilihat di [renaja.mydevteam.id](https://renaja.mydevteam.id).
+
+Kedua proyek ini dikerjakan bersama tim. Tulisan ini fokus pada bagian yang saya tangani dan pelajaran dari membangun aplikasi bisnis dengan Rails.
+
+## Tantangan
+
+**Sanwa** membutuhkan satu sistem untuk alur kerja operasional yang biasanya tersebar di spreadsheet dan chat: stok barang (inventori), pengadaan atau pembelian, keuangan, dan persetujuan di antara divisi. Data dari satu modul harus langsung terpakai di modul lain. Contohnya, barang yang dibeli harus menambah stok dan tercatat di keuangan.
+
+**Renaja** punya tantangan berbeda: menyewakan barang, bukan sekadar menjualnya. Setiap produk punya durasi sewa, ketersediaan per tanggal, area pengiriman, serta kondisi baru atau bekas. Di platform yang sama, sebagian barang juga dijual.
+
+## Pendekatan
+
+**1. Rails untuk aplikasi yang banyak CRUD dan aturan bisnis.** ERP dan platform sewa sama-sama berisi banyak entitas yang saling terhubung, seperti barang, transaksi, pengguna, dan persetujuan. Konvensi Rails (model, validasi, relasi ActiveRecord) membuat fitur seperti ini cepat dibangun dan konsisten antar developer di tim.
+
+**2. PostgreSQL sebagai sumber kebenaran.** Data keuangan dan stok tidak boleh selisih. Relasi dan constraint di database, ditambah transaksi untuk operasi yang menyentuh beberapa tabel, menjaga data tetap konsisten.
+
+**3. Antarmuka dengan Tailwind CSS.** Pengguna ERP membuka sistem setiap hari, jadi tabel, form, dan status harus jelas. Tailwind membantu membangun komponen UI yang seragam dengan cepat.
+
+**4. Untuk Renaja: pencarian sesuai cara orang menyewa.** Filter dibuat berdasarkan durasi sewa (1–30 hari), jumlah, area pengiriman (Surabaya, Sidoarjo, Gresik, Malang, Lamongan), rentang harga, dan kondisi barang. Halaman juga menyediakan keranjang, checkout, login/daftar, serta tampilan dua bahasa (Indonesia/Inggris).
+
+## Yang dibangun
+
+**Sanwa ERP**
+- Modul inventori, pengadaan, keuangan, dan alur kerja operasional
+
+**Renaja**
+- Katalog sewa dan jual dengan kategori, merek, dan label Disewa/Dijual
+- Filter pencarian, keranjang, checkout, dan akun pengguna
+- Opsi pengiriman dan metode pembayaran (kartu, transfer bank, virtual account)
+
+## Hasil
+
+- Sanwa ERP berjalan sebagai sistem internal. Renaja live dengan katalog dan alur transaksi lengkap.
+
+## Pelajaran
+
+Di aplikasi bisnis, bagian tersulit bukan tampilannya, melainkan aturan bisnisnya: siapa boleh menyetujui apa, kapan stok berkurang, dan apa yang terjadi jika transaksi dibatalkan. Menulis aturan itu sedekat mungkin dengan model dan database membuatnya lebih mudah diuji dan dipelihara oleh seluruh tim.

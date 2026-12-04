@@ -1,0 +1,86 @@
+---
+title: "ERP Custom vs Software Jadi: Kapan Bisnis Butuh Sistem Sendiri?"
+description: "Membandingkan software ERP/akuntansi siap pakai dengan sistem custom: biaya, waktu, fleksibilitas, dan tanda-tanda bisnis Anda sudah waktunya membangun sistem sendiri."
+date: 2026-11-14
+lang: id
+translationKey: custom-erp
+type: article
+tags: ["ERP", "Sistem Bisnis", "Ruby on Rails", "Web App"]
+draft: false
+---
+
+Saat bisnis tumbuh, spreadsheet dan grup WhatsApp mulai kewalahan. Stok tidak cocok, pembelian dobel, laporan keuangan baru selesai berminggu-minggu kemudian. Pertanyaan berikutnya hampir selalu sama: **beli software jadi, atau bangun sistem sendiri?**
+
+Saya pernah ikut membangun ERP custom dengan Ruby on Rails, yaitu [Sanwa ERP](/catatan/studi-kasus-erp-sanwa/) untuk inventori, pengadaan, dan keuangan. Dari pengalaman itu, jawabannya: **tergantung seberapa unik cara kerja bisnis Anda.**
+
+## Apa itu ERP?
+
+ERP (*Enterprise Resource Planning*) adalah sistem yang menyatukan proses bisnis inti dalam satu tempat, seperti stok, pembelian, penjualan, keuangan, dan SDM. Nilai utamanya bukan pada fitur tertentu, tetapi pada **data yang saling terhubung**: barang yang dibeli otomatis menambah stok, dan transaksi otomatis tercatat di keuangan.
+
+## Software jadi: cepat dan teruji
+
+Software siap pakai, misalnya aplikasi akuntansi atau ERP berbasis langganan, punya keunggulan jelas:
+
+- **Bisa dipakai hari ini.** Daftar, atur, lalu mulai input data.
+- **Biaya awal rendah.** Umumnya berlangganan bulanan.
+- **Sudah teruji** oleh ribuan bisnis lain, termasuk fitur standar seperti laporan pajak.
+- **Pembaruan dan keamanan** ditangani penyedia.
+
+Kekurangannya:
+
+- **Anda yang menyesuaikan diri dengan software**, bukan sebaliknya.
+- **Biaya langganan terus berjalan** dan sering naik seiring jumlah pengguna atau modul.
+- **Fitur yang tidak dipakai tetap dibayar**, sementara fitur yang dibutuhkan kadang tidak ada.
+- **Data ada di sistem orang lain**, dengan batasan ekspor dan integrasi.
+
+## Sistem custom: pas dengan cara kerja Anda
+
+Sistem yang dibangun khusus menawarkan hal sebaliknya:
+
+- **Alur kerja persis sesuai proses bisnis Anda**, misalnya alur persetujuan berjenjang, aturan harga khusus, atau model bisnis yang tidak umum.
+- **Hanya fitur yang dibutuhkan**, sehingga lebih sederhana bagi pengguna.
+- **Integrasi bebas** dengan sistem lain, marketplace, atau aplikasi internal.
+- **Aset milik sendiri** tanpa biaya per pengguna.
+
+Kekurangannya:
+
+- **Biaya awal lebih besar** dan butuh waktu pengembangan.
+- **Perlu pemeliharaan** untuk perbaikan bug, pembaruan keamanan, dan fitur baru.
+- **Bergantung pada kualitas tim pengembang** dan dokumentasinya.
+
+## Contoh: ketika model bisnisnya tidak umum
+
+Salah satu proyek yang saya kerjakan di tim yang sama adalah [Renaja](https://renaja.mydevteam.id), platform **sewa** perlengkapan bayi dan mainan anak. Bisnis sewa punya kebutuhan yang jarang ada di software toko biasa: durasi sewa per hari, ketersediaan per tanggal, area pengiriman, barang yang bisa disewa sekaligus dijual, serta kondisi barang baru atau bekas.
+
+Memaksakan model seperti ini ke software jadi biasanya berakhir dengan banyak pekerjaan manual di luar sistem, padahal itulah yang ingin dihindari.
+
+## Tanda-tanda Anda butuh sistem custom
+
+Pertimbangkan sistem sendiri jika beberapa hal ini terjadi:
+
+1. **Tim banyak bekerja di luar software** yang sudah dibeli, misalnya di spreadsheet tambahan.
+2. **Proses inti bisnis Anda unik** dan menjadi keunggulan bersaing.
+3. **Biaya langganan** sudah mendekati biaya membangun dan memelihara sistem sendiri dalam 2–3 tahun.
+4. **Anda butuh integrasi** yang tidak didukung software jadi.
+5. **Banyak pengguna** dan biaya per pengguna terus membengkak.
+
+Sebaliknya, **tetap pakai software jadi** jika proses Anda standar, seperti akuntansi umum atau penjualan retail biasa, tim masih kecil, atau Anda belum yakin prosesnya sudah stabil.
+
+## Jalan tengah: mulai dari yang paling sakit
+
+Tidak harus memilih semua atau tidak sama sekali. Pendekatan yang sering paling masuk akal:
+
+- **Pakai software jadi untuk yang standar**, misalnya akuntansi dan pajak.
+- **Bangun modul custom untuk proses unik**, misalnya pengadaan dengan persetujuan berjenjang atau manajemen sewa.
+- **Hubungkan keduanya** lewat integrasi atau ekspor data.
+
+## Tips jika memilih sistem custom
+
+- **Petakan proses dulu, baru bicara fitur.** Siapa melakukan apa, kapan, dan data apa yang berpindah.
+- **Bangun bertahap.** Mulai dari modul yang paling menyakitkan, pakai, lalu kembangkan.
+- **Pilih teknologi yang matang** dan mudah dicari developernya. Ruby on Rails, Laravel, atau Next.js adalah contoh framework yang matang dengan komunitas besar.
+- **Pastikan kode dan data milik Anda**, termasuk akses ke repositori dan dokumentasi.
+
+## Kesimpulan
+
+Software jadi cocok untuk proses yang sama di semua bisnis. Sistem custom layak dipertimbangkan saat proses Anda unik, tim terus bekerja di luar sistem, atau biaya langganan terus membengkak. Pertanyaan terbaiknya bukan "mana yang lebih bagus?", tetapi **"bagian mana dari bisnis saya yang benar-benar berbeda?"**

@@ -1,6 +1,7 @@
 ---
 import type { Lang } from '../i18n/utils';
 import { homePath, useTranslations } from '../i18n/utils';
+import { getPosts } from '../data/blog';
 
 interface Props {
   lang: Lang;
@@ -9,13 +10,15 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const base = homePath(lang);
+const hasNotes = (await getPosts(lang)).length > 0;
 
 const sections = [
   { id: 'work', number: '01', label: t.nav.work },
   { id: 'about', number: '02', label: t.nav.about },
   { id: 'experience', number: '03', label: t.nav.experience },
   { id: 'credentials', number: '04', label: t.nav.credentials },
-  { id: 'contact', number: '05', label: t.nav.contact },
+  ...(hasNotes ? [{ id: 'notes', number: '05', label: t.nav.notes }] : []),
+  { id: 'contact', number: hasNotes ? '06' : '05', label: t.nav.contact },
 ];
 ---
 

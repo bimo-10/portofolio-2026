@@ -1,0 +1,56 @@
+---
+title: "Case Study: Building the Sanwa ERP and the Renaja Platform with Ruby on Rails"
+description: "Developing an internal ERP for inventory, procurement, and finance, plus a baby gear rental platform, with Ruby on Rails and PostgreSQL as part of the MyDevTeam team."
+date: 2026-11-18
+lang: en
+translationKey: sanwa-erp
+type: case-study
+project: sanwa
+cover: /images/projects/sanwa-cover.webp
+tags: ["Ruby on Rails", "PostgreSQL", "ERP", "Web App"]
+draft: false
+---
+
+## Overview
+
+- **Projects:** Sanwa ERP (an internal system) and Renaja (a baby gear and toy rental platform)
+- **My role:** Full-Stack Developer, as an IT Developer Intern on the MyDevTeam team
+- **Period:** March–August 2025
+- **Stack:** Ruby on Rails, PostgreSQL, Tailwind CSS
+- **Access:** Sanwa is an internal system behind a login. Renaja can be seen at [renaja.mydevteam.id](https://renaja.mydevteam.id).
+
+Both projects were team efforts. This write-up focuses on the parts I worked on and what I learned building business apps with Rails.
+
+## The challenge
+
+**Sanwa** needed one system for operational work that usually lives in spreadsheets and chat: stock (inventory), procurement, finance, and approvals across departments. Data from one module has to flow straight into the others. For example, purchased goods must increase stock and be recorded in finance.
+
+**Renaja** had a different problem: renting items rather than just selling them. Each product has a rental duration, availability by date, a delivery area, and a new or used condition. Some items are also sold on the same platform.
+
+## The approach
+
+**1. Rails for apps full of CRUD and business rules.** An ERP and a rental platform both involve many connected entities, such as items, transactions, users, and approvals. Rails conventions (models, validations, ActiveRecord associations) make these features quick to build and consistent across developers on the team.
+
+**2. PostgreSQL as the source of truth.** Finance and stock figures cannot drift. Relations and constraints in the database, plus transactions for operations that touch several tables, keep the data consistent.
+
+**3. Interfaces with Tailwind CSS.** ERP users open the system every day, so tables, forms, and statuses need to be clear. Tailwind made it quick to build a consistent set of UI components.
+
+**4. For Renaja: search that matches how people rent.** Filters cover rental duration (1–30 days), quantity, delivery area (Surabaya, Sidoarjo, Gresik, Malang, Lamongan), price range, and item condition. The site also has a cart, checkout, login/sign-up, and an Indonesian/English toggle.
+
+## What was built
+
+**Sanwa ERP**
+- Modules for inventory, procurement, finance, and operational workflows
+
+**Renaja**
+- A rent-and-sell catalogue with categories, brands, and Rented/For Sale labels
+- Search filters, cart, checkout, and user accounts
+- Delivery options and payment methods (card, bank transfer, virtual account)
+
+## Results
+
+- Sanwa ERP runs as an internal system. Renaja is live with a full catalogue and transaction flow.
+
+## Lessons
+
+In business apps, the hard part is not the interface but the business rules: who can approve what, when stock goes down, and what happens when a transaction is cancelled. Keeping those rules close to the models and the database makes them easier for the whole team to test and maintain.

@@ -1,0 +1,34 @@
+---
+import SectionKicker from '../SectionKicker.astro';
+import Icon from '../Icon.astro';
+import PostCard from './PostCard.astro';
+import type { Post } from '../../data/blog';
+import { notesPath } from '../../data/blog';
+import type { Lang } from '../../i18n/utils';
+import { useTranslations } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  posts: Post[];
+  number: string;
+}
+
+const { lang, posts, number } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="notes" class="section notes-latest">
+  <div class="shell">
+    <SectionKicker number={number} label={t.blog.title} />
+    <div class="notes-latest-head">
+      <h2 class="display-md" data-reveal>{t.blog.latestHeading}</h2>
+      <a class="btn" href={notesPath(lang)} data-reveal>
+        {t.blog.viewAll}
+        <Icon name="arrow-up-right" class="icon" />
+      </a>
+    </div>
+    <div class="notes-grid">
+      {posts.map((post, index) => <PostCard post={post} index={index} />)}
+    </div>
+  </div>
+</section>

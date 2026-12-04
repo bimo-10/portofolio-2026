@@ -1,0 +1,114 @@
+---
+import { render } from 'astro:content';
+import Icon from '../Icon.astro';
+import type { Post } from '../../data/blog';
+import {
+  formatPostDate,
+  getPosts,
+  notesPath,
+  postHref,
+  readingTime,
+  relatedProject,
+} from '../../data/blog';
+import { homePath, useTranslations } from '../../i18n/utils';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { lang, type, title, description, date, updated, cover, tags } = post.data;
+const t = useTranslations(lang);
+const { Content } = await render(post);
+const minutes = readingTime(post.body);
+const project = relatedProject(post);
+
+// Posts are sorted newest first: "previous" is the older one.
+const posts = await getPosts(lang);
+const position = posts.findIndex((candidate) => candidate.id === post.id);
+const newer = position > 0 ? posts[position - 1] : undefined;
+const older = position >= 0 ? posts[position + 1] : undefined;
+---
+
+<article class="section note">
+  <div class="shell note-shell">
+    <header class="note-header">
+      <a class="note-back mono link-underline" href={notesPath(lang)} data-reveal>← {t.blog.back}</a>
+      <p class="eyebrow" data-reveal style="--reveal-delay: 40ms">{t.blog.types[type]}</p>
+      <h1 class="display-md note-title" data-reveal style="--reveal-delay: 80ms">{title}</h1>
+      <p class="lede" data-reveal style="--reveal-delay: 120ms">{description}</p>
+      <p class="note-meta mono" data-reveal style="--reveal-delay: 160ms">
+        <time datetime={date.toISOString()}>{formatPostDate(lang, date)}</time>
+        <span aria-hidden="true">·</span>
+        <span>{t.blog.readingTime.replace('{min}', String(minutes))}</span>
+        {updated && (
+          <>
+            <span aria-hidden="true">·</span>
+            <span>{t.blog.updated} <time datetime={updated.toISOString()}>{formatPostDate(lang, updated)}</time></span>
+          </>
+        )}
+      </p>
+      {tags.length > 0 && (
+        <ul class="note-tags" aria-label="Tags">
+          {tags.map((tag) => <li class="tag">{tag}</li>)}
+        </ul>
+      )}
+    </header>
+
+    {cover && (
+      <figure class="note-cover">
+        <img src={cover} alt="" width="1600" height="1000" decoding="async" fetchpriority="high" />
+      </figure>
+    )}
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {project && (
+      <aside class="note-project" aria-label={t.blog.relatedProject}>
+        {project.image && <img src={project.image} alt="" loading="lazy" width="640" height="400" />}
+        <div>
+          <p class="eyebrow">{t.blog.relatedProject}</p>
+          <h2 class="note-project-title">{project.title[lang]}</h2>
+          <p>{project.description[lang]}</p>
+          <ul class="note-tags">
+            {project.stack.map((item) => <li class="tag">{item}</li>)}
+          </ul>
+          {project.url && (
+            <a class="btn btn--small" href={project.url} target="_blank" rel="noopener noreferrer">
+              {t.actions.viewLive}
+              <Icon name="arrow-up-right" class="icon" />
+            </a>
+          )}
+        </div>
+      </aside>
+    )}
+
+    <aside class="note-cta">
+      <h2>{t.blog.ctaHeading}</h2>
+      <p>{t.blog.ctaText}</p>
+      <a class="btn btn--solid" href={`${homePath(lang)}#contact`}>
+        {t.actions.contact}
+        <Icon name="arrow-up-right" class="icon" />
+      </a>
+    </aside>
+
+    {(older || newer) && (
+      <nav class="note-pager" aria-label={t.blog.title}>
+        {older ? (
+          <a href={postHref(older)} rel="prev">
+            <span class="mono">← {t.blog.prev}</span>
+            <span>{older.data.title}</span>
+          </a>
+        ) : <span />}
+        {newer && (
+          <a href={postHref(newer)} rel="next" class="note-pager-next">
+            <span class="mono">{t.blog.next} →</span>
+            <span>{newer.data.title}</span>
+          </a>
+        )}
+      </nav>
+    )}
+  </div>
+</article>

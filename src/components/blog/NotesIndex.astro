@@ -1,0 +1,64 @@
+---
+import PostCard from './PostCard.astro';
+import { getPosts } from '../../data/blog';
+import type { Lang } from '../../i18n/utils';
+import { useTranslations } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const posts = await getPosts(lang);
+const filters = (['all', 'case-study', 'article'] as const).filter(
+  (type) => type === 'all' || posts.some((post) => post.data.type === type),
+);
+---
+
+<section class="section notes-index">
+  <div class="shell">
+    <p class="eyebrow" data-reveal>{t.blog.title}</p>
+    <h1 class="display-md notes-heading" data-reveal style="--reveal-delay: 60ms">{t.blog.heading}</h1>
+    <p class="lede" data-reveal style="--reveal-delay: 120ms">{t.blog.intro}</p>
+
+    {posts.length === 0 ? (
+      <p class="notes-empty" data-reveal>{t.blog.empty}</p>
+    ) : (
+      <>
+        {filters.length > 2 && (
+          <div class="notes-filters" role="group" aria-label={t.blog.filterLabel} data-notes-filters>
+            {filters.map((type) => (
+              <button
+                type="button"
+                class="notes-filter"
+                data-notes-filter={type}
+                aria-pressed={type === 'all' ? 'true' : 'false'}
+              >
+                {t.blog.types[type]}
+              </button>
+            ))}
+          </div>
+        )}
+        <div class="notes-grid" data-notes-grid>
+          {posts.map((post, index) => <PostCard post={post} index={index} />)}
+        </div>
+      </>
+    )}
+  </div>
+</section>
+
+<script>
+  // Delegated once per document so it keeps working across view transitions.
+  document.addEventListener('click', (event) => {
+    const button = (event.target as Element).closest<HTMLButtonElement>('[data-notes-filter]');
+    if (!button) return;
+    const type = button.dataset.notesFilter;
+    document.querySelectorAll<HTMLButtonElement>('[data-notes-filter]').forEach((item) => {
+      item.setAttribute('aria-pressed', String(item === button));
+    });
+    document.querySelectorAll<HTMLElement>('[data-notes-grid] [data-note-type]').forEach((card) => {
+      card.hidden = type !== 'all' && card.dataset.noteType !== type;
+    });
+  });
+</script>

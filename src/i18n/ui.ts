@@ -5,6 +5,7 @@ export const ui = {
       about: "Tentang",
       experience: "Pengalaman",
       credentials: "Kredensial",
+      notes: "Catatan",
       contact: "Kontak",
     },
     actions: {
@@ -93,6 +94,7 @@ export const ui = {
         "Saya terbuka untuk peluang penuh waktu, freelance, dan kolaborasi yang menggabungkan pengembangan web dan digital marketing.",
       email: "Email",
       linkedin: "LinkedIn",
+      whatsapp: "WhatsApp",
       location: "Lokasi",
       copy: "Salin email",
       copied: "Email tersalin",
@@ -102,17 +104,22 @@ export const ui = {
         message: "Pesan",
         namePlaceholder: "Nama Anda",
         emailPlaceholder: "nama@email.com",
+        number: "Nomor WhatsApp",
+        numberPlaceholder: "08xx-xxxx-xxxx",
         messagePlaceholder:
           "Ceritakan proyek atau posisi yang sedang Anda cari...",
-        submit: "Kirim pesan",
+        submit: "Kirim via WhatsApp",
+        waTemplate:
+          "Halo Aji Bimantoro,\n\nPerkenalkan, saya *{name}*. Saya menghubungi Anda melalui website portofolio Anda.\n\n{message}\n\nUntuk korespondensi lebih lanjut, Anda dapat menghubungi saya melalui email: {email} atau WhatsApp: {number}.\n\nTerima kasih atas waktu dan perhatiannya. Saya menantikan kabar baik dari Anda.\n\nSalam hormat,\n{name}",
         sending: "Mengirim...",
-        success: "Terima kasih! Pesan Anda sudah terkirim.",
-        error: "Maaf, pesan gagal dikirim. Silakan email saya langsung.",
-        note: "Saya biasanya membalas dalam 1–2 hari kerja.",
+        success: "WhatsApp terbuka — tinggal tekan kirim.",
+        error: "Maaf, WhatsApp gagal dibuka. Silakan email saya langsung.",
+        note: "Pesan akan dibuka di WhatsApp. Saya biasanya membalas dalam 1–2 hari kerja.",
       },
     },
     footer: {
       navigate: "Navigasi",
+      docs: "Dokumentasi",
       connect: "Terhubung",
       rights: "© 2026 Aji Bimantoro. Semua hak dilindungi.",
       built: "Dibangun dengan ❤.",
@@ -133,6 +140,32 @@ export const ui = {
       menu: "Buka menu",
       close: "Tutup menu",
     },
+    blog: {
+      title: "Catatan",
+      metaTitle: "Catatan — Studi Kasus & Artikel | Aji Bimantoro",
+      heading: "Cerita di balik proyek, dan pelajaran yang bisa dipakai.",
+      intro:
+        "Studi kasus proyek nyata serta artikel seputar website, SEO, dan iklan digital — ditulis dari pengalaman lapangan.",
+      latestHeading: "Catatan terbaru",
+      viewAll: "Lihat semua catatan",
+      filterLabel: "Filter catatan",
+      types: {
+        all: "Semua",
+        "case-study": "Studi kasus",
+        article: "Artikel",
+      },
+      readingTime: "{min} menit baca",
+      updated: "Diperbarui",
+      relatedProject: "Proyek terkait",
+      readCaseStudy: "Baca studi kasus",
+      prev: "Sebelumnya",
+      next: "Berikutnya",
+      back: "Semua catatan",
+      empty: "Belum ada catatan. Segera hadir.",
+      draft: "Draf",
+      ctaHeading: "Punya proyek serupa?",
+      ctaText: "Ceritakan kebutuhan Anda — saya bantu dari website sampai kampanye yang mendatangkan hasil.",
+    },
     notFound: {
       title: "Halaman tidak ditemukan.",
       text: "Sepertinya halaman yang Anda cari sudah pindah.",
@@ -150,6 +183,7 @@ export const ui = {
       about: "About",
       experience: "Experience",
       credentials: "Credentials",
+      notes: "Notes",
       contact: "Contact",
     },
     actions: {
@@ -238,6 +272,7 @@ export const ui = {
         "I’m open to full-time roles, freelance projects, and collaborations that combine web development and digital marketing.",
       email: "Email",
       linkedin: "LinkedIn",
+      whatsapp: "WhatsApp",
       location: "Location",
       copy: "Copy email",
       copied: "Email copied",
@@ -247,18 +282,22 @@ export const ui = {
         message: "Message",
         namePlaceholder: "Your name",
         emailPlaceholder: "you@email.com",
+        number: "WhatsApp number",
+        numberPlaceholder: "+62 8xx-xxxx-xxxx",
         messagePlaceholder:
           "Tell me about the project or role you have in mind...",
-        submit: "Send message",
+        submit: "Send via WhatsApp",
+        waTemplate:
+          "Hello Aji,\n\nMy name is *{name}*, and I’m reaching out through your portfolio website.\n\n{message}\n\nFor further correspondence, you can reach me by email at {email} or WhatsApp at {number}.\n\nThank you for your time and consideration. I look forward to hearing from you.\n\nBest regards,\n{name}",
         sending: "Sending...",
-        success: "Thank you! Your message has been sent.",
-        error:
-          "Sorry, the message could not be sent. Please email me directly.",
-        note: "I usually reply within 1–2 working days.",
+        success: "WhatsApp opened — just hit send.",
+        error: "Sorry, WhatsApp could not be opened. Please email me directly.",
+        note: "Your message opens in WhatsApp. I usually reply within 1–2 working days.",
       },
     },
     footer: {
       navigate: "Navigate",
+      docs: "Docs",
       connect: "Connect",
       rights: "© 2026 Aji Bimantoro. All rights reserved.",
       built: "Built with ❤.",
@@ -279,6 +318,32 @@ export const ui = {
       menu: "Open menu",
       close: "Close menu",
     },
+    blog: {
+      title: "Notes",
+      metaTitle: "Notes — Case Studies & Articles | Aji Bimantoro",
+      heading: "The stories behind the projects, and lessons you can use.",
+      intro:
+        "Case studies from real projects plus articles on websites, SEO, and digital ads — written from hands-on experience.",
+      latestHeading: "Latest notes",
+      viewAll: "View all notes",
+      filterLabel: "Filter notes",
+      types: {
+        all: "All",
+        "case-study": "Case study",
+        article: "Article",
+      },
+      readingTime: "{min} min read",
+      updated: "Updated",
+      relatedProject: "Related project",
+      readCaseStudy: "Read the case study",
+      prev: "Previous",
+      next: "Next",
+      back: "All notes",
+      empty: "No notes yet. Coming soon.",
+      draft: "Draft",
+      ctaHeading: "Have a similar project?",
+      ctaText: "Tell me what you need — I can help from the website to the campaigns that bring results.",
+    },
     notFound: {
       title: "Page not found.",
       text: "It looks like the page you are looking for has moved.",
@@ -294,4 +359,4 @@ export const ui = {
 
 export type Ui = (typeof ui)["id"];
 export type SectionKey =
-  "work" | "about" | "experience" | "credentials" | "contact";
+  "work" | "about" | "experience" | "credentials" | "notes" | "contact";

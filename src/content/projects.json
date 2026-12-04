@@ -1,8 +1,58 @@
 {
   "items": [
     {
+      "id": "enviro-facility",
+      "order": 1,
+      "published": true,
+      "featured": false,
+      "category": "company",
+      "year": "2026",
+      "status": "offline",
+      "url": "",
+      "image": "/images/projects/enviro-facility-cover.webp",
+      "cover": true,
+      "stack": ["Web design", "SEO", "Corporate profile"],
+      "title": {
+        "id": "Enviro Facility",
+        "en": "Enviro Facility"
+      },
+      "role": {
+        "id": "Web Developer",
+        "en": "Web Developer"
+      },
+      "description": {
+        "id": "Website korporat untuk layanan fasilitas lingkungan dengan fokus pada kejelasan dan kepercayaan.",
+        "en": "A corporate website for environmental facility services, focused on clarity and trust."
+      }
+    },
+    {
+      "id": "cahaya-madinah",
+      "order": 2,
+      "published": true,
+      "featured": true,
+      "category": "growth",
+      "year": "2026",
+      "status": "live",
+      "url": "https://cahayamadinah.id",
+      "image": "/images/projects/cahaya-madinah.webp",
+      "cover": false,
+      "stack": ["Meta Ads", "SEO", "Web Development"],
+      "title": {
+        "id": "Cahaya Madinah",
+        "en": "Cahaya Madinah"
+      },
+      "role": {
+        "id": "Web Developer & Digital Marketer",
+        "en": "Web Developer & Digital Marketer"
+      },
+      "description": {
+        "id": "Website travel umrah dengan kampanye Meta Ads, riset kata kunci, dan artikel SEO untuk meningkatkan traffic dan konversi.",
+        "en": "An Umrah travel website supported by Meta Ads campaigns, keyword research, and SEO articles to grow traffic and conversions."
+      }
+    },
+    {
       "id": "media-jaya-rak",
-      "order": 0,
+      "order": 3,
       "published": true,
       "featured": true,
       "category": "company",
@@ -40,8 +90,33 @@
       ]
     },
     {
+      "id": "creative-sip",
+      "order": 4,
+      "published": true,
+      "featured": false,
+      "category": "company",
+      "year": "2026",
+      "status": "portal",
+      "url": "https://creativesip.id/tabungan/",
+      "image": "/images/projects/creative-sip-cover.webp",
+      "cover": true,
+      "stack": ["Web portal", "Booking flow", "UX"],
+      "title": {
+        "id": "Creative SIP",
+        "en": "Creative SIP"
+      },
+      "role": {
+        "id": "Web Developer",
+        "en": "Web Developer"
+      },
+      "description": {
+        "id": "Portal pemesanan dan pengalaman klien untuk ekosistem travel Cahaya Madinah.",
+        "en": "A booking portal and client experience for the Cahaya Madinah travel ecosystem."
+      }
+    },
+    {
       "id": "renaja-app",
-      "order": 1,
+      "order": 5,
       "published": true,
       "featured": true,
       "category": "web-app",
@@ -66,7 +141,7 @@
     },
     {
       "id": "renaja-co",
-      "order": 2,
+      "order": 6,
       "published": true,
       "featured": false,
       "category": "company",
@@ -91,7 +166,7 @@
     },
     {
       "id": "qonnected",
-      "order": 3,
+      "order": 7,
       "published": true,
       "featured": true,
       "category": "web-app",
@@ -116,7 +191,7 @@
     },
     {
       "id": "elang-nusa-air",
-      "order": 4,
+      "order": 8,
       "published": true,
       "featured": false,
       "category": "company",
@@ -141,7 +216,7 @@
     },
     {
       "id": "sanwa",
-      "order": 5,
+      "order": 9,
       "published": true,
       "featured": false,
       "category": "web-app",
@@ -166,7 +241,7 @@
     },
     {
       "id": "all-insurance",
-      "order": 6,
+      "order": 10,
       "published": true,
       "featured": false,
       "category": "company",
@@ -190,83 +265,8 @@
       }
     },
     {
-      "id": "cahaya-madinah",
-      "order": 7,
-      "published": true,
-      "featured": true,
-      "category": "growth",
-      "year": "2026",
-      "status": "live",
-      "url": "https://cahayamadinah.id",
-      "image": "/images/projects/cahaya-madinah.webp",
-      "cover": false,
-      "stack": ["Meta Ads", "SEO", "Web Development"],
-      "title": {
-        "id": "Cahaya Madinah",
-        "en": "Cahaya Madinah"
-      },
-      "role": {
-        "id": "Web Developer & Digital Marketer",
-        "en": "Web Developer & Digital Marketer"
-      },
-      "description": {
-        "id": "Website travel umrah dengan kampanye Meta Ads, riset kata kunci, dan artikel SEO untuk meningkatkan traffic dan konversi.",
-        "en": "An Umrah travel website supported by Meta Ads campaigns, keyword research, and SEO articles to grow traffic and conversions."
-      }
-    },
-    {
-      "id": "creative-sip",
-      "order": 8,
-      "published": true,
-      "featured": false,
-      "category": "company",
-      "year": "2026",
-      "status": "portal",
-      "url": "https://creativesip.id",
-      "image": "/images/projects/creative-sip-cover.webp",
-      "cover": true,
-      "stack": ["Web portal", "Booking flow", "UX"],
-      "title": {
-        "id": "Creative SIP",
-        "en": "Creative SIP"
-      },
-      "role": {
-        "id": "Web Developer",
-        "en": "Web Developer"
-      },
-      "description": {
-        "id": "Portal pemesanan dan pengalaman klien untuk ekosistem travel Cahaya Madinah.",
-        "en": "A booking portal and client experience for the Cahaya Madinah travel ecosystem."
-      }
-    },
-    {
-      "id": "enviro-facility",
-      "order": 9,
-      "published": true,
-      "featured": false,
-      "category": "company",
-      "year": "2026",
-      "status": "offline",
-      "url": "",
-      "image": "/images/projects/enviro-facility-cover.webp",
-      "cover": true,
-      "stack": ["Web design", "SEO", "Corporate profile"],
-      "title": {
-        "id": "Enviro Facility",
-        "en": "Enviro Facility"
-      },
-      "role": {
-        "id": "Web Developer",
-        "en": "Web Developer"
-      },
-      "description": {
-        "id": "Website korporat untuk layanan fasilitas lingkungan dengan fokus pada kejelasan dan kepercayaan.",
-        "en": "A corporate website for environmental facility services, focused on clarity and trust."
-      }
-    },
-    {
       "id": "yatim-mandiri",
-      "order": 10,
+      "order": 11,
       "published": true,
       "featured": false,
       "category": "web-app",
@@ -291,7 +291,7 @@
     },
     {
       "id": "dewa-rackindo",
-      "order": 11,
+      "order": 12,
       "published": true,
       "featured": false,
       "category": "growth",
