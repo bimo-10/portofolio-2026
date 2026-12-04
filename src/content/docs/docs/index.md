@@ -26,4 +26,5 @@ Saya **Aji Bimantoro**, Full-Stack Developer & Digital Marketer di Sidoarjo, Jaw
 - [Layanan](/docs/services/)
 - [Proses kerja](/docs/process/)
 - [Teknologi](/docs/tech-stack/)
+- [Pertanyaan umum (FAQ)](/docs/faq/)
 - [Portofolio lengkap](/) dan [Catatan: studi kasus & artikel](/catatan/)

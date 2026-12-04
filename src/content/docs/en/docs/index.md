@@ -26,4 +26,5 @@ I'm **Aji Bimantoro**, a Full-Stack Developer & Digital Marketer based in Sidoar
 - [Services](/en/docs/services/)
 - [Process](/en/docs/process/)
 - [Tech stack](/en/docs/tech-stack/)
+- [FAQ](/en/docs/faq/)
 - [Full portfolio](/en/) and [Notes: case studies & articles](/en/notes/)

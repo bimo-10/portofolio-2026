@@ -53,16 +53,24 @@ const portraitBase = profile.photo.replace(/\.webp$/i, '').replace(/^\//, '');
 const portraitSmall = `${portraitBase}-450.webp`;
 const hasPortraitVariants = existsSync(join(process.cwd(), 'public', portraitSmall));
 
+const homeUrl = new URL(isEnglish ? '/en/' : '/', site).toString();
+const personId = new URL('/#person', site).toString();
+
 const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': personId,
   name: profile.name,
   jobTitle: profile.headline[lang],
   description,
-  url: canonical.toString(),
+  url: homeUrl,
   image: absoluteUrl(profile.photo, site),
   email: `mailto:${profile.email}`,
-  sameAs: [profile.linkedin],
+  sameAs: [profile.linkedin, 'https://github.com/bimo-10'],
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: "Universitas Pembangunan Nasional 'Veteran' Jawa Timur",
+  },
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Sidoarjo',
@@ -81,6 +89,51 @@ const personJsonLd = {
     'Meta Ads',
     'SEO',
   ],
+};
+
+// Service entity for local + AI search ("web developer Sidoarjo", "jasa website company profile Surabaya").
+// Only on the home pages, where the services are described on-page.
+const areaServed = ['Sidoarjo', 'Surabaya', 'Gresik'].map((name) => ({ '@type': 'City', name }));
+const serviceJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': new URL(isEnglish ? '/en/#service' : '/#service', site).toString(),
+  name: isEnglish
+    ? 'Aji Bimantoro — Web Development & Digital Marketing'
+    : 'Aji Bimantoro — Jasa Pengembangan Web & Digital Marketing',
+  description,
+  url: homeUrl,
+  image: ogImageUrl,
+  email: profile.email,
+  telephone: `+${profile.whatsapp}`,
+  founder: { '@id': personId },
+  address: personJsonLd.address,
+  areaServed: [
+    ...areaServed,
+    { '@type': 'State', name: isEnglish ? 'East Java' : 'Jawa Timur' },
+    { '@type': 'Country', name: 'Indonesia' },
+  ],
+  knowsLanguage: ['id', 'en'],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: isEnglish ? 'Services' : 'Layanan',
+    itemListElement: (isEnglish
+      ? [
+          'Company profile website development',
+          'Web apps and custom ERP systems',
+          'Campaign landing pages',
+          'Google Ads and Meta Ads management',
+          'SEO and content',
+        ]
+      : [
+          'Pembuatan website company profile',
+          'Aplikasi web dan ERP custom',
+          'Landing page kampanye iklan',
+          'Pengelolaan Google Ads dan Meta Ads',
+          'SEO dan konten',
+        ]
+    ).map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })),
+  },
 };
 ---
 
@@ -169,6 +222,7 @@ const personJsonLd = {
     <ClientRouter />
 
     <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+    {isHome && <script type="application/ld+json" set:html={JSON.stringify(serviceJsonLd)} />}
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body class:list={[`lang-${lang}`]} data-cursor-text={t.actions.viewLive}>
