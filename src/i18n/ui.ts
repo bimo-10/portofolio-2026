@@ -141,6 +141,10 @@ export const ui = {
       dark: "Gelap",
       system: "Sistem",
     },
+    intro: {
+      skip: "Lewati",
+      label: "Intro sapaan",
+    },
     a11y: {
       skip: "Lewati ke konten utama",
       external: "Membuka di tab baru",
@@ -325,6 +329,10 @@ export const ui = {
       light: "Light",
       dark: "Dark",
       system: "System",
+    },
+    intro: {
+      skip: "Skip",
+      label: "Greeting intro",
     },
     a11y: {
       skip: "Skip to main content",

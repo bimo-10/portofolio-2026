@@ -113,6 +113,12 @@ function requestScrollUpdate() {
 function initReveals() {
   revealObserver?.disconnect();
 
+  // Hold the hero entrance until the space intro has left the screen.
+  if (document.documentElement.dataset.intro === "play") {
+    window.addEventListener("aji:intro-done", initReveals, { once: true });
+    return;
+  }
+
   const elements = Array.from(
     document.querySelectorAll<HTMLElement>("[data-reveal]"),
   );
@@ -757,6 +763,13 @@ window.addEventListener(
   { passive: true },
 );
 
+function initScenes() {
+  initHeroScene();
+  initSkillGlobe();
+  initSectionScenes();
+  initContactScene();
+}
+
 function initPage() {
   initReveals();
   initCounters();
@@ -764,11 +777,13 @@ function initPage() {
   initCursorLabel();
   initContactCurtain();
   initContactForm();
-  initHeroScene();
-  initSkillGlobe();
   syncThemeSwitches();
-  initSectionScenes();
-  initContactScene();
+  // WebGL scenes compete with the intro for the main thread: start them once it has left.
+  if (document.documentElement.dataset.intro === "play") {
+    window.addEventListener("aji:intro-done", initScenes, { once: true });
+  } else {
+    initScenes();
+  }
   updateScrollUI();
 
   if (window.location.hash) {

@@ -1,0 +1,30 @@
+---
+import type { Lang } from '../i18n/utils';
+import { useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// Greeting sequence. Starts and ends in the page language.
+const middle = ['Hola', 'Bonjour', 'こんにちは', 'Olá', 'Привет', 'مرحبا',];
+const words = lang === 'id' ? ['Halo', 'Hello', ...middle, 'Ciao'] : ['Hello', 'Halo', ...middle, 'Ciao'];
+---
+
+<div class="intro" data-intro-overlay aria-label={t.intro.label} role="presentation">
+  <canvas class="intro-stars" data-intro-stars aria-hidden="true"></canvas>
+  <p class="intro-word" data-intro-word data-words={JSON.stringify(words)} aria-hidden="true"></p>
+  <button class="intro-skip" type="button" data-intro-skip>
+    {t.intro.skip}
+    <span aria-hidden="true">→</span>
+  </button>
+</div>
+
+<script>
+  import { playIntro } from '../scripts/intro';
+  playIntro();
+  document.addEventListener('astro:page-load', playIntro);
+</script>

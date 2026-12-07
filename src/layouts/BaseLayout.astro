@@ -12,6 +12,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MobileBar from '../components/MobileBar.astro';
 import EditorialRail from '../components/EditorialRail.astro';
+import Intro from '../components/Intro.astro';
 import { profile, seo, absoluteUrl } from '../data/content';
 import type { Lang } from '../i18n/utils';
 import { useTranslations } from '../i18n/utils';
@@ -166,6 +167,32 @@ const serviceJsonLd = {
       })();
     </script>
 
+    {isHome && (
+      <script is:inline>
+        // Space intro: home page only, once per session, never with reduced motion.
+        // Decided before first paint so the overlay never flashes.
+        (function () {
+          function decide() {
+            var root = document.documentElement;
+            var path = location.pathname;
+            var home = path === '/' || path === '/en/' || path === '/en';
+            var seen = true;
+            try {
+              seen = sessionStorage.getItem('introSeen') === '1';
+            } catch (e) {}
+            var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (home && !seen && !reduced) root.dataset.intro = 'play';
+            else delete root.dataset.intro;
+          }
+          if (!window.__introDecide) {
+            window.__introDecide = decide;
+            document.addEventListener('astro:after-swap', decide);
+          }
+          decide();
+        })();
+      </script>
+    )}
+
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -226,6 +253,7 @@ const serviceJsonLd = {
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body class:list={[`lang-${lang}`]} data-cursor-text={t.actions.viewLive}>
+    {isHome && <Intro lang={lang} />}
     <a class="skip-link" href="#main">{t.a11y.skip}</a>
     <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
     <div class="cursor-label" data-cursor-label aria-hidden="true"></div>

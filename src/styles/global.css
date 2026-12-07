@@ -4370,3 +4370,130 @@ html.is-theme-switching::view-transition-new(root) {
     text-align: left;
   }
 }
+
+/* ---------- Space intro (home, once per session) ---------- */
+.intro {
+  display: none;
+}
+
+html[data-intro="play"] {
+  overflow: hidden;
+}
+
+html[data-intro="play"] .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #04070b; /* nebulae are drawn on the canvas */
+  color: #f3f0e7;
+  cursor: pointer;
+  transition:
+    opacity 0.75s var(--ease-editorial),
+    transform 0.75s var(--ease-editorial);
+}
+
+.intro-stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.intro-word {
+  position: relative;
+  margin: 0;
+  padding: 0 0.12em 0.08em;
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 14vw, 9rem);
+  font-style: italic;
+  font-weight: 340;
+  font-variation-settings: "opsz" 144;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  white-space: nowrap;
+  text-shadow: 0 0 40px rgba(143, 214, 212, 0.25);
+  opacity: 0;
+}
+
+/* Handwritten feel: revealed left to right with a soft leading edge. */
+.intro-word.is-writing {
+  animation: intro-write 0.48s cubic-bezier(0.55, 0.1, 0.3, 1) forwards;
+}
+
+.intro-word.is-out {
+  animation: intro-out 0.18s ease-in forwards;
+}
+
+@keyframes intro-write {
+  from {
+    opacity: 1;
+    filter: blur(6px);
+    transform: translateY(0.06em);
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes intro-out {
+  from {
+    opacity: 1;
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(-0.08em);
+  }
+}
+
+.intro-skip {
+  position: absolute;
+  right: clamp(1rem, 4vw, 2.5rem);
+  bottom: clamp(1rem, 4vw, 2.5rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid rgba(243, 240, 231, 0.24);
+  border-radius: 999px;
+  background: rgba(5, 8, 13, 0.4);
+  color: rgba(243, 240, 231, 0.8);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.intro-skip:hover,
+.intro-skip:focus-visible {
+  border-color: #f3f0e7;
+  color: #f3f0e7;
+}
+
+html[data-intro="play"] .intro.is-leaving {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none !important;
+  }
+
+  html[data-intro="play"] {
+    overflow: auto;
+  }
+}
