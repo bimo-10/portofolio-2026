@@ -70,7 +70,11 @@ const waDisplay = waLocal.replace(/^(\d{4})(\d{4})(\d+)$/, '$1-$2-$3');
         data-contact-form
         data-whatsapp={profile.whatsapp}
         data-wa-template={t.contact.form.waTemplate}
+        data-email={profile.email}
+        data-mail-subject={t.contact.form.mailSubject}
+        data-mail-template={t.contact.form.mailTemplate}
         data-success={t.contact.form.success}
+        data-success-email={t.contact.form.successEmail}
         data-error={t.contact.form.error}
       >
 
@@ -125,10 +129,16 @@ const waDisplay = waLocal.replace(/^(\d{4})(\d{4})(\d+)$/, '$1-$2-$3');
         </div>
 
         <div class="form-foot">
-          <button class="btn btn--accent" type="submit" data-submit>
-            {t.contact.form.submit}
-            <Icon name="arrow-up-right" class="icon" />
-          </button>
+          <div class="form-actions">
+            <button class="btn btn--accent" type="submit" data-submit data-channel="whatsapp">
+              {t.contact.form.submit}
+              <Icon name="arrow-up-right" class="icon" />
+            </button>
+            <button class="btn btn--dark" type="submit" data-submit data-channel="email">
+              {t.contact.form.submitEmail}
+              <Icon name="mail" class="icon" />
+            </button>
+          </div>
           <span class="form-note">{t.contact.form.note}</span>
         </div>
         <p class="form-status" data-form-status role="status" aria-live="polite"></p>

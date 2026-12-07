@@ -2193,6 +2193,23 @@ svg {
   margin-top: 0.5rem;
 }
 
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (max-width: 560px) {
+  .form-actions,
+  .form-actions .btn {
+    flex: 1 1 100%;
+  }
+
+  .form-actions .btn {
+    justify-content: center;
+  }
+}
+
 .form-note {
   color: rgba(243, 240, 231, 0.68);
   font-family: var(--font-mono);

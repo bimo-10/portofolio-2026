@@ -253,7 +253,9 @@ function initContactForm() {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     event.stopImmediatePropagation();
-    void handleContactSubmit(form);
+    const submitter = (event as SubmitEvent).submitter as HTMLElement | null;
+    const channel = submitter?.dataset.channel === "email" ? "email" : "whatsapp";
+    void handleContactSubmit(form, channel);
   });
 }
 
@@ -300,13 +302,20 @@ function handleCopy(button: HTMLElement) {
   }
 }
 
-async function handleContactSubmit(form: HTMLFormElement) {
+const DEFAULT_MESSAGE_TEMPLATE =
+  "Hello Aji Bimantoro,\n\nMy name is {name}, and I’m reaching out through your portfolio website.\n\n{message}\n\nYou can reach me by email at {email} or WhatsApp at {number}.\n\nBest regards,\n{name}";
+
+async function handleContactSubmit(
+  form: HTMLFormElement,
+  channel: "whatsapp" | "email",
+) {
   const status = form.querySelector<HTMLElement>("[data-form-status]");
-  const number = form.dataset.whatsapp;
   if (!status) return;
   status.className = "form-status is-visible";
 
-  if (!number) {
+  const target =
+    channel === "email" ? form.dataset.email : form.dataset.whatsapp;
+  if (!target) {
     status.classList.add("is-error");
     status.textContent = form.dataset.error ?? "Message could not be sent.";
     return;
@@ -314,14 +323,25 @@ async function handleContactSubmit(form: HTMLFormElement) {
 
   const data = new FormData(form);
   const field = (key: string) => String(data.get(key) ?? "").trim();
-  const template =
-    form.dataset.waTemplate ||
-    "Hello Aji Bimantoro,\n\nMy name is *{name}*, and I’m reaching out through your portfolio website.\n\n{message}\n\nYou can reach me by email at {email} or WhatsApp at {number}.\n\nBest regards,\n{name}";
-  const text = template.replace(
-    /\{(name|email|message|number)\}/g,
-    (_, key: string) => field(key),
+  const fill = (template: string) =>
+    template.replace(/\{(name|email|message|number)\}/g, (_, key: string) =>
+      field(key),
+    );
+
+  if (channel === "email") {
+    const subject = fill(form.dataset.mailSubject || "Portfolio enquiry — {name}");
+    const body = fill(form.dataset.mailTemplate || DEFAULT_MESSAGE_TEMPLATE);
+    window.location.href = `mailto:${target}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    status.classList.add("is-success");
+    status.textContent = form.dataset.successEmail ?? "Email app opened.";
+    form.reset();
+    return;
+  }
+
+  const text = fill(
+    form.dataset.waTemplate || DEFAULT_MESSAGE_TEMPLATE.replace("{name},", "*{name}*,"),
   );
-  const url = `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+  const url = `https://wa.me/${target}?text=${encodeURIComponent(text)}`;
 
   const opened = window.open(url, "_blank");
   if (opened) opened.opener = null;

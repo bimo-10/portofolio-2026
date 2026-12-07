@@ -111,12 +111,17 @@ export const ui = {
         messagePlaceholder:
           "Ceritakan proyek atau posisi yang sedang Anda cari...",
         submit: "Kirim via WhatsApp",
+        submitEmail: "Kirim via Email",
         waTemplate:
           "Halo Aji Bimantoro,\n\nPerkenalkan, saya *{name}*. Saya menghubungi Anda melalui website portofolio Anda.\n\n{message}\n\nUntuk korespondensi lebih lanjut, Anda dapat menghubungi saya melalui email: {email} atau WhatsApp: {number}.\n\nTerima kasih atas waktu dan perhatiannya. Saya menantikan kabar baik dari Anda.\n\nSalam hormat,\n{name}",
+        mailSubject: "Pesan dari website portofolio — {name}",
+        mailTemplate:
+          "Halo Aji Bimantoro,\n\nPerkenalkan, saya {name}. Saya menghubungi Anda melalui website portofolio Anda.\n\n{message}\n\nUntuk korespondensi lebih lanjut, Anda dapat menghubungi saya melalui email: {email} atau WhatsApp: {number}.\n\nTerima kasih atas waktu dan perhatiannya. Saya menantikan kabar baik dari Anda.\n\nSalam hormat,\n{name}",
         sending: "Mengirim...",
         success: "WhatsApp terbuka — tinggal tekan kirim.",
-        error: "Maaf, WhatsApp gagal dibuka. Silakan email saya langsung.",
-        note: "Pesan akan dibuka di WhatsApp. Saya biasanya membalas dalam 1–2 hari kerja.",
+        successEmail: "Aplikasi email terbuka — tinggal tekan kirim.",
+        error: "Maaf, pesan gagal dibuka. Silakan hubungi saya langsung lewat email atau WhatsApp.",
+        note: "Pilih WhatsApp atau email. Saya biasanya membalas dalam 1–2 hari kerja.",
       },
     },
     footer: {
@@ -291,12 +296,17 @@ export const ui = {
         messagePlaceholder:
           "Tell me about the project or role you have in mind...",
         submit: "Send via WhatsApp",
+        submitEmail: "Send via Email",
         waTemplate:
           "Hello Aji,\n\nMy name is *{name}*, and I’m reaching out through your portfolio website.\n\n{message}\n\nFor further correspondence, you can reach me by email at {email} or WhatsApp at {number}.\n\nThank you for your time and consideration. I look forward to hearing from you.\n\nBest regards,\n{name}",
+        mailSubject: "Message from your portfolio — {name}",
+        mailTemplate:
+          "Hello Aji,\n\nMy name is {name}, and I’m reaching out through your portfolio website.\n\n{message}\n\nFor further correspondence, you can reach me by email at {email} or WhatsApp at {number}.\n\nThank you for your time and consideration. I look forward to hearing from you.\n\nBest regards,\n{name}",
         sending: "Sending...",
         success: "WhatsApp opened — just hit send.",
-        error: "Sorry, WhatsApp could not be opened. Please email me directly.",
-        note: "Your message opens in WhatsApp. I usually reply within 1–2 working days.",
+        successEmail: "Your email app opened — just hit send.",
+        error: "Sorry, the message could not be opened. Please reach me directly by email or WhatsApp.",
+        note: "Choose WhatsApp or email. I usually reply within 1–2 working days.",
       },
     },
     footer: {
