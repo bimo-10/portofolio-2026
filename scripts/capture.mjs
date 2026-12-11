@@ -12,6 +12,8 @@ const sites = [
   { slug: "cahaya-madinah", url: "https://cahayamadinah.id" },
   { slug: "creative-sip", url: "https://creativesip.id" },
   { slug: "yatim-mandiri", url: "https://yatimmandiri.org" },
+  { slug: "enviro-facility", url: "https://envirofacility.com" },
+  { slug: "dewa-rackindo", url: "https://dewarackindo.com" },
 ];
 
 const outDir = path.resolve("public/images/projects");
