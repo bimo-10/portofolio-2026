@@ -56,7 +56,7 @@ function galleryImage(project: WorkProject): string {
 type GalleryController = import('../scripts/work-gallery').WorkGallery;
 
 function hasPublicLink(project: WorkProject): boolean {
-  return Boolean(project.url) && project.status !== 'offline' && project.status !== 'campaign';
+  return Boolean(project.url) && project.status !== 'offline';
 }
 
 export default function WorkIndex({ projects, labels }: Props) {
